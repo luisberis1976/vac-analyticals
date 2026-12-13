@@ -49,13 +49,12 @@
   <div class="hero">
     <div class="wrap">
       <h1>Contacto</h1>
-      <p>Conversemos sobre analítica curricular, experiencias docentes y oportunidades de colaboración.</p>
+      <p>Escríbanos si tiene una pregunta sobre la metodología VAC, le interesa colaborar con el equipo o quiere compartir una experiencia en el Blog.</p>
     </div>
   </div>
   <div class="wrap contact-layout">
     <section class="contact-intro" aria-labelledby="contact-title">
       <h2 id="contact-title">Escríbenos</h2>
-      <p>Puedes consultar sobre la metodología VAC, proponer un estudio de caso o presentar una historia para el Blog.</p>
       <p>Correo directo <strong id="contact-address">contact@vac-analyticals.com</strong></p>
     </section>
     <form class="contact-form" aria-labelledby="form-title" aria-describedby="form-status">
@@ -78,15 +77,16 @@
         <label for="topic">Tema</label>
         <select id="topic" name="topic" required>
           <option value="">Selecciona un tema</option>
-          <option value="metodologia">Consulta sobre la metodología VAC</option>
-          <option value="caso">Estudio de caso o colaboración</option>
+          <option value="metodologia">Consulta sobre VAC</option>
+          <option value="caso">Proponer una colaboración</option>
           <option value="blog">Contribución al Blog</option>
           <option value="otro">Otro tema</option>
         </select>
       </div>
       <div class="contact-field">
         <label for="message">Mensaje</label>
-        <textarea id="message" name="message" maxlength="1600" required></textarea>
+        <p class="form-note" id="message-hint" aria-live="polite" hidden></p>
+        <textarea id="message" name="message" maxlength="1600" aria-describedby="message-hint" required></textarea>
       </div>
       <div class="contact-actions">
         <button type="submit" disabled>Abrir en Gmail</button>
@@ -108,6 +108,18 @@
   const address = document.getElementById('contact-address').textContent.trim();
   const topic = form.elements.topic;
   const requestedTopic = new URLSearchParams(location.search).get('tema');
+  const messageHint = document.getElementById('message-hint');
+  const topicHints = {
+    metodologia: 'Indique el concepto, indicador o publicación que motiva su consulta.',
+    caso: 'Cuéntenos qué le gustaría explorar con el equipo y, si corresponde, desde qué institución o programa.',
+    blog: 'Comparta la idea central de su historia. Puede enviar un borrador más adelante.'
+  };
+
+  function updateMessageHint() {
+    const hint = topicHints[topic.value];
+    messageHint.textContent = hint || '';
+    messageHint.hidden = !hint;
+  }
   const copyButton = document.getElementById('copy-message');
   const feedback = document.getElementById('form-status');
   const fallback = document.getElementById('copy-fallback');
@@ -116,6 +128,8 @@
   if ([...topic.options].some(option => option.value === requestedTopic)) {
     topic.value = requestedTopic;
   }
+  topic.addEventListener('change', updateMessageHint);
+  updateMessageHint();
   form.querySelector('button[type="submit"]').disabled = false;
   copyButton.disabled = false;
 
