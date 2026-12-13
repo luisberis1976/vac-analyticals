@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Conoce al equipo de VAC Analyticals y sus líneas de investigación en analítica curricular.">
+<title>Sobre nosotros | VAC Analyticals</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f7f3;
+  --ink: #14233a;
+  --navy: #101f37;
+  --muted: #516077;
+  --teal: #005b50;
+  --mint: #b6f0d4;
+  --line: #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; line-height: 1.62; color: var(--ink); background: var(--paper); }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.08; letter-spacing: -.045em; }
+h1 { font-size: clamp(3rem, 7vw, 6.3rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+a { color: var(--teal); text-underline-offset: .23em; }
+a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip { position: fixed; inset: 8px auto auto 8px; transform: translateY(-160%); z-index: 3; padding: .6rem; background: white; }
+.skip:focus { transform: none; }
+
+
+
+
+
+
+.hero { background: radial-gradient(ellipse at 98% 5%, #20495a, transparent 62%), var(--navy); color: white; }
+.hero .wrap { padding-block: clamp(43px, 7vw, 86px); }
+.hero p { margin-top: 16px; max-width: 58ch; color: #dce8ee; font-size: 1.1rem; }
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .32em; }
+.team-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.team-photos figure { min-width: 0; overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 8px; }
+.team-photos img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 28%; background: #edf4f2; }
+.team-photos figcaption { margin: 0; padding: 9px 11px 12px; }
+.team-photos figcaption strong { display: block; color: var(--ink); line-height: 1.3; }
+.about { display: grid; gap: 44px; padding-block: 44px 64px; }
+.about section > p { max-width: 74ch; margin-top: 12px; }
+.about #trabajo, .about #equipo { scroll-margin-top: 74px; }
+.team-photos { max-width: 960px; }
+.team-photos figcaption { font-size: .9rem; color: var(--muted); }
+footer { background: var(--navy); padding-block: 20px; color: white; }
+footer a { color: var(--mint); }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+}
+@media (max-width: 600px) {
+  .about #trabajo, .about #equipo { scroll-margin-top: 120px; }
+  .team-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
+<link rel="stylesheet" href="banner.css">
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="index.html#que-es-vac">¿Qué es VAC?</a>
+      <a href="index.html#metodologia">Analíticas</a>
+      <a href="index.html#caso">Experiencias</a>
+      <a href="index.html#publicaciones">Publicaciones</a>
+      <a href="sobre-nosotros.html" aria-current="page">Sobre nosotros</a>
+      <a href="historia.html">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Sobre nosotros</h1>
+      <p>Somos un equipo de investigación de Chile y España. Estudiamos cómo los créditos, la secuencia de las asignaturas y las prácticas de evaluación influyen en el avance de los estudiantes.</p>
+    </div>
+  </div>
+  <div class="wrap about">
+    <section aria-labelledby="trabajo">
+      <h2 id="trabajo">En qué estamos trabajando</h2>
+      <p>Desarrollamos la metodología VAC para orientar las decisiones de quienes gestionan programas universitarios. Combinamos la física, la estadística matemática, la teoría de la información, la economía y la computación científica con la investigación en educación superior.</p>
+      <p>Desarrollamos un servicio de información académica que permita a los equipos universitarios comparar propuestas de rediseño. Rubén Quintero Lores se incorporó en 2024 para contribuir a ese desarrollo. Los algoritmos estiman cómo un reajuste de créditos y de la secuencia de las asignaturas podría afectar la progresión estudiantil y los costos de matrícula. Como estas estimaciones se apoyan en el desempeño registrado, incluimos escenarios con asignaturas que presentan indicios de inflación de notas.</p>
+      <p>También trabajamos con modelos basados en agentes para estudiar el efecto de las decisiones de gestión docente. En la <a href="index.html#comparacion-use-upv">comparación entre la Universidad de Sevilla y la Universitat Politècnica de València</a> examinamos cómo se relacionan la carga estimada y el reconocimiento de créditos entre instituciones.</p>
+      <p>La formulación y la interpretación de los modelos parten del trabajo del equipo de investigación. La inteligencia artificial puede ayudar a explorar escenarios y comunicar resultados.</p>
+      <p><a href="historia.html">Leer el Blog</a></p>
+    </section>
+    <section id="equipo" aria-labelledby="equipo-titulo">
+      <h2 id="equipo-titulo">El equipo de VAC</h2>
+      <div class="team-photos">
+          <figure>
+            <img src="imagenes/Luisberis_Velazquez.jpg" alt="" loading="lazy">
+            <figcaption><strong>Dr. Luisberis Velázquez</strong>Profesor asociado<br>Universidad Católica del Norte<br>Antofagasta, Chile</figcaption>
+          </figure>
+          <figure>
+            <img src="imagenes/Boris_Atenas.png" alt="" loading="lazy">
+            <figcaption><strong>Dr. Boris Atenas</strong>Profesor asistente<br>Universidad de Tarapacá<br>Arica, Chile</figcaption>
+          </figure>
+          <figure>
+            <img src="imagenes/Juan_Carlos_Castro_Palacio.jpg" alt="" loading="lazy">
+            <figcaption><strong>Dr. Juan Carlos Castro Palacio</strong>Profesor titular<br>Universitat Politècnica de València<br>València, España</figcaption>
+          </figure>
+          <figure>
+            <img src="imagenes/Norge_Cruz_Hernandez.jpg" alt="" loading="lazy">
+            <figcaption><strong>Dr. Norge Cruz Hernández</strong>Profesor titular<br>Universidad de Sevilla<br>Sevilla, Andalucía, España</figcaption>
+          </figure>
+          <figure>
+            <img src="imagenes/Ruben_Quintero_Lores.png" alt="" loading="lazy">
+            <figcaption><strong>Rubén Quintero Lores</strong>Ingeniero informático<br>Universidad de Sevilla<br>Andalucía, España</figcaption>
+          </figure>
+          <figure>
+            <img src="imagenes/Juan_Antonio_Monsoriu.jpg" alt="" loading="lazy">
+            <figcaption><strong>Dr. Juan Antonio Monsoriu</strong>Catedrático de Física Aplicada<br>Universitat Politècnica de València<br>València, España</figcaption>
+          </figure>
+          <figure>
+            <img src="imagenes/Ignacio_Ormazabal.jpg" alt="" loading="lazy">
+            <figcaption><strong>Dr. Ignacio Ormazábal</strong>Investigador<br>Universidad del Desarrollo<br>Santiago, Chile</figcaption>
+          </figure>
+          <figure>
+            <img src="imagenes/Yuvineza_Gomez.png" alt="" loading="lazy">
+            <figcaption><strong>Dra. Yuvineza Gómez</strong>Académica<br>Universidad Católica del Norte<br>Antofagasta, Chile</figcaption>
+          </figure>
+          <figure>
+            <img src="imagenes/Sergio_Curilef.png" alt="" loading="lazy">
+            <figcaption><strong>Dr. Sergio Curilef</strong>Profesor titular<br>Universidad Católica del Norte<br>Antofagasta, Chile</figcaption>
+          </figure>
+        </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><a href="index.html">Volver a la portada de VAC Analyticals</a></div></footer>
+</body>
+</html>

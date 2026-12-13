@@ -3,108 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="La historia de VAC, desde la gestión de una carrera de Física hasta el rediseño curricular, el diagnóstico de las prácticas de evaluación y la proyección de sus efectos.">
-<title>Quiénes somos | VAC Analyticals</title>
-<style>
-:root {
-  color-scheme: light;
-  --paper: #f8f7f3;
-  --ink: #14233a;
-  --navy: #101f37;
-  --muted: #516077;
-  --teal: #005b50;
-  --mint: #b6f0d4;
-  --line: #dce2e9;
-  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; line-height: 1.62; color: var(--ink); background: var(--paper); }
-h1, h2, p, figure { margin: 0; }
-h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.08; letter-spacing: -.045em; }
-h1 { font-size: clamp(3rem, 7vw, 6.3rem); }
-h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
-a { color: var(--teal); text-underline-offset: .23em; }
-a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
-.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
-.skip { position: fixed; inset: 8px auto auto 8px; transform: translateY(-160%); z-index: 3; padding: .6rem; background: white; }
-.skip:focus { transform: none; }
-
-
-
-
-
-
-.hero { background: radial-gradient(ellipse at 98% 5%, #20495a, transparent 62%), var(--navy); color: white; }
-.hero .wrap { padding-block: clamp(43px, 7vw, 86px); }
-.hero p { margin-top: 16px; max-width: 58ch; color: #dce8ee; font-size: 1.1rem; }
-.layout { display: grid; grid-template-columns: 215px minmax(0, 700px); gap: clamp(25px, 6vw, 80px); padding-block: 44px 70px; }
-.contents {
-  position: sticky;
-  top: calc(var(--header-height, 78px) + 16px);
-  z-index: 1;
-  align-self: start;
-  max-block-size: calc(100dvh - var(--header-height, 78px) - 32px);
-  overflow: auto;
-  border-left: 1px solid var(--line);
-  padding-inline: 17px 6px;
-  background: var(--paper);
-}
-.contents h2 { font: 730 .9rem/1.3 Aptos, system-ui, sans-serif; letter-spacing: normal; }
-.contents ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: .88rem; }
-.contents li + li { margin-top: 8px; }
-.chapter + .chapter { margin-top: 38px; border-top: 1px solid var(--line); padding-top: 38px; }
-.chapter > p { margin-top: .9em; }
-.sources { font-size: .87rem; color: var(--muted); }
-.figure { margin-top: 21px; padding: 17px; background: #fff; border: 1px solid var(--line); border-radius: 11px; }
-figcaption { margin-top: 11px; font-size: .8rem; color: var(--muted); }
-.team-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-.team-photos figure { min-width: 0; overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 8px; }
-.team-photos img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 28%; background: #edf4f2; }
-.team-photos figcaption { margin: 0; padding: 9px 11px 12px; }
-.team-photos figcaption strong { display: block; color: var(--ink); line-height: 1.3; }
-.instruments, .shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
-.instrument, .shape { display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; padding: 9px; border-radius: 7px; font-size: .79rem; font-weight: 690; }
-.instrument { background: #edf4f2; }
-.instrument span { display: block; color: var(--teal); font-size: 1.15rem; line-height: 1.2; }
-.shape { background: #eef5f1; --bar: #296c57; }
-.shape:nth-child(2) { background: #fbf2dc; --bar: #90642a; }
-.shape:nth-child(3) { background: #f9edeb; --bar: #a23c31; }
-.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 3px; width: min(100%, 118px); height: 49px; border-bottom: 1px solid #798596; }
-.bars i { display: block; height: calc(var(--height) * 1%); background: var(--bar); border-radius: 2px 2px 0 0; }
-footer { background: var(--navy); padding-block: 20px; color: white; }
-footer a { color: var(--mint); }
-@media (max-width: 760px) {
-  .wrap { width: calc(100% - 32px); }
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 22px; }
-  .contents {
-    top: var(--header-height, 78px);
-    max-block-size: none;
-    border-left: 0;
-    border-bottom: 1px solid var(--line);
-    padding: 9px 0 4px;
-  }
-  .contents ul {
-    display: flex;
-    gap: 16px;
-    margin: 3px 0 0;
-    padding: 5px 4px;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-  .contents li + li { margin-top: 0; }
-  .chapter { scroll-margin-top: var(--contents-height, 76px); }
-}
-@media (max-width: 400px) {
-  .instrument, .shape { padding: 5px; }
-  .instruments, .shapes { gap: 5px; }
-}
-@media (max-width: 520px) {
-  .team-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-}
-</style>
+<meta name="description" content="Historias sobre el origen y la evolución de la metodología VAC.">
+<title>Blog | VAC Analyticals</title>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
+<link rel="stylesheet" href="blog.css">
 <link rel="stylesheet" href="banner.css">
 </head>
 <body id="inicio">
@@ -117,150 +19,91 @@ footer a { color: var(--mint); }
       <a href="index.html#metodologia">Analíticas</a>
       <a href="index.html#caso">Experiencias</a>
       <a href="index.html#publicaciones">Publicaciones</a>
-      <a href="historia.html" aria-current="page">Quiénes somos</a>
+      <a href="sobre-nosotros.html">Sobre nosotros</a>
+      <a href="historia.html" aria-current="page">Blog</a>
     </nav>
   </div>
 </header>
 <main id="contenido">
   <div class="hero">
     <div class="wrap">
-      <h1>Quiénes somos</h1>
-      <p>De una pregunta en la jefatura de carrera a una forma de estudiar y rediseñar programas universitarios.</p>
+      <h1>Blog</h1>
+      <p>Relatos sobre las preguntas, los hallazgos y las conversaciones que dieron forma a VAC.</p>
     </div>
   </div>
-  <div class="wrap layout">
-    <aside class="contents" aria-labelledby="indice">
-      <h2 id="indice">En esta historia</h2>
-      <nav aria-label="Capítulos">
-        <ul>
-          <li><a href="#gestion">La pregunta de gestión</a></li>
-          <li><a href="#estudio">Cómo estudian los alumnos</a></li>
-          <li><a href="#rediseno">Del curso al plan</a></li>
-          <li><a href="#sevilla">Datos públicos en Sevilla</a></li>
-          <li><a href="#evaluacion">La huella de la evaluación</a></li>
-          <li><a href="#investigacion">Investigación en curso</a></li>
-          <li><a href="#equipo">El equipo</a></li>
-        </ul>
-      </nav>
-    </aside>
-    <article aria-label="Historia de VAC">
-      <section id="gestion" class="chapter">
-        <h2>La pregunta de gestión</h2>
-        <p>¿Qué conviene cambiar en un plan de estudios cuando los estudiantes tardan más de lo previsto en avanzar? Entre 2016 y 2020, esa pregunta surgió en la Licenciatura en Física con Mención en Astronomía de la Universidad Católica del Norte (UCN), durante la jefatura de Luisberis Velázquez. La jefatura disponía de unas 12 a 16 horas semanales para atender excepciones de inscripción y solicitudes de readmisión, coordinar el comité curricular y reunir antecedentes para revisar el plan.</p>
-        <p>Los indicadores mostraban cuántos estudiantes aprobaban y cuánto tardaban en titularse. Para decidir qué ajustar, al comité le hacía falta entender <strong>cómo influían los créditos, el orden de las asignaturas y sus prerrequisitos en el avance</strong>.</p>
-        <figure class="figure">
-          <div class="instruments">
-            <div class="instrument"><span aria-hidden="true">▰▰▱</span>Aprobación</div>
-            <div class="instrument"><span aria-hidden="true">↗</span>Avance</div>
-            <div class="instrument"><span aria-hidden="true">◷</span>Tiempo de titulación</div>
-          </div>
-          <figcaption>Un tablero resume lo que ocurre. Decidir qué ajustar exige entender cómo se produce ese resultado.</figcaption>
-        </figure>
-        <p>El <cite>Reporte Estadístico 2015–2020</cite> dio al equipo un punto de partida. En los registros de la Licenciatura y de las asignaturas de Ingeniería impartidas por el Departamento de Física aparecieron regularidades en las notas y en los indicadores de promoción y progresión. De ese trabajo surgió una idea: usar el concepto cinemático de curva de aprendizaje para estimar el tiempo de estudio curricular (créditos académicos) que requieren los alumnos para vencer los objetivos de aprendizaje de cada asignatura.</p>
-      </section>
-      <section id="estudio" class="chapter">
-        <h2>¿Cómo estudian los alumnos?</h2>
-        <p>Para estudiar esa pregunta se sumaron Boris Atenas, exestudiante de posgrado de la UCN y académico de la Universidad de Tarapacá (UTA), y Juan Carlos Castro Palacio, profesor titular de la Universitat Politècnica de València (UPV). El trabajo del equipo dio lugar a dos artículos en <cite>Chaos</cite> y al estudio de rediseño de Física UCN.</p>
-        <p>La pandemia de COVID-19 y el paso a la docencia en línea permitieron al equipo observar con más detalle cómo los estudiantes distribuían su tiempo. En el curso estudiado, la dedicación se concentraba en ciertos días y tendía a subir cerca de las evaluaciones. Los registros mostraban patrones del tipo Zipf o Pareto: unos pocos días concentraban mucha actividad y muchos días registraban poca. El equipo interpretó esos patrones a partir de cómo las personas distribuyen su tiempo y responden a incentivos.</p>
-        <p>Hacer el mismo seguimiento en todas las asignaturas de una carrera exigía registros de actividad difíciles de reunir. El equipo volvió a los datos que las universidades guardan habitualmente, como las calificaciones y los intentos de aprobación. Los modelos de agentes reprodujeron regularidades observadas en los datos. Al reunir ambas piezas, el equipo propuso una forma de redistribuir los créditos a partir de la tasa de aprendizaje del grupo.</p>
-        <p class="sources"><a href="https://fisica.ucn.cl/luisberis-velazquez/" target="_blank" rel="noopener noreferrer">Proyecto 040/2021 de la Dirección General de Pregrado (DGPRE) de la UCN</a> · <a href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer"><cite>Chaos</cite> 2022, estudio empírico</a> · <a href="https://doi.org/10.1063/5.0104307" target="_blank" rel="noopener noreferrer"><cite>Chaos</cite> 2022, modelos de agentes</a></p>
-      </section>
-      <section id="rediseno" class="chapter">
-        <h2>Del curso al plan de estudios</h2>
-        <p>La física ofreció otra forma de leer los datos. En el caso estudiado, el número de estudiantes que llegaba a cada nivel disminuía de manera aproximadamente exponencial, una atenuación análoga a la de un haz de radiación cuando atraviesa un medio. El seguimiento permitió establecer cuántos estudiantes llegaban a una asignatura, cuándo la cursaban y aprobaban, y cuánto tiempo permanecían en ella si necesitaban más intentos.</p>
-        <p>En Física UCN, esa información permitió examinar cómo la asignación de créditos, la posición de las asignaturas y sus prerrequisitos condicionaban el avance. De ahí surgió la primera variante de <strong>VAC</strong>, llamada así por Velázquez, Atenas y Castro Palacio, que propone reajustar conjuntamente los créditos y la secuencia del programa.</p>
-        <p class="sources"><a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">Estudio de rediseño de Física UCN, <cite>Studies in Higher Education</cite> 2024</a></p>
-      </section>
-      <section id="sevilla" class="chapter">
-        <h2>De los registros detallados a los datos públicos</h2>
-        <p>En 2023 se incorporó Norge Cruz Hernández, de la Universidad de Sevilla (USE). Su incorporación permitió extender VAC mediante simulaciones que aprovechan los datos académicos agregados publicados por la USE. Con esa extensión, el equipo estudió 19 grados STEM y examinó cómo se relaciona la asignación de créditos ECTS con los resultados de los programas.</p>
-        <p class="sources"><a href="https://doi.org/10.1080/03075079.2025.2571640" target="_blank" rel="noopener noreferrer"><cite>ECTS credits and quality</cite>, <cite>Studies in Higher Education</cite>, 2026a</a></p>
-      </section>
-      <section id="evaluacion" class="chapter">
-        <h2>La huella de la evaluación</h2>
-        <p>Con suficientes observaciones, las distribuciones de notas comenzaron a parecerse a un <strong>registro fósil del proceso docente</strong>. Guardaban huellas de cómo se evaluaba y de cómo los estudiantes respondían a las reglas institucionales. El <strong>estimador STD</strong> caracteriza la forma de las calificaciones finales en la región de aprobación durante un período de seguimiento. Así permite clasificar patrones asociados a las prácticas que predominan en una asignatura.</p>
-        <figure class="figure">
-          <div class="shapes">
-            <div class="shape"><div class="bars" aria-label="Concentración en torno a valores intermedios" role="img"><i style="--height:16"></i><i style="--height:38"></i><i style="--height:73"></i><i style="--height:97"></i><i style="--height:72"></i><i style="--height:38"></i><i style="--height:16"></i></div>Estándar</div>
-            <div class="shape"><div class="bars" aria-label="Frecuencias aproximadamente uniformes" role="img"><i style="--height:55"></i><i style="--height:55"></i><i style="--height:55"></i><i style="--height:55"></i><i style="--height:55"></i><i style="--height:55"></i><i style="--height:55"></i></div>No estándar I</div>
-            <div class="shape"><div class="bars" aria-label="Concentración que aumenta hacia las notas más altas" role="img"><i style="--height:12"></i><i style="--height:18"></i><i style="--height:29"></i><i style="--height:44"></i><i style="--height:62"></i><i style="--height:82"></i><i style="--height:98"></i></div>No estándar II</div>
-          </div>
-          <figcaption>Perfiles esquemáticos en la región de aprobación. Cada grupo recorre de izquierda a derecha las notas aprobatorias, de menor a mayor. Las barras son ilustrativas.</figcaption>
-        </figure>
-        <p>Los primeros resultados despertaron interés y también incomodidad. Si cambian las prácticas de evaluación, una mejora en la aprobación puede tener más de una explicación. Los casos de Chile y España muestran cómo examinar esas huellas junto a los indicadores de rendimiento, progresión y duración del programa.</p>
-        <p>En 2025 se sumó Juan Antonio Monsoriu, catedrático de la UPV y exdirector de la Escuela Técnica Superior de Ingeniería Aeroespacial y Diseño Industrial (ETSIADI). En esta etapa, el equipo completó el estudio sobre inflación de notas y su relación con las prácticas de evaluación en programas de Chile y España.</p>
-        <p class="sources"><a href="https://doi.org/10.1080/03075079.2025.2572513" target="_blank" rel="noopener noreferrer"><cite>Diagnosing grade inflation</cite>, <cite>Studies in Higher Education</cite>, 2026b</a></p>
-      </section>
-      <section id="investigacion" class="chapter">
-        <h2>En qué estamos trabajando</h2>
-        <p>En 2024 se incorporó Rubén Quintero Lores, doctorando del Programa de Desarrollo de Productos para la Industria de la Escuela Politécnica Superior (EPS) de la USE. Su trabajo contribuye a convertir VAC en un servicio de información académica que ayude a los equipos universitarios a tomar decisiones sobre sus programas.</p>
-        <p>Al aplicar VAC a grados de ingeniería de la USE y la UPV, el equipo pudo estudiar qué ocurre cuando programas con estructuras y créditos comparables atienden a cohortes distintas. La <a href="index.html#comparacion-use-upv">comparación USE–UPV</a> amplía la pregunta que surgió en Física UCN al poner en relación la carga estimada y el reconocimiento de créditos entre instituciones.</p>
-        <p>El equipo desarrolla algoritmos para comparar escenarios de reajuste de créditos y secuencia y estimar cómo podrían cambiar la progresión y los costos de matrícula. Los escenarios incluyen asignaturas con indicios de inflación de notas. Como las estimaciones se apoyan en el desempeño registrado, las prácticas de evaluación pueden influir en la propuesta de rediseño.</p>
-        <p>VAC nació de una pregunta de gestión y del trabajo de un equipo que puso la física, la estadística matemática, la teoría de la información, la economía, la computación científica y el análisis de datos al servicio de la investigación en educación superior. Esa labor de la inteligencia humana permite formular modelos para describir, comprender y predecir el comportamiento de los procesos docentes y orientar decisiones de gestión. La inteligencia artificial puede complementar ese trabajo en la exploración de escenarios y la comunicación de resultados.</p>
-        <p class="sources">Parte de esta historia se presentó en la charla <cite>Repensar la Educación Superior: Una mirada desde los Sistemas Complejos</cite>, IWoSP 2025.</p>
-      </section>
-      <section id="equipo" class="chapter">
-        <h2>El equipo de VAC</h2>
-        <p>Ignacio Ormazábal, de la Universidad del Desarrollo (UDD), se ha sumado al equipo para desarrollar modelos basados en agentes y estudiar cómo las decisiones operativas influyen en el funcionamiento de los procesos docentes.</p>
-        <div class="team-photos">
-          <figure>
-            <img src="imagenes/Luisberis_Velazquez.jpg" alt="" loading="lazy">
-            <figcaption><strong>Dr. Luisberis Velázquez</strong>Profesor asociado<br><abbr title="Universidad Católica del Norte">UCN</abbr><br>Antofagasta, Chile</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Boris_Atenas.png" alt="" loading="lazy">
-            <figcaption><strong>Dr. Boris Atenas</strong>Profesor asistente<br><abbr title="Universidad de Tarapacá">UTA</abbr><br>Arica, Chile</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Juan_Carlos_Castro_Palacio.jpg" alt="" loading="lazy">
-            <figcaption><strong>Dr. Juan Carlos Castro Palacio</strong>Profesor titular<br><abbr title="Universitat Politècnica de València">UPV</abbr><br>València, España</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Norge_Cruz_Hernandez.jpg" alt="" loading="lazy">
-            <figcaption><strong>Dr. Norge Cruz Hernández</strong>Profesor titular<br><abbr title="Universidad de Sevilla">USE</abbr><br>Sevilla, Andalucía, España</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Ruben_Quintero_Lores.png" alt="" loading="lazy">
-            <figcaption><strong>Rubén Quintero Lores</strong>Ingeniero informático<br><abbr title="Universidad de Sevilla">USE</abbr><br>Andalucía, España</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Juan_Antonio_Monsoriu.jpg" alt="" loading="lazy">
-            <figcaption><strong>Dr. Juan Antonio Monsoriu</strong>Catedrático de Física Aplicada<br><abbr title="Universitat Politècnica de València">UPV</abbr><br>València, España</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Ignacio_Ormazabal.jpg" alt="" loading="lazy">
-            <figcaption><strong>Dr. Ignacio Ormazábal</strong>Investigador<br><abbr title="Universidad del Desarrollo">UDD</abbr><br>Santiago, Chile</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Yuvineza_Gomez.png" alt="" loading="lazy">
-            <figcaption><strong>Dra. Yuvineza Gómez</strong>Académica<br><abbr title="Universidad Católica del Norte">UCN</abbr><br>Antofagasta, Chile</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Sergio_Curilef.png" alt="" loading="lazy">
-            <figcaption><strong>Dr. Sergio Curilef</strong>Profesor titular<br><abbr title="Universidad Católica del Norte">UCN</abbr><br>Antofagasta, Chile</figcaption>
-          </figure>
+  <section class="wrap story-list" aria-labelledby="historias">
+    <h2 id="historias">Historias para explorar</h2>
+    <div class="story-grid">
+      <article class="story-card" id="gestion">
+        <img class="story-cover" src="imagenes/portada-blog-vac.webp" alt="" width="900" height="600" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Gestión curricular</p>
+          <h3><a href="origen-de-vac.html">La pregunta que dio origen a VAC</a></h3>
+          <p>Un comité conocía los indicadores de su programa. ¿Qué podía ajustar para cambiar el rumbo?</p>
+          <a class="story-read" href="origen-de-vac.html" aria-label="Leer historia · La pregunta que dio origen a VAC">Leer historia</a>
         </div>
-      </section>
-    </article>
-  </div>
+      </article>
+      <article class="story-card" id="estudio">
+        <img class="story-cover" src="imagenes/portada-blog-vac.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Aprendizaje y carga académica</p>
+          <h3><a href="como-estudian-los-alumnos.html">¿Cómo estudian los alumnos?</a></h3>
+          <p>La docencia en línea permitió observar cómo se distribuye el tiempo de estudio y abrió una vía para estimar créditos.</p>
+          <a class="story-read" href="como-estudian-los-alumnos.html" aria-label="Leer historia · ¿Cómo estudian los alumnos?">Leer historia</a>
+        </div>
+      </article>
+      <article class="story-card" id="rediseno">
+        <img class="story-cover" src="imagenes/portada-blog-vac.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Progresión estudiantil</p>
+          <h3><a href="del-curso-al-plan.html">Del curso al plan de estudios</a></h3>
+          <p>Seguir el avance de los estudiantes ayudó a entender cómo los créditos, la secuencia y los prerrequisitos condicionan su recorrido.</p>
+          <a class="story-read" href="del-curso-al-plan.html" aria-label="Leer historia · Del curso al plan de estudios">Leer historia</a>
+        </div>
+      </article>
+      <article class="story-card" id="sevilla">
+        <img class="story-cover" src="imagenes/portada-blog-vac.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Datos académicos</p>
+          <h3><a href="datos-publicos-en-sevilla.html">De los registros detallados a los datos públicos</a></h3>
+          <p>Los datos agregados de la Universidad de Sevilla permitieron extender el análisis a 19 grados STEM.</p>
+          <a class="story-read" href="datos-publicos-en-sevilla.html" aria-label="Leer historia · De los registros detallados a los datos públicos">Leer historia</a>
+        </div>
+      </article>
+      <article class="story-card" id="evaluacion">
+        <img class="story-cover" src="imagenes/portada-blog-vac.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Prácticas de evaluación</p>
+          <h3><a href="la-huella-de-la-evaluacion.html">La huella de la evaluación</a></h3>
+          <p>Las distribuciones de notas aprobatorias guardan pistas sobre cómo se evalúa en una asignatura.</p>
+          <a class="story-read" href="la-huella-de-la-evaluacion.html" aria-label="Leer historia · La huella de la evaluación">Leer historia</a>
+        </div>
+      </article>
+    </div>
+    <section class="blog-contribute" aria-labelledby="colabora">
+      <h2 id="colabora">Colabora con el Blog</h2>
+      <p>Si tienes una experiencia de docencia, gestión curricular o investigación que quieras compartir, haz llegar un borrador a Luisberis Velázquez. Indica tu nombre y el tema de la historia. La coordinación editorial revisará el texto contigo antes de publicarlo con tu firma.</p>
+    </section>
+    <div class="blog-notes">
+      <p class="sources">Parte de estos relatos se presentó en la charla <cite>Repensar la Educación Superior: Una mirada desde los Sistemas Complejos</cite>, IWoSP 2025.</p>
+      <p class="sources" id="investigacion"><a href="sobre-nosotros.html#trabajo">En qué estamos trabajando</a></p>
+      <p class="sources" id="equipo"><a href="sobre-nosotros.html#equipo">Conocer al equipo de VAC</a></p>
+    </div>
+  </section>
 </main>
 <footer><div class="wrap"><a href="index.html">Volver a la portada de VAC Analyticals</a></div></footer>
 <script>
-  const header = document.querySelector('.site-header');
-  const contents = document.querySelector('.contents');
-  const pageStyle = document.documentElement.style;
-
-  function updateStickyOffsets() {
-    pageStyle.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
-    pageStyle.setProperty('--contents-height', Math.ceil(contents.getBoundingClientRect().height) + 'px');
-  }
-
-  updateStickyOffsets();
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(updateStickyOffsets);
-    observer.observe(header);
-    observer.observe(contents);
-  }
+  const legacyLinks = {
+    gestion: "origen-de-vac.html",
+    estudio: "como-estudian-los-alumnos.html",
+    rediseno: "del-curso-al-plan.html",
+    sevilla: "datos-publicos-en-sevilla.html",
+    evaluacion: "la-huella-de-la-evaluacion.html",
+    investigacion: "sobre-nosotros.html#trabajo",
+    equipo: "sobre-nosotros.html#equipo"
+  };
+  const oldSection = location.hash.slice(1);
+  if (Object.hasOwn(legacyLinks, oldSection)) location.replace(legacyLinks[oldSection]);
 </script>
 </body>
 </html>

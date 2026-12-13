@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="La docencia en línea permitió observar cómo se distribuye el tiempo de estudio y abrió una vía para estimar créditos.">
+<title>¿Cómo estudian los alumnos? | VAC Analyticals</title>
+<link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
+<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="banner.css">
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="index.html#que-es-vac">¿Qué es VAC?</a>
+      <a href="index.html#metodologia">Analíticas</a>
+      <a href="index.html#caso">Experiencias</a>
+      <a href="index.html#publicaciones">Publicaciones</a>
+      <a href="sobre-nosotros.html">Sobre nosotros</a>
+      <a href="historia.html" aria-current="page">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="hero story-hero">
+    <div class="wrap">
+      <a href="historia.html">Volver al Blog</a>
+      <p class="story-topic">Aprendizaje y carga académica</p>
+      <h1>¿Cómo estudian los alumnos?</h1>
+    </div>
+  </div>
+  <div class="wrap layout">
+    <aside class="contents">
+      <details class="history-menu">
+        <summary>Explorar historias</summary>
+        <nav aria-label="Historias del Blog">
+          <ul>
+          <li><a href="origen-de-vac.html">La pregunta que dio origen a VAC</a></li>
+          <li><a href="como-estudian-los-alumnos.html" aria-current="page">¿Cómo estudian los alumnos?</a></li>
+          <li><a href="del-curso-al-plan.html">Del curso al plan de estudios</a></li>
+          <li><a href="datos-publicos-en-sevilla.html">De los registros detallados a los datos públicos</a></li>
+          <li><a href="la-huella-de-la-evaluacion.html">La huella de la evaluación</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="chapter">
+      <p>Para investigar cómo distribuían su tiempo de estudio los estudiantes, se sumaron Boris Atenas, exestudiante de posgrado de la Universidad Católica del Norte (UCN) y académico de la Universidad de Tarapacá (UTA), y Juan Carlos Castro Palacio, profesor titular de la Universitat Politècnica de València (UPV). El trabajo del equipo dio lugar a dos artículos en <cite>Chaos</cite> y al estudio de rediseño de Física UCN.</p>
+        <p>La pandemia de COVID-19 y el paso a la docencia en línea permitieron al equipo observar con más detalle cómo los estudiantes distribuían su tiempo. En el curso estudiado, la dedicación se concentraba en ciertos días y tendía a subir cerca de las evaluaciones. Los registros mostraban patrones del tipo Zipf o Pareto: unos pocos días concentraban mucha actividad y muchos días registraban poca. El equipo interpretó esos patrones a partir de cómo las personas distribuyen su tiempo y responden a incentivos.</p>
+        <p>Hacer el mismo seguimiento en todas las asignaturas de una carrera exigía registros de actividad difíciles de reunir. El equipo volvió a los datos que las universidades guardan habitualmente, como las calificaciones y los intentos de aprobación. Los modelos de agentes reprodujeron regularidades observadas en los datos. Al reunir ambas piezas, el equipo propuso una forma de redistribuir los créditos a partir de la tasa de aprendizaje del grupo.</p>
+        <p class="sources"><a href="https://fisica.ucn.cl/luisberis-velazquez/" target="_blank" rel="noopener noreferrer">Proyecto 040/2021 de la Dirección General de Pregrado (DGPRE) de la UCN</a> · <a href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer"><cite>Chaos</cite> 2022, estudio empírico</a> · <a href="https://doi.org/10.1063/5.0104307" target="_blank" rel="noopener noreferrer"><cite>Chaos</cite> 2022, modelos de agentes</a></p>
+      <nav class="story-next" aria-label="Continuar leyendo">
+        <a href="historia.html">Todas las historias</a>
+        <a href="del-curso-al-plan.html" rel="next">Siguiente historia · Del curso al plan de estudios</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><a href="index.html">Volver a la portada de VAC Analyticals</a></div></footer>
+<script>
+  const header = document.querySelector('.site-header');
+  const updateHeader = () => document.documentElement.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  updateHeader();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeader).observe(header);
+</script>
+</body>
+</html>
