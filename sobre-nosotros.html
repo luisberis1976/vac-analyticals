@@ -40,16 +40,135 @@ a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
 .hero .wrap { padding-block: clamp(43px, 7vw, 86px); }
 .hero p { margin-top: 16px; max-width: 58ch; color: #dce8ee; font-size: 1.1rem; }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .32em; }
-.team-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-.team-photos figure { min-width: 0; overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 8px; }
-.team-photos img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 28%; background: #edf4f2; }
-.team-photos figcaption { margin: 0; padding: 9px 11px 12px; }
-.team-photos figcaption strong { display: block; color: var(--ink); line-height: 1.3; }
+.team-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-block: 22px 0; }
+.team-filter[hidden], .team-card[hidden] { display: none; }
+.team-filter label { font-weight: 680; }
+.team-filter select {
+  max-width: 100%;
+  border: 1px solid #bcc8cc;
+  border-radius: 7px;
+  padding: .55rem .7rem;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+}
+.team-filter select:focus-visible, .team-profile:focus-visible { outline: 3px solid #ce6a31; outline-offset: -3px; }
+.team-count { color: var(--muted); font-size: .9rem; }
+.team-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 20px; margin-top: 18px; }
+.team-card {
+  min-width: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 5px 15px #14233a0c;
+}
+.team-profile {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: white;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.team-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 28%; background: #edf4f2; }
+.team-label { display: block; position: relative; min-height: 5.4rem; padding: 14px 42px 14px 16px; }
+.team-label strong { display: block; line-height: 1.25; font-size: 1.04rem; }
+.team-label small { display: block; margin-top: 4px; color: var(--muted); font-size: .87rem; line-height: 1.35; }
+.team-label::after {
+  content: '+';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 24px;
+  border-radius: 50%;
+  background: #edf4f2;
+  color: var(--teal);
+  text-align: center;
+  line-height: 24px;
+  font-weight: 700;
+}
+.team-profile:hover .team-label { background: #f2f8f5; }
+.profile-dialog {
+  width: min(880px, calc(100% - 28px));
+  max-height: min(86dvh, 760px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 22px 70px #101f3750;
+}
+.profile-dialog::backdrop { background: #101f3785; }
+@media (prefers-reduced-motion: no-preference) {
+  .profile-dialog[open] { animation: profile-enter 260ms cubic-bezier(.2,.75,.3,1) both; }
+  .profile-dialog[open]::backdrop { animation: profile-shade 230ms ease-out both; }
+}
+@keyframes profile-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes profile-shade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.profile-close {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: end;
+  padding: 12px clamp(16px, 3vw, 26px) 6px;
+  background: white;
+}
+.profile-close button {
+  border: 1px solid #b9ccc8;
+  border-radius: 7px;
+  padding: .35rem .65rem;
+  background: #edf4f2;
+  color: var(--teal);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.profile-close button:focus-visible { outline: 3px solid #ce6a31; outline-offset: 2px; }
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 34px);
+  padding: 4px clamp(16px, 4vw, 34px) clamp(20px, 4vw, 32px);
+}
+.profile-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 28%;
+  border-radius: 10px;
+  background: #edf4f2;
+}
+.profile-header {
+  padding-block: 3px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.profile-header h2 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); overflow-wrap: anywhere; }
+.profile-header p { margin-top: 7px; color: var(--teal); }
+.profile-bio { margin-top: 15px; color: var(--muted); }
+.profile-bio p + p { margin-top: 12px; }
+@media (max-width: 600px) {
+  .profile-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .profile-photo { width: min(120px, 100%); }
+}
 .about { display: grid; gap: 44px; padding-block: 44px 64px; }
 .about section > p { max-width: 74ch; margin-top: 12px; }
 .about #trabajo, .about #equipo { scroll-margin-top: 74px; }
-.team-photos { max-width: 960px; }
-.team-photos figcaption { font-size: .9rem; color: var(--muted); }
 footer { background: var(--navy); padding-block: 20px; color: white; }
 footer a { color: var(--mint); }
 @media (max-width: 760px) {
@@ -58,6 +177,9 @@ footer a { color: var(--mint); }
 @media (max-width: 600px) {
   .about #trabajo, .about #equipo { scroll-margin-top: 120px; }
   .team-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 410px) {
+  .team-photos { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
@@ -88,45 +210,161 @@ footer a { color: var(--mint); }
   <div class="wrap about">
     <section id="equipo" aria-labelledby="equipo-titulo">
       <h2 id="equipo-titulo">Equipo</h2>
-      <p>Somos un equipo de investigación de Chile y España. Estudiamos cómo los créditos, la secuencia de las asignaturas y las prácticas de evaluación influyen en el avance de los estudiantes.</p>
+      <p>Somos un equipo interdisciplinario de Chile y España que estudia cómo funcionan los programas universitarios, qué explica sus resultados y cómo podrían mejorar. Desarrollamos la metodología VAC y la aplicamos en estudios de caso para conectar el diseño curricular con la experiencia formativa, la progresión, la titulación y los costos de matrícula. Con ese trabajo buscamos aportar evidencia a la gestión universitaria y a las políticas públicas de educación superior.</p>
+      <div class="team-filter" hidden>
+        <label for="team-institution">Filtrar por institución</label>
+        <select id="team-institution">
+          <option value="">Todas las instituciones</option>
+          <option>Universidad Católica del Norte</option>
+          <option>Universidad de Tarapacá</option>
+          <option>Queen Mary University of London</option>
+          <option>Universitat Politècnica de València</option>
+          <option>Universidad de Sevilla</option>
+          <option>Universidad del Desarrollo</option>
+        </select>
+        <span class="team-count" role="status"></span>
+      </div>
       <div class="team-photos">
-          <figure>
-            <img src="imagenes/Luisberis_Velazquez.jpg" alt="" loading="lazy">
-            <figcaption><strong>Dr. Luisberis Velázquez</strong>Profesor asociado<br>Universidad Católica del Norte<br>Antofagasta, Chile</figcaption>
-          </figure>
-          <figure>
+        <div class="team-card">
+          <button class="team-profile" type="button" aria-haspopup="dialog">
             <img src="imagenes/Boris_Atenas.png" alt="" loading="lazy">
-            <figcaption><strong>Dr. Boris Atenas</strong>Profesor asistente<br>Universidad de Tarapacá<br>Arica, Chile</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Juan_Carlos_Castro_Palacio.jpg" alt="" loading="lazy">
-            <figcaption><strong>Dr. Juan Carlos Castro Palacio</strong>Profesor titular<br>Universitat Politècnica de València<br>València, España</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Norge_Cruz_Hernandez.jpg" alt="" loading="lazy">
-            <figcaption><strong>Dr. Norge Cruz Hernández</strong>Profesor titular<br>Universidad de Sevilla<br>Sevilla, España</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Ruben_Quintero_Lores.png" alt="" loading="lazy">
-            <figcaption><strong>M. Sc. Rubén Quintero Lores</strong>Ingeniero informático<br>Universidad de Sevilla<br>Sevilla, España</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Juan_Antonio_Monsoriu.jpg" alt="" loading="lazy">
-            <figcaption><strong>Dr. Juan Antonio Monsoriu</strong>Catedrático<br>Universitat Politècnica de València<br>València, España</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Sergio_Curilef.png" alt="" loading="lazy">
-            <figcaption><strong>Dr. Sergio Curilef</strong>Profesor titular<br>Universidad Católica del Norte<br>Antofagasta, Chile</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Ignacio_Ormazabal.jpg" alt="" loading="lazy">
-            <figcaption><strong>Dr. Ignacio Ormazábal</strong>Investigador<br>Universidad del Desarrollo<br>Santiago, Chile</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/Yuvineza_Gomez.png" alt="" loading="lazy">
-            <figcaption><strong>Dra. Yuvineza Gómez</strong>Académica<br>Universidad Católica del Norte<br>Antofagasta, Chile</figcaption>
-          </figure>
+            <span class="team-label">
+              <strong>Dr. Boris Atenas Núñez</strong>
+              <small>Universidad de Tarapacá</small>
+            </span>
+          </button>
+          <template>
+            <p>Profesor asistente de la Facultad de Ciencias de la Universidad de Tarapacá (UTA), en Arica.</p>
+            <p>Es doctor en Física por la Universidad Católica del Norte (2021) y profesor de Física por la Universidad de Tarapacá. Antes de incorporarse a la UTA fue académico e investigador postdoctoral en la Universidad Católica del Norte.</p>
+            <p>Su investigación se sitúa en la mecánica estadística, los sistemas complejos y la física no lineal, con trabajos sobre la dinámica y la termodinámica de sistemas con interacciones de largo alcance.</p>
+            <p>En VAC Analyticals participa en el desarrollo de la metodología desde sus primeras etapas: es coautor de los estudios sobre rediseño curricular adaptativo basado en indicadores de progresión estudiantil, sobre la relación entre indicadores de aseguramiento de la calidad y diseño curricular, y sobre métodos cuantitativos para estimar la carga de trabajo de los estudiantes.</p>
+            <p><a href="como-estudian-los-alumnos.html">Cómo estudian los alumnos</a></p>
+          </template>
         </div>
+        <div class="team-card">
+          <button class="team-profile" type="button" aria-haspopup="dialog">
+            <img src="imagenes/Juan_Carlos_Castro_Palacio.jpg" alt="" loading="lazy">
+            <span class="team-label">
+              <strong>Dr. Juan Carlos Castro Palacio</strong>
+              <small>Queen Mary University of London</small>
+            </span>
+          </button>
+          <template>
+            <p>Investigador postdoctoral en la School of Engineering and Materials Science de Queen Mary University of London. Hasta 2026 fue profesor titular del Departamento de Física Aplicada de la Universitat Politècnica de València (UPV).</p>
+            <p>Es licenciado y magíster en Física Nuclear y doctor en Física por el InSTEC de La Habana, y doctor en Matemática Aplicada por la UPV (2021). Ha trabajado en la Universidad de Tokio, la Universidad de Basilea, el Imperial College London y la Universidad Politécnica de Madrid, y ha dirigido ocho tesis doctorales.</p>
+            <p>Su investigación combina la simulación molecular y la mecánica estadística con la modelización matemática de sistemas estocásticos. En el ámbito educativo trabaja en analítica curricular (créditos ECTS, inflación de calificaciones, tasas de graduación), analítica del aprendizaje y laboratorios de física con teléfonos inteligentes.</p>
+            <p>En VAC Analyticals aporta la modelización estocástica y el análisis cuantitativo de los grados de ingeniería en España.</p>
+            <p><a href="del-curso-al-plan.html">Del curso al plan de estudios</a></p>
+          </template>
+        </div>
+        <div class="team-card">
+          <button class="team-profile" type="button" aria-haspopup="dialog">
+            <img src="imagenes/Norge_Cruz_Hernandez.jpg" alt="" loading="lazy">
+            <span class="team-label">
+              <strong>Dr. Norge Cruz Hernández</strong>
+              <small>Universidad de Sevilla</small>
+            </span>
+          </button>
+          <template>
+            <p>Profesor titular del Departamento de Física Aplicada I de la Universidad de Sevilla (US), donde integra el grupo de investigación Simulación y Aplicación de Materiales (FQM-401).</p>
+            <p>Su investigación se centra en la simulación computacional y la caracterización de materiales, con colaboraciones nacionales e internacionales en física de materiales y física teórica. Participa como profesor en el programa de doctorado Instalaciones y Sistemas para la Industria de la US.</p>
+            <p>En VAC Analyticals contribuye a la colaboración con la Universidad de Sevilla. Es coautor de los estudios sobre la relación entre indicadores de aseguramiento de la calidad y diseño curricular, y codirige la tesis doctoral de Rubén Quintero Lores sobre herramientas de analítica curricular para grados del Espacio Europeo de Educación Superior.</p>
+            <p><a href="datos-publicos-en-sevilla.html">Datos académicos de Sevilla</a></p>
+          </template>
+        </div>
+        <div class="team-card">
+          <button class="team-profile" type="button" aria-haspopup="dialog">
+            <img src="imagenes/Sergio_Curilef.png" alt="" loading="lazy">
+            <span class="team-label">
+              <strong>Dr. Sergio Curilef Huichalaf</strong>
+              <small>Universidad Católica del Norte</small>
+            </span>
+          </button>
+          <template>
+            <p>Profesor titular del Departamento de Física de la Universidad Católica del Norte (UCN), en Antofagasta.</p>
+            <p>Ha tenido una destacada trayectoria en gestión académica en la UCN. Fue director del Departamento de Física (2017–2020), del Doctorado en Ciencias con mención en Física y del Magíster en Ciencias con mención en Física. También dirigió los proyectos de creación de la Licenciatura en Física y del Doctorado en Física, y fue representante académico ante el Consejo Superior de la universidad (2021–2024).</p>
+            <p>Su investigación aborda los sistemas fuera del equilibrio, los fenómenos no lineales y los sistemas complejos. Ha sido investigador principal de varios proyectos FONDECYT y organizador del International Workshop on Statistical Physics.</p>
+            <p>En VAC Analyticals aporta su experiencia en física estadística y su conocimiento de la gestión de programas de pregrado y posgrado. Ha participado en estudios de la UCN sobre retención y deserción estudiantil.</p>
+          </template>
+        </div>
+        <div class="team-card">
+          <button class="team-profile" type="button" aria-haspopup="dialog">
+            <img src="imagenes/Yuvineza_Gomez.png" alt="" loading="lazy">
+            <span class="team-label">
+              <strong>Dra. Yuvineza Gómez Leyton</strong>
+              <small>Universidad Católica del Norte</small>
+            </span>
+          </button>
+          <template>
+            <p>Académica del Departamento de Física de la Universidad Católica del Norte (UCN), en Antofagasta.</p>
+            <p>Es licenciada en Física con mención en Astronomía, y magíster y doctora en Ciencias con mención en Física por la UCN (2022). También tiene formación en divulgación científica por la Universidad de Antofagasta. Fue investigadora postdoctoral en el Instituto Milenio Ckelar Volcanes.</p>
+            <p>Su investigación abarca la física estadística, la astrofísica y la modelación computacional, con aplicaciones que van de los sistemas estelares y la gravitación a la evaluación del riesgo volcánico. Tiene una activa labor de comunicación científica.</p>
+            <p>En 2024 recibió una mención honrosa en el Premio Referente Mujer STEM y el reconocimiento al mejor docente por hora de la Facultad de Ciencias de la UCN.</p>
+          </template>
+        </div>
+        <div class="team-card">
+          <button class="team-profile" type="button" aria-haspopup="dialog">
+            <img src="imagenes/Juan_Antonio_Monsoriu.jpg" alt="" loading="lazy">
+            <span class="team-label">
+              <strong>Dr. Juan Antonio Monsoriu Serra</strong>
+              <small>Universitat Politècnica de València</small>
+            </span>
+          </button>
+          <template>
+            <p>Catedrático del Departamento de Física Aplicada de la Universitat Politècnica de València (UPV), con docencia en la Escuela Técnica Superior de Ingeniería Aeroespacial y Diseño Industrial. Es investigador del Centro de Tecnologías Físicas: Acústica, Materiales y Astrofísica de la UPV.</p>
+            <p>Es investigador de referencia del Diffractive Optics Group, que diseña elementos ópticos difractivos para lentes intraoculares y de contacto, y trabaja en atrapamiento y encriptación ópticos. Paralelamente desarrolla una línea consolidada en enseñanza de la física, centrada en laboratorios experimentales con teléfonos inteligentes. Su labor docente e investigadora ha recibido numerosos reconocimientos de la UPV.</p>
+            <p>En VAC Analyticals colabora con el equipo de la UPV y aporta su experiencia en innovación educativa en ingeniería. Participó en el estudio sobre las prácticas de evaluación y la inflación de notas.</p>
+            <p><a href="la-huella-de-la-evaluacion.html">La huella de la evaluación</a></p>
+          </template>
+        </div>
+        <div class="team-card">
+          <button class="team-profile" type="button" aria-haspopup="dialog">
+            <img src="imagenes/Ignacio_Ormazabal.jpg" alt="" loading="lazy">
+            <span class="team-label">
+              <strong>Dr. Ignacio Ormazábal Inostroza</strong>
+              <small>Universidad del Desarrollo</small>
+            </span>
+          </button>
+          <template>
+            <p>Investigador postdoctoral del Instituto de Data Science de la Facultad de Ingeniería de la Universidad del Desarrollo (UDD), en Santiago.</p>
+            <p>Es físico, licenciado, magíster y doctor en Ciencias Físicas por la Universidad de Concepción.</p>
+            <p>Su investigación aplica la física estadística y los sistemas complejos a fenómenos sociales mediante modelos basados en agentes. Ha publicado trabajos sobre procesos de enseñanza-aprendizaje, comunicación científica, conflictos civiles, distribución de la riqueza y eficiencia parlamentaria, en revistas como <em>Physica A</em>, <em>Physical Review E</em>, <em>Public Understanding of Science</em> y <em>Chaos, Solitons &amp; Fractals</em>.</p>
+            <p>En VAC Analyticals desarrolla los modelos basados en agentes que permiten estudiar cómo las decisiones de gestión docente, como la evaluación, la carga de trabajo y el reconocimiento de créditos, se traducen en la progresión de los estudiantes.</p>
+            <p><a href="#trabajo">Investigación en curso</a></p>
+          </template>
+        </div>
+        <div class="team-card">
+          <button class="team-profile" type="button" aria-haspopup="dialog">
+            <img src="imagenes/Ruben_Quintero_Lores.png" alt="" loading="lazy">
+            <span class="team-label">
+              <strong>M. Sc. Rubén Quintero Lores</strong>
+              <small>Universidad de Sevilla</small>
+            </span>
+          </button>
+          <template>
+            <p>Ingeniero informático y doctorando del Departamento de Física Aplicada I de la Universidad de Sevilla, adscrito a la Escuela Politécnica Superior.</p>
+            <p>Desarrolla su tesis doctoral, «Herramientas de analítica curricular para el estudio de grados en el Espacio Europeo de Educación Superior», en el programa de doctorado Instalaciones y Sistemas para la Industria, bajo la dirección de Luisberis Velázquez Abad (UCN) y Norge Cruz Hernández (US).</p>
+            <p>Se incorporó a VAC Analyticals en 2024 para contribuir al desarrollo del servicio de información académica, una plataforma en construcción que permite comparar propuestas de rediseño curricular. Su trabajo consiste en convertir los modelos de la metodología VAC en algoritmos y herramientas interactivas que estiman el efecto de cambios en los créditos y en la secuencia de asignaturas sobre la progresión estudiantil y los costos de matrícula.</p>
+            <p><a href="#trabajo">Investigación en curso</a></p>
+          </template>
+        </div>
+        <div class="team-card">
+          <button class="team-profile" type="button" aria-haspopup="dialog">
+            <img src="imagenes/Luisberis_Velazquez.jpg" alt="" loading="lazy">
+            <span class="team-label">
+              <strong>Dr. Luisberis Velázquez Abad</strong>
+              <small>Universidad Católica del Norte</small>
+            </span>
+          </button>
+          <template>
+            <p>Profesor asociado del Departamento de Física de la Universidad Católica del Norte (UCN), en Antofagasta.</p>
+            <p>Es licenciado y magíster en Física Nuclear y doctor en Ciencias Físicas (2007) por el Instituto Superior de Tecnologías y Ciencias Aplicadas (InSTEC) de La Habana. Ha sido investigador principal de proyectos FONDECYT y de innovación docente en la UCN, y participa en el Núcleo de Modelación y Simulación Científica y en el Grupo de Investigación e Innovación Docente de esa universidad.</p>
+            <p>Ha sido editor invitado de números especiales en las revistas <em>Chaos</em> (AIP) y <em>Entropy</em> (MDPI).</p>
+            <p>Su investigación abarca la mecánica estadística, la estadística matemática, la física computacional y las aplicaciones interdisciplinarias de la física estadística. En los últimos años ha llevado estas herramientas a la educación superior, donde desarrolla modelos estocásticos de la progresión estudiantil y la metodología de analítica curricular VAC para el rediseño de planes de estudio.</p>
+            <p><a href="origen-de-vac.html">Origen de VAC</a></p>
+          </template>
+        </div>
+      </div>
     </section>
     <section aria-labelledby="trabajo">
       <h2 id="trabajo">En qué estamos trabajando</h2>
@@ -136,7 +374,59 @@ footer a { color: var(--mint); }
       <p>La formulación y la interpretación de los modelos parten del trabajo del equipo de investigación. La inteligencia artificial puede ayudar a explorar escenarios y comunicar resultados.</p>
     </section>
   </div>
+  <dialog class="profile-dialog" aria-labelledby="profile-name">
+    <form class="profile-close" method="dialog"><button type="submit" autofocus>Cerrar</button></form>
+    <div class="profile-layout">
+      <img class="profile-photo" alt="">
+      <div>
+        <div class="profile-header">
+          <h2 id="profile-name"></h2>
+          <p id="profile-institution"></p>
+        </div>
+        <div class="profile-bio"></div>
+      </div>
+    </div>
+  </dialog>
 </main>
 <footer><div class="wrap"><a href="index.html">Volver a la portada de VAC Analyticals</a></div></footer>
+<script>
+  const teamFilter = document.querySelector('.team-filter');
+  const institution = document.getElementById('team-institution');
+  const cards = [...document.querySelectorAll('.team-card')].map(card => ({
+    card,
+    institution: card.querySelector('.team-label small').textContent
+  }));
+  const teamCount = document.querySelector('.team-count');
+  const profileDialog = document.querySelector('.profile-dialog');
+  const profileName = document.getElementById('profile-name');
+  const profileInstitution = document.getElementById('profile-institution');
+  const profileBio = document.querySelector('.profile-bio');
+  const profilePhoto = document.querySelector('.profile-photo');
+
+  for (const entry of cards) {
+    entry.card.querySelector('.team-profile').addEventListener('click', () => {
+      profileName.textContent = entry.card.querySelector('.team-label strong').textContent;
+      profileInstitution.textContent = entry.institution;
+      profilePhoto.src = entry.card.querySelector('img').src;
+      profileBio.replaceChildren(entry.card.querySelector('template').content.cloneNode(true));
+      profileDialog.showModal();
+      profileDialog.scrollTop = 0;
+    });
+  }
+  profileDialog.addEventListener('click', event => {
+    if (event.target === profileDialog) profileDialog.close();
+  });
+
+  institution.addEventListener('change', () => {
+    let visible = 0;
+    for (const entry of cards) {
+      const show = !institution.value || entry.institution === institution.value;
+      entry.card.hidden = !show;
+      if (show) visible++;
+    }
+    teamCount.textContent = visible === 1 ? '1 integrante' : visible + ' integrantes';
+  });
+  teamFilter.hidden = false;
+</script>
 </body>
 </html>
