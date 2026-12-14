@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tracking student progression helped explain how credits, course sequencing and prerequisites shape students' paths through a programme.">
+<title>From individual courses to the curriculum | VAC Analyticals</title>
+<link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
+<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="banner.css">
+<link rel="alternate" hreflang="es" href="del-curso-al-plan.html">
+<link rel="alternate" hreflang="en" href="del-curso-al-plan.en.html">
+<script src="idioma.js" defer></script></head>
+<body id="inicio">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.en.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.en.html#que-es-vac">What is VAC?</a>
+      <a href="index.en.html#metodologia">Analytics</a>
+      <a href="index.en.html#caso">Case studies</a>
+      <a href="index.en.html#publicaciones">Publications</a>
+      <a href="sobre-nosotros.en.html">About us</a>
+      <a href="historia.en.html" aria-current="page">Blog</a>
+      <a href="contacto.en.html">Contact</a>
+    <span class="site-language" role="group" aria-label="Language"><a href="del-curso-al-plan.html" hreflang="es" lang="es" aria-label="Español">ES</a><span lang="en" aria-current="true">EN</span></span></nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="hero story-hero">
+    <div class="wrap">
+      <a href="historia.en.html">Back to the blog</a>
+      <p class="story-topic">Student progression</p>
+      <h1>From individual courses to the curriculum</h1>
+    </div>
+  </div>
+  <div class="wrap layout">
+    <aside class="contents">
+      <details class="history-menu">
+        <summary>Explore stories</summary>
+        <nav aria-label="Blog stories">
+          <ul>
+          <li><a href="origen-de-vac.en.html">The question that led to VAC</a></li>
+          <li><a href="como-estudian-los-alumnos.en.html">How do students study?</a></li>
+          <li><a href="del-curso-al-plan.en.html" aria-current="page">From individual courses to the curriculum</a></li>
+          <li><a href="datos-publicos-en-sevilla.en.html">From detailed records to public data</a></li>
+          <li><a href="la-huella-de-la-evaluacion.en.html">What grades reveal about assessment</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="chapter">
+      <p>Physics offered another way to interpret the data. In the case studied, the number of students reaching each level fell approximately exponentially, much like radiation attenuating as it travels through a medium. Tracking showed how many students reached each course, when they took and passed it, and how long they spent there if they needed more attempts.</p>
+        <p>In the Physics degree with a specialisation in Astronomy at Universidad Católica del Norte (UCN), this information helped the team study how credit allocation, course placement and prerequisites shaped student progression. This led to the first version of <strong>VAC</strong>, as Velázquez, Atenas and Castro Palacio called their method for jointly adjusting programme credits and course sequencing.</p>
+        <p class="sources"><a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">UCN physics curriculum redesign study, <cite>Studies in Higher Education</cite> 2024</a></p>
+      <nav class="story-next" aria-label="Continue reading">
+        <a href="historia.en.html">All stories</a>
+        <a href="datos-publicos-en-sevilla.en.html" rel="next">Next story · From detailed records to public data</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><a href="index.en.html">Back to the VAC Analyticals home page</a></div></footer>
+<script>
+  const header = document.querySelector('.site-header');
+  const updateHeader = () => document.documentElement.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  updateHeader();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeader).observe(header);
+</script>
+</body>
+</html>

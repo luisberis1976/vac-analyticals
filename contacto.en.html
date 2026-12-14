@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Contact the VAC Analyticals team with questions, ideas for case studies or contributions to the blog.">
+<title>Contact | VAC Analyticals</title>
+<link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
+<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="banner.css">
+<style>
+.contact-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: clamp(24px, 6vw, 78px); padding-block: clamp(28px, 6vw, 68px); }
+.contact-intro h2, .contact-form h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); }
+.contact-intro p { margin-top: 12px; color: var(--muted); }
+.contact-form { display: grid; gap: 16px; padding: clamp(16px, 4vw, 32px); background: white; border: 1px solid var(--line); border-radius: 12px; }
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.contact-field { display: grid; gap: 5px; min-width: 0; }
+.contact-field label { font-weight: 650; }
+.contact-field label span { font-size: .88em; color: var(--muted); font-weight: 400; }
+.contact-field :is(input, select, textarea) { width: 100%; padding: .65rem .75rem; border: 1px solid #bcc8cc; border-radius: 6px; color: var(--ink); background: #fff; font: inherit; }
+.contact-field textarea { min-height: 8rem; resize: vertical; }
+.contact-field :is(input, select, textarea):focus-visible, .contact-form button:focus-visible { outline: 3px solid #ce6a31; outline-offset: 2px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-form button { padding: .65rem 1rem; color: white; background: var(--teal); border: 0; border-radius: 7px; font: inherit; font-weight: 700; cursor: pointer; }
+.contact-form button.secondary { color: var(--teal); background: #edf4f2; }
+.contact-form button:disabled { color: #354550; background: #dce4e6; cursor: default; }
+.form-note { color: var(--muted); font-size: .92rem; }
+@media (max-width: 760px) { .contact-layout { grid-template-columns: 1fr; } }
+@media (max-width: 440px) { .contact-fields { grid-template-columns: 1fr; } }
+</style>
+<link rel="alternate" hreflang="es" href="contacto.html">
+<link rel="alternate" hreflang="en" href="contacto.en.html">
+<script src="idioma.js" defer></script></head>
+<body id="inicio">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.en.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.en.html#que-es-vac">What is VAC?</a>
+      <a href="index.en.html#metodologia">Analytics</a>
+      <a href="index.en.html#caso">Case studies</a>
+      <a href="index.en.html#publicaciones">Publications</a>
+      <a href="sobre-nosotros.en.html">About us</a>
+      <a href="historia.en.html">Blog</a>
+      <a href="contacto.en.html" aria-current="page">Contact</a>
+    <span class="site-language" role="group" aria-label="Language"><a href="contacto.html" hreflang="es" lang="es" aria-label="Español">ES</a><span lang="en" aria-current="true">EN</span></span></nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Contact</h1>
+      <p>Get in touch if you have a question about educational analytics, would like to collaborate with the team or have an experience to share on the blog.</p>
+    </div>
+  </div>
+  <div class="wrap contact-layout">
+    <section class="contact-intro" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Email us directly <strong id="contact-address">contact@vac-analyticals.com</strong></p>
+    </section>
+    <form class="contact-form" aria-labelledby="form-title" aria-describedby="form-status">
+      <h2 id="form-title">Your message</h2>
+      <div class="contact-fields">
+        <div class="contact-field">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="contact-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+      </div>
+      <div class="contact-field">
+        <label for="institution">Institution <span>(optional)</span></label>
+        <input id="institution" name="institution" autocomplete="organization" maxlength="160">
+      </div>
+      <div class="contact-field">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic" required>
+          <option value="">Select a topic</option>
+          <option value="metodologia">Question about educational analytics</option>
+          <option value="caso">Propose a collaboration</option>
+          <option value="blog">Blog contribution</option>
+          <option value="otro">Other topic</option>
+        </select>
+      </div>
+      <div class="contact-field">
+        <label for="message">Message</label>
+        <p class="form-note" id="message-hint" aria-live="polite" hidden></p>
+        <textarea id="message" name="message" maxlength="1600" aria-describedby="message-hint" required></textarea>
+      </div>
+      <div class="contact-actions">
+        <button type="submit" disabled>Open in Gmail</button>
+        <button type="button" class="secondary" id="copy-message" disabled>Copy message</button>
+      </div>
+      <p class="form-note" id="form-status" role="status">Review and send the message in Gmail, or copy it to use another email service.</p>
+      <div id="copy-fallback" hidden>
+        <div class="contact-field">
+          <label for="message-to-copy">Message ready to copy</label>
+          <textarea id="message-to-copy" readonly></textarea>
+        </div>
+      </div>
+    </form>
+  </div>
+</main>
+<footer><div class="wrap"><a href="index.en.html">Back to the VAC Analyticals home page</a></div></footer>
+<script>
+  const form = document.querySelector('.contact-form');
+  const address = document.getElementById('contact-address').textContent.trim();
+  const topic = form.elements.topic;
+  const requestedTopic = new URLSearchParams(location.search).get('tema');
+  const messageHint = document.getElementById('message-hint');
+  const topicHints = {
+    metodologia: 'Tell us which concept, indicator or publication your question is about.',
+    caso: 'Tell us what you would like to explore with the team and, if applicable, which institution or programme you work with.',
+    blog: 'Share the main idea of your story. You can send a draft later.'
+  };
+
+  function updateMessageHint() {
+    const hint = topicHints[topic.value];
+    messageHint.textContent = hint || '';
+    messageHint.hidden = !hint;
+  }
+  const copyButton = document.getElementById('copy-message');
+  const feedback = document.getElementById('form-status');
+  const fallback = document.getElementById('copy-fallback');
+  const copyField = document.getElementById('message-to-copy');
+
+  if ([...topic.options].some(option => option.value === requestedTopic)) {
+    topic.value = requestedTopic;
+  }
+  topic.addEventListener('change', updateMessageHint);
+  updateMessageHint();
+  form.querySelector('button[type="submit"]').disabled = false;
+  copyButton.disabled = false;
+
+  function prepareMessage() {
+    if (!form.reportValidity()) return null;
+
+    const fields = new FormData(form);
+    const subject = 'VAC Analyticals | ' + topic.selectedOptions[0].textContent;
+    const body = [
+      'Name: ' + fields.get('name').trim(),
+      'Email: ' + fields.get('email').trim(),
+      'Institution: ' + (fields.get('institution').trim() || 'Not specified'),
+      '',
+      fields.get('message').trim()
+    ].join('\n');
+    return { subject, body };
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const message = prepareMessage();
+    if (!message) return;
+
+    const gmail = new URL('https://mail.google.com/mail/');
+    gmail.search = new URLSearchParams({
+      view: 'cm',
+      fs: '1',
+      to: address,
+      su: message.subject,
+      body: message.body
+    });
+    window.open(gmail.href, '_blank', 'noopener,noreferrer');
+    feedback.textContent = 'Review the draft in the Gmail tab and send it from there.';
+  });
+
+  copyButton.addEventListener('click', async () => {
+    const message = prepareMessage();
+    if (!message) return;
+
+    const text = 'To: ' + address + '\nSubject: ' + message.subject + '\n\n' + message.body;
+    try {
+      await navigator.clipboard.writeText(text);
+      fallback.hidden = true;
+      feedback.textContent = 'Message copied. Paste it into a new email.';
+    } catch {
+      copyField.value = text;
+      fallback.hidden = false;
+      copyField.focus();
+      copyField.select();
+      feedback.textContent = 'Copy the selected text and paste it into a new email.';
+    }
+  });
+</script>
+</body>
+</html>

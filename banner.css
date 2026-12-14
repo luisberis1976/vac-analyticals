@@ -60,3 +60,26 @@ html {
   }
   .site-nav { gap: 8px 18px; font-size: .87rem; }
 }
+
+.site-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #9db5ad;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.site-language a, .site-language [aria-current] {
+  min-inline-size: 32px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  text-align: center;
+  line-height: 1.5;
+}
+.site-language [aria-current] {
+  background: #005b50;
+  color: #fff;
+  font-weight: 750;
+}
+.site-language a:hover, .site-language a:focus-visible { background: #e2eee9; }

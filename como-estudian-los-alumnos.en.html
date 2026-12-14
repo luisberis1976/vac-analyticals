@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Online teaching made it possible to observe how students allocate study time and opened a way to estimate academic credits.">
+<title>How do students study? | VAC Analyticals</title>
+<link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
+<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="banner.css">
+<link rel="alternate" hreflang="es" href="como-estudian-los-alumnos.html">
+<link rel="alternate" hreflang="en" href="como-estudian-los-alumnos.en.html">
+<script src="idioma.js" defer></script></head>
+<body id="inicio">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.en.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.en.html#que-es-vac">What is VAC?</a>
+      <a href="index.en.html#metodologia">Analytics</a>
+      <a href="index.en.html#caso">Case studies</a>
+      <a href="index.en.html#publicaciones">Publications</a>
+      <a href="sobre-nosotros.en.html">About us</a>
+      <a href="historia.en.html" aria-current="page">Blog</a>
+      <a href="contacto.en.html">Contact</a>
+    <span class="site-language" role="group" aria-label="Language"><a href="como-estudian-los-alumnos.html" hreflang="es" lang="es" aria-label="Español">ES</a><span lang="en" aria-current="true">EN</span></span></nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="hero story-hero">
+    <div class="wrap">
+      <a href="historia.en.html">Back to the blog</a>
+      <p class="story-topic">Learning and workload</p>
+      <h1>How do students study?</h1>
+    </div>
+  </div>
+  <div class="wrap layout">
+    <aside class="contents">
+      <details class="history-menu">
+        <summary>Explore stories</summary>
+        <nav aria-label="Blog stories">
+          <ul>
+          <li><a href="origen-de-vac.en.html">The question that led to VAC</a></li>
+          <li><a href="como-estudian-los-alumnos.en.html" aria-current="page">How do students study?</a></li>
+          <li><a href="del-curso-al-plan.en.html">From individual courses to the curriculum</a></li>
+          <li><a href="datos-publicos-en-sevilla.en.html">From detailed records to public data</a></li>
+          <li><a href="la-huella-de-la-evaluacion.en.html">What grades reveal about assessment</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="chapter">
+      <p>Boris Atenas, a former graduate student at Universidad Católica del Norte (UCN) and faculty member at Universidad de Tarapacá (UTA), and Juan Carlos Castro Palacio, a professor at Universitat Politècnica de València (UPV), joined the team to investigate how students allocated their study time. Their work led to two articles in <cite>Chaos</cite> and the study on redesigning the physics curriculum at UCN.</p>
+        <p>The COVID-19 pandemic and the shift to online teaching allowed the team to see in greater detail how students allocated their time. In the course studied, work clustered on certain days and tended to increase around assessments. The records showed Zipf- or Pareto-like patterns: a few days accounted for a great deal of activity, while many days recorded very little. The team interpreted these patterns in terms of how people allocate their time and respond to incentives.</p>
+        <p>Replicating that kind of monitoring across every course in a programme would require activity logs that are difficult to collect. The team returned to records that universities already keep, such as grades and attempts to pass a course. Agent-based models reproduced regularities observed in the data. By bringing both strands together, the team proposed a way to reallocate credits based on the group's learning rate.</p>
+        <p class="sources"><a href="https://fisica.ucn.cl/luisberis-velazquez/" target="_blank" rel="noopener noreferrer">Project 040/2021, Office of Undergraduate Education (DGPRE), UCN</a> · <a href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer"><cite>Chaos</cite> 2022, empirical study</a> · <a href="https://doi.org/10.1063/5.0104307" target="_blank" rel="noopener noreferrer"><cite>Chaos</cite> 2022, agent-based models</a></p>
+      <nav class="story-next" aria-label="Continue reading">
+        <a href="historia.en.html">All stories</a>
+        <a href="del-curso-al-plan.en.html" rel="next">Next story · From individual courses to the curriculum</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><a href="index.en.html">Back to the VAC Analyticals home page</a></div></footer>
+<script>
+  const header = document.querySelector('.site-header');
+  const updateHeader = () => document.documentElement.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  updateHeader();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeader).observe(header);
+</script>
+</body>
+</html>
