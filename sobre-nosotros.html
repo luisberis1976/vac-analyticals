@@ -74,6 +74,7 @@ a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
   text-align: left;
   cursor: pointer;
 }
+.team-card img, .profile-photo { filter: grayscale(100%); }
 .team-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 28%; background: #edf4f2; }
 .team-label { display: block; position: relative; min-height: 5.4rem; padding: 14px 42px 14px 16px; }
 .team-label strong { display: block; line-height: 1.25; font-size: 1.04rem; }
@@ -168,14 +169,14 @@ a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
 }
 .about { display: grid; gap: 44px; padding-block: 44px 64px; }
 .about section > p { max-width: 74ch; margin-top: 12px; }
-.about #trabajo, .about #equipo { scroll-margin-top: 74px; }
+.about #equipo { scroll-margin-top: 74px; }
 footer { background: var(--navy); padding-block: 20px; color: white; }
 footer a { color: var(--mint); }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 32px); }
 }
 @media (max-width: 600px) {
-  .about #trabajo, .about #equipo { scroll-margin-top: 120px; }
+  .about #equipo { scroll-margin-top: 120px; }
   .team-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 @media (max-width: 410px) {
@@ -210,7 +211,7 @@ footer a { color: var(--mint); }
   <div class="wrap about">
     <section id="equipo" aria-labelledby="equipo-titulo">
       <h2 id="equipo-titulo">Equipo</h2>
-      <p>Somos un equipo interdisciplinario de Chile y España que estudia cómo funcionan los programas universitarios, qué explica sus resultados y cómo podrían mejorar. Desarrollamos la metodología VAC y la aplicamos en estudios de caso para conectar el diseño curricular con la experiencia formativa, la progresión, la titulación y los costos de matrícula. Con ese trabajo buscamos aportar evidencia a la gestión universitaria y a las políticas públicas de educación superior.</p>
+      <p>Somos un equipo interdisciplinario de Chile y España que estudia cómo funcionan los programas universitarios, qué explica sus resultados y cómo podrían mejorar. En nuestros estudios de caso analizamos cómo el diseño curricular se relaciona con la experiencia formativa, la progresión estudiantil, la titulación y los costos de matrícula. Con ese trabajo buscamos aportar evidencia a la gestión universitaria y a las políticas públicas de educación superior.</p>
       <div class="team-filter" hidden>
         <label for="team-institution">Filtrar por institución</label>
         <select id="team-institution">
@@ -238,7 +239,6 @@ footer a { color: var(--mint); }
             <p>Es doctor en Física por la Universidad Católica del Norte (2021) y profesor de Física por la Universidad de Tarapacá. Antes de incorporarse a la UTA fue académico e investigador postdoctoral en la Universidad Católica del Norte.</p>
             <p>Su investigación se sitúa en la mecánica estadística, los sistemas complejos y la física no lineal, con trabajos sobre la dinámica y la termodinámica de sistemas con interacciones de largo alcance.</p>
             <p>En VAC Analyticals participa en el desarrollo de la metodología desde sus primeras etapas: es coautor de los estudios sobre rediseño curricular adaptativo basado en indicadores de progresión estudiantil, sobre la relación entre indicadores de aseguramiento de la calidad y diseño curricular, y sobre métodos cuantitativos para estimar la carga de trabajo de los estudiantes.</p>
-            <p><a href="como-estudian-los-alumnos.html">Cómo estudian los alumnos</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -254,7 +254,6 @@ footer a { color: var(--mint); }
             <p>Es licenciado y magíster en Física Nuclear y doctor en Física por el InSTEC de La Habana, y doctor en Matemática Aplicada por la UPV (2021). Ha trabajado en la Universidad de Tokio, la Universidad de Basilea, el Imperial College London y la Universidad Politécnica de Madrid, y ha dirigido ocho tesis doctorales.</p>
             <p>Su investigación combina la simulación molecular y la mecánica estadística con la modelización matemática de sistemas estocásticos. En el ámbito educativo trabaja en analítica curricular (créditos ECTS, inflación de calificaciones, tasas de graduación), analítica del aprendizaje y laboratorios de física con teléfonos inteligentes.</p>
             <p>En VAC Analyticals aporta la modelización estocástica y el análisis cuantitativo de los grados de ingeniería en España.</p>
-            <p><a href="del-curso-al-plan.html">Del curso al plan de estudios</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -269,7 +268,6 @@ footer a { color: var(--mint); }
             <p>Profesor titular del Departamento de Física Aplicada I de la Universidad de Sevilla (US), donde integra el grupo de investigación Simulación y Aplicación de Materiales (FQM-401).</p>
             <p>Su investigación se centra en la simulación computacional y la caracterización de materiales, con colaboraciones nacionales e internacionales en física de materiales y física teórica. Participa como profesor en el programa de doctorado Instalaciones y Sistemas para la Industria de la US.</p>
             <p>En VAC Analyticals contribuye a la colaboración con la Universidad de Sevilla. Es coautor de los estudios sobre la relación entre indicadores de aseguramiento de la calidad y diseño curricular, y codirige la tesis doctoral de Rubén Quintero Lores sobre herramientas de analítica curricular para grados del Espacio Europeo de Educación Superior.</p>
-            <p><a href="datos-publicos-en-sevilla.html">Datos académicos de Sevilla</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -314,7 +312,6 @@ footer a { color: var(--mint); }
             <p>Catedrático del Departamento de Física Aplicada de la Universitat Politècnica de València (UPV), con docencia en la Escuela Técnica Superior de Ingeniería Aeroespacial y Diseño Industrial. Es investigador del Centro de Tecnologías Físicas: Acústica, Materiales y Astrofísica de la UPV.</p>
             <p>Es investigador de referencia del Diffractive Optics Group, que diseña elementos ópticos difractivos para lentes intraoculares y de contacto, y trabaja en atrapamiento y encriptación ópticos. Paralelamente desarrolla una línea consolidada en enseñanza de la física, centrada en laboratorios experimentales con teléfonos inteligentes. Su labor docente e investigadora ha recibido numerosos reconocimientos de la UPV.</p>
             <p>En VAC Analyticals colabora con el equipo de la UPV y aporta su experiencia en innovación educativa en ingeniería. Participó en el estudio sobre las prácticas de evaluación y la inflación de notas.</p>
-            <p><a href="la-huella-de-la-evaluacion.html">La huella de la evaluación</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -330,7 +327,6 @@ footer a { color: var(--mint); }
             <p>Es físico, licenciado, magíster y doctor en Ciencias Físicas por la Universidad de Concepción.</p>
             <p>Su investigación aplica la física estadística y los sistemas complejos a fenómenos sociales mediante modelos basados en agentes. Ha publicado trabajos sobre procesos de enseñanza-aprendizaje, comunicación científica, conflictos civiles, distribución de la riqueza y eficiencia parlamentaria, en revistas como <em>Physica A</em>, <em>Physical Review E</em>, <em>Public Understanding of Science</em> y <em>Chaos, Solitons &amp; Fractals</em>.</p>
             <p>En VAC Analyticals desarrolla los modelos basados en agentes que permiten estudiar cómo las decisiones de gestión docente, como la evaluación, la carga de trabajo y el reconocimiento de créditos, se traducen en la progresión de los estudiantes.</p>
-            <p><a href="#trabajo">Investigación en curso</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -345,7 +341,6 @@ footer a { color: var(--mint); }
             <p>Ingeniero informático y doctorando del Departamento de Física Aplicada I de la Universidad de Sevilla, adscrito a la Escuela Politécnica Superior.</p>
             <p>Desarrolla su tesis doctoral, «Herramientas de analítica curricular para el estudio de grados en el Espacio Europeo de Educación Superior», en el programa de doctorado Instalaciones y Sistemas para la Industria, bajo la dirección de Luisberis Velázquez Abad (UCN) y Norge Cruz Hernández (US).</p>
             <p>Se incorporó a VAC Analyticals en 2024 para contribuir al desarrollo del servicio de información académica, una plataforma en construcción que permite comparar propuestas de rediseño curricular. Su trabajo consiste en convertir los modelos de la metodología VAC en algoritmos y herramientas interactivas que estiman el efecto de cambios en los créditos y en la secuencia de asignaturas sobre la progresión estudiantil y los costos de matrícula.</p>
-            <p><a href="#trabajo">Investigación en curso</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -361,17 +356,9 @@ footer a { color: var(--mint); }
             <p>Es licenciado y magíster en Física Nuclear y doctor en Ciencias Físicas (2007) por el Instituto Superior de Tecnologías y Ciencias Aplicadas (InSTEC) de La Habana. Ha sido investigador principal de proyectos FONDECYT y de innovación docente en la UCN, y participa en el Núcleo de Modelación y Simulación Científica y en el Grupo de Investigación e Innovación Docente de esa universidad.</p>
             <p>Ha sido editor invitado de números especiales en las revistas <em>Chaos</em> (AIP) y <em>Entropy</em> (MDPI).</p>
             <p>Su investigación abarca la mecánica estadística, la estadística matemática, la física computacional y las aplicaciones interdisciplinarias de la física estadística. En los últimos años ha llevado estas herramientas a la educación superior, donde desarrolla modelos estocásticos de la progresión estudiantil y la metodología de analítica curricular VAC para el rediseño de planes de estudio.</p>
-            <p><a href="origen-de-vac.html">Origen de VAC</a></p>
           </template>
         </div>
       </div>
-    </section>
-    <section aria-labelledby="trabajo">
-      <h2 id="trabajo">En qué estamos trabajando</h2>
-      <p>Desarrollamos la metodología VAC para orientar las decisiones de quienes gestionan programas universitarios. Combinamos la física, la estadística matemática, la teoría de la información, la economía y la computación científica con la investigación en educación superior.</p>
-      <p>Desarrollamos un servicio de información académica que permita a los equipos universitarios comparar propuestas de rediseño. Rubén Quintero Lores se incorporó en 2024 para contribuir a ese desarrollo. Los algoritmos estiman cómo un reajuste de créditos y de la secuencia de las asignaturas podría afectar la progresión estudiantil y los costos de matrícula. Como estas estimaciones se apoyan en el desempeño registrado, incluimos escenarios con asignaturas que presentan indicios de inflación de notas.</p>
-      <p>También trabajamos con modelos basados en agentes para estudiar el efecto de las decisiones de gestión docente. En la <a href="index.html#comparacion-use-upv">comparación entre la Universidad de Sevilla y la Universitat Politècnica de València</a> examinamos cómo se relacionan la carga estimada y el reconocimiento de créditos entre instituciones.</p>
-      <p>La formulación y la interpretación de los modelos parten del trabajo del equipo de investigación. La inteligencia artificial puede ayudar a explorar escenarios y comunicar resultados.</p>
     </section>
   </div>
   <dialog class="profile-dialog" aria-labelledby="profile-name">
