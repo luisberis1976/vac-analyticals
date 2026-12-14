@@ -63,23 +63,36 @@ html {
 
 .site-language {
   display: inline-flex;
+  flex: none;
+}
+.site-language .language-button {
+  display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid #9db5ad;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 86px;
+  padding: 3px 8px;
+  border: 1px solid var(--language-border, #36665d);
   border-radius: 8px;
+  background: #fff;
+  color: #004e45;
+  font-weight: 750;
   white-space: nowrap;
+  text-decoration: none;
 }
-.site-language a, .site-language [aria-current] {
-  min-inline-size: 32px;
+.site-language .language-button:hover,
+.site-language .language-button:focus-visible {
+  background: #e2eee9;
+  text-decoration: none;
+}
+.site-language .language-button:focus-visible {
+  outline: 2px solid #005b50;
+  outline-offset: 2px;
+}
+.site-language .language-button [aria-current] {
   padding: 3px 5px;
-  border-radius: 5px;
-  text-align: center;
-  line-height: 1.5;
-}
-.site-language [aria-current] {
+  border-radius: 4px;
   background: #005b50;
   color: #fff;
-  font-weight: 750;
 }
-.site-language a:hover, .site-language a:focus-visible { background: #e2eee9; }
