@@ -80,6 +80,38 @@ h3 { line-height: 1.23; }
 .cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(46%, 34rem); gap: 22px; margin: 18px -5px 0; padding: 12px 5px 23px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: #a6bfb6 transparent; }
 .cards:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
 .card { min-width: 0; background: #fff; border: 1px solid #d4e4df; border-top: 3px solid #4d8f80; border-radius: 16px; padding: 23px 24px 25px; box-shadow: 0 12px 23px #12352a25, 0 3px 6px #12352a14; }
+.vac-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px;align-items:start}
+.vac-grid details {background:white;border:1px solid #cbded9;border-radius:14px;box-shadow:0 4px 12px #124d4008}
+.vac-grid details:hover,.vac-grid details[open] {border-color:#488e7e}
+.vac-grid details[open] {background:#f3faf7}
+.vac-grid button {display:grid;grid-template-columns:auto 1fr auto;gap:5px 14px;list-style:none;cursor:pointer;padding:20px;line-height:1.4;border-radius:14px}
+
+.vac-grid button {font:inherit;line-height:1.4;text-align:left;color:inherit;border-radius:14px;background:white;border:1px solid #cbded9;width:100%;height:100%}
+.vac-grid button:hover {background:#f3faf7;border-color:#488e7e}
+.vac-grid button::before {content:attr(data-number);font-size:.83rem;font-weight:700;letter-spacing:.05em;padding-top:3px;color:var(--teal)}
+.vac-grid button::after {content:"+";grid-area:1/3;color:var(--teal);background:#e1f3ed;border-radius:50%;width:26px;height:26px;text-align:center;font:21px/26px system-ui}
+.vac-grid button span {grid-column:2/4;color:var(--muted);font-size:.95rem}
+#vac-info {width:min(610px,94vw);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:none;border-radius:18px;color:var(--ink);padding:clamp(18px,4vw,34px);margin:auto}
+#vac-info::backdrop {background:#092d30a8}
+#vac-info header {display:flex;align-items:center;justify-content:space-between;gap:10px;position:static;background:transparent}
+#vac-info button {background:#e1f3ed;color:var(--teal);border:0;border-radius:30px;padding:11px 16px;cursor:pointer;font:inherit}
+#vac-info h2 {font-size:clamp(1.8rem,4vw,2.45rem);margin:16px 0}
+#vac-info .query {color:var(--teal);font-weight:bold;margin-bottom:12px}
+.answer h3 {font-size:1rem;color:var(--teal);margin:16px 0 5px}
+#vac-info a,#vac-info small {display:block;margin-top:20px;padding-top:15px;border-top:1px solid #cbded9;color:var(--teal);font-weight:650}
+html:has(#vac-info[open]) {overflow:hidden}
+@media(max-width:800px){.vac-grid button{padding:15px;column-gap:10px}.vac-grid button span{grid-column:1/-1}}
+.vac-grid summary {display:grid;grid-template-columns:auto 1fr auto;gap:5px 14px;list-style:none;cursor:pointer;padding:20px;line-height:1.4;border-radius:14px}
+.vac-grid summary::-webkit-details-marker {display:none}
+.vac-grid summary:focus-visible {outline:3px solid #ce6a31;outline-offset:3px}
+.vac-grid summary::before {content:attr(data-number);font-size:.83rem;font-weight:700;letter-spacing:.05em;padding-top:3px;color:var(--teal)}
+.vac-grid summary::after {content:"+";grid-column:3;grid-row:1;color:var(--teal);background:#e1f3ed;border-radius:50%;width:26px;height:26px;text-align:center;font:21px/26px system-ui}
+.vac-grid [open] summary::after {content:"−";color:white;background:var(--teal)}
+.vac-grid strong {font-size:1.09rem;color:var(--teal)}
+.vac-grid summary span {grid-column:2/4;color:var(--muted);font-size:.95rem}
+.vac-grid .answer {border-top:1px solid #cbded9;margin:0 20px;padding:15px 0 19px;font-size:.95rem}
+.vac-grid .answer a,.vac-grid .answer small {display:block;margin-top:12px;font-weight:650;font-size:.87rem;color:var(--teal)}
+@media(max-width:800px){.vac-grid{grid-template-columns:1fr;gap:10px}.vac-grid summary{padding:15px;column-gap:10px}.vac-grid summary span{grid-column:1/-1}.vac-grid .answer{margin:0 15px}}
 .card h3 { font-size: 1.12rem; }
 .card p { color: var(--muted); font-size: .92rem; margin-top: 9px; }
 .card .card-question { color: #18574b; font-weight: 700; }
@@ -114,6 +146,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .hero h1 { font-size: clamp(2.5rem, 9vw, 3.8rem); }
   .refs li { grid-template-columns: 1fr; gap: 2px; }
 }
+
+#vac-info:has(.case-frame){width:min(1010px,98vw);max-width:100vw;max-height:99dvh;padding:0;overflow:auto}
+#vac-info:has(.case-frame) header{padding:4px 12px}
+#vac-info:has(.case-frame) :is(.query,#vac-title,header strong){display:none}
+#vac-info:has(.case-frame) header{justify-content:flex-end}
+.case-frame{display:block;width:100%;height:min(92dvh,730px);max-height:calc(98dvh - 46px);border:0;border-radius:10px}
+#vac-info:has(.case-frame) header button{font-size:14px;padding:6px 14px;line-height:22px}
+#vac-info:has(.case-frame) header{position:sticky;top:0;background:white;z-index:2}
+@media(max-width:600px){#vac-info:has(.case-frame){width:100vw;border-radius:10px}}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
 <link rel="stylesheet" href="banner.css?v=language-button-1">
@@ -167,33 +208,82 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
   <section class="section wrap" id="metodologia">
-    <div class="services-heading">
-      <h2 id="titulo-servicios">University programme analytics</h2>
-      <div class="services-controls" hidden>
-        <button type="button" aria-label="Previous analysis" aria-controls="servicios-vac"><span aria-hidden="true">←</span></button>
-        <button type="button" class="services-toggle" aria-controls="servicios-vac">Pause</button>
-        <button type="button" aria-label="Next analysis" aria-controls="servicios-vac"><span aria-hidden="true">→</span></button>
-      </div>
-    </div>
-    <p class="section-intro">Academic records, whether detailed or aggregated by course, help us study how curriculum structure and implementation relate to student progression.</p>
-    <div class="cards" id="servicios-vac" data-carousel role="region" aria-labelledby="titulo-servicios" tabindex="0">
-      <article class="card">
-        <h3>Credits and course sequencing</h3>
-        <p class="card-question">How many credits does each course require, and when should students take it?</p>
-        <p>The analysis estimates the minimum credits needed to achieve the learning outcomes and when students take and pass each course. Together, these estimates inform a proposal to adjust both credits and course sequencing across the programme.</p>
-      </article>
-      <article class="card">
-        <h3>Assessment practices</h3>
-        <p class="card-question">Are assessments consistent, and do they reflect what students have learned?</p>
-        <p>Patterns in passing grades offer clues about assessment reliability and potential bias. This evidence helps interpret credit estimates and identify courses where assessment practices could be improved.</p>
-      </article>
-      <article class="card">
-        <h3>Programme outcomes and costs</h3>
-        <p class="card-question">How does credit allocation relate to student progression and the cost of studying?</p>
-        <p>The analysis connects credits with academic performance, persistence, graduation, time to degree and tuition costs, making it possible to compare redesign scenarios.</p>
-      </article>
+    <h2 id="titulo-servicios">Analytics catalogue</h2>
+    <p class="section-intro">Choose a question to see what academic records can tell us and explore the available studies.</p>
+    <div class="vac-grid" id="servicios-vac">
+      <details>
+        <summary data-number="01"><strong>Workload and academic performance</strong><span>Do two 6-credit courses require the same amount of study?</span></summary>
+        <div class="answer"><a href="VAC_01.en.html">Workload and academic performance</a></div>
+      </details>
+      <details>
+        <summary data-number="02"><strong>Assessment practices</strong><span>What signs of grade inflation can we find in students’ marks?</span></summary>
+        <div class="answer"><p>We compare distributions of passing grades. The patterns can guide a review of assessment practices, although they cannot establish grade inflation on their own.</p><h3>Practical use</h3><p>Select courses for teaching teams to review assessment instruments and marking criteria.</p><a href="https://doi.org/10.1080/03075079.2025.2572513" target="_blank" rel="noopener noreferrer">Six science degrees in Seville · Read the paper ↗</a></div>
+      </details>
+      <details>
+        <summary data-number="03"><strong>Student progression</strong><span>Where do delays begin and how do they accumulate?</span></summary>
+        <div class="answer"><p>We compare the scheduled semester with when students first take and pass each course. This separates delays that arise before enrolment in a course from those that build up before students pass it.</p><h3>Practical use</h3><p>Decide whether to review prerequisites or strengthen support within a course.</p><a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">Physics at Universidad Católica del Norte · Read the paper ↗</a></div>
+      </details>
+      <details>
+        <summary data-number="04"><strong>Curriculum redesign and optimisation</strong><span>What could change if we adjusted credits and course sequencing?</span></summary>
+        <div class="answer"><p>We compare the current curriculum with a proposal that redistributes workload across semesters and adjusts course sequencing based on observed student progression.</p><h3>Practical use</h3><p>Compare workload across semesters before adopting a new sequence. The proposal needs validation after implementation.</p><a href="https://doi.org/10.1080/03075079.2025.2571640" target="_blank" rel="noopener noreferrer">Redesigning mathematics in Seville · Read the paper ↗</a></div>
+      </details>
+      <details>
+        <summary data-number="05"><strong>Persistence and graduation</strong><span>How does programme workload relate to persistence and graduation?</span></summary>
+        <div class="answer"><p>We compare the scheduled programme length with its estimated minimum duration. We examine how the gap relates to persistence, graduation and on-time completion.</p><h3>Practical use</h3><p>Distinguish students who remain enrolled beyond the scheduled completion date from those who interrupt their studies.</p><a href="https://vac-analyticals.wisereindeer3.chatgpt.site" target="_blank" rel="noopener noreferrer">Engineering in Seville and Valencia · Interactive study with restricted access ↗</a></div>
+      </details>
+      <details>
+        <summary data-number="06"><strong>Costs of study</strong><span>How much do repeated courses add to the cost of a degree?</span></summary>
+        <div class="answer"><p>We compare the cost of passing every course on the first attempt with scenarios that include repeats. We distinguish the effect of additional enrolments from that of changes in the fee per attempt.</p><h3>Practical use</h3><p>Estimate the potential tuition savings from fewer repeats. Living costs and earnings forgone are excluded.</p><a href="https://vac-analyticals.wisereindeer3.chatgpt.site" target="_blank" rel="noopener noreferrer">Engineering in Seville and Valencia · Interactive study with restricted access ↗</a></div>
+      </details>
+      <details>
+        <summary data-number="07"><strong>Comparability and credit transfer</strong><span>Do equal credits imply equivalent workloads at two universities?</span></summary>
+        <div class="answer"><p>We compare five pairs of engineering degrees to examine whether credits used for academic recognition also reflect estimated study time at each institution.</p><h3>Practical use</h3><p>Review study loads for exchange students when equivalent courses require different amounts of study time.</p><a href="https://vac-analyticals.wisereindeer3.chatgpt.site" target="_blank" rel="noopener noreferrer">Seville and Valencia · Explore the comparison with restricted access ↗</a></div>
+      </details>
+      <details>
+        <summary data-number="08"><strong>Higher education systems</strong><span>How does the relationship between academic performance and graduation vary across institutions and disciplines?</span></summary>
+        <div class="answer"><p>We compare fields of study using aggregate indicators to identify where graduation rates differ from expectations based on annual academic performance.</p><h3>Practical use</h3><p>Select institutions or fields for closer study while accounting for differences in context.</p><small>Spanish higher education system (SIIU) · Study in progress</small></div>
+      </details>
     </div>
   </section>
+  <dialog id="vac-info" aria-labelledby="vac-title">
+  <header><strong>VAC · <span></span></strong><form method="dialog"><button autofocus>Close ×</button></form></header>
+  <h2 id="vac-title"></h2><p class="query"></p><div class="answer"></div>
+</dialog>
+<script>
+(() => {
+ const box=document.getElementById('vac-info');
+ if (!box.showModal) return;
+ document.querySelectorAll('#servicios-vac > details').forEach(item=>{
+   const heading=item.querySelector('summary');
+   const btn=document.createElement('button');
+   btn.type='button';
+   btn.dataset.number=heading.dataset.number;
+   btn.setAttribute('aria-haspopup','dialog');
+   btn.append(...heading.childNodes);
+   btn.onclick=()=>{
+     box.querySelector('header span').textContent=btn.dataset.number;
+     box.querySelector('h2').textContent=btn.querySelector('strong').textContent;
+     box.querySelector('.query').textContent=btn.querySelector('span').textContent;
+     box.querySelector('.answer').replaceChildren(...item.querySelector('.answer').cloneNode(true).childNodes);
+     if(btn.dataset.number==='01'){
+       const frame=document.createElement('iframe');
+       frame.className='case-frame';
+       frame.title=box.querySelector('h2').textContent;
+       frame.src=item.querySelector('a').getAttribute('href');
+       box.querySelector('.answer').replaceChildren(frame);
+     }
+     box.showModal();
+     box.scrollTop=0;
+   };
+   item.replaceWith(btn);
+ });
+ box.addEventListener('click',e=>{
+   if(e.target!==box)return;
+   const r=box.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close();
+ });
+})();
+</script>
   <section class="case section" id="caso" aria-labelledby="titulo-casos">
     <div class="wrap">
       <div class="services-heading">
@@ -216,7 +306,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <h3>Comparing engineering degrees</h3>
           <div class="case-copy">
             <p>Do comparable courses with the same ECTS credits require the same study time? Applying VAC to related degrees at Universidad de Sevilla (USE) and Universitat Politècnica de València (UPV) revealed systematic differences in estimated minimum credits. The comparison explores how well credits used for academic recognition reflect the workload faced by different cohorts.</p>
-            <a href="https://vac-analyticals.wisereindeer3.chatgpt.site" target="_blank" rel="noopener noreferrer">Open the interactive study (in Spanish)</a>
+            <a href="https://vac-analyticals.wisereindeer3.chatgpt.site" target="_blank" rel="noopener noreferrer">Open the interactive study</a>
             <p>Access for authorised collaborators.</p>
             <a href="https://doi.org/10.21125/inted.2026.0958" target="_blank" rel="noopener noreferrer">View publication INTED 2026 ↗</a>
           </div>

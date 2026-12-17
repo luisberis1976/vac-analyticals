@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VAC · Workload and academic performance</title>
+<style>
+*{box-sizing:border-box}body{background:#e9f1ef;margin:0;color:#162f40;font:16px/1.4 system-ui}main{max-width:710px;margin:18px auto;background:white;border-radius:24px;padding:28px 34px}header,footer,.row,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-size:13px;color:#43645f}header b{letter-spacing:2px;color:#086858}h1{font:normal 33px Georgia;margin:16px 0 8px;letter-spacing:-1px}nav{background:#ebf3f0;border-radius:13px;padding:4px;margin:19px 0}button{cursor:pointer;background:transparent;border:0;font:600 14px system-ui;color:#21534c;padding:10px;border-radius:10px;flex:1}button[aria-pressed=true]{background:#065e53;color:white}h2{font-size:18px;text-align:center;margin:14px 0 8px}.legend{justify-content:center;gap:18px;font-size:13px;flex-wrap:wrap}i{display:inline-block;background:#038479;width:10px;height:10px;border-radius:50%;margin-right:5px}.f{background:#dd8645;border-radius:2px}.n{background:#dae1e6;border:1px solid #96a8b4}section{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}article{border:1px solid #dae6e3;border-radius:15px;text-align:center;padding:15px 6px;font-size:16px;font-weight:600}strong{display:block;font: bold 37px Georgia;color:#056b5e;margin:4px}small,footer{font-size:13px;font-weight:400;color:#44606c}.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;width:min(92%,183px);margin:14px auto}.dots i{width:100%;height:auto;aspect-ratio:1;margin:0}aside{background:#e8f5ef;border-radius:12px;padding:14px 18px;color:#124d45}footer{margin-top:16px;flex-wrap:wrap}a{color:#065e53}.bar{background:#e8eeef;height:22px;margin:8px 0 22px;border-radius:4px;position:relative}.bar:after{content:'';position:absolute;left:30%;border-left:2px dashed #162f40;top:-5px;bottom:-5px}.bar div{background:#08857a;height:100%;border-radius:4px}.point{fill:#067669;cursor:pointer}.point.active{fill:#c36425}svg{width:100%;font:14px system-ui}input{width:100%;accent-color:#065e53}details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:#065e53}
+@media(max-width:580px){main{margin:0;padding:16px;border-radius:0}h1{font-size:27px}header{flex-wrap:wrap}button{font-size:12px;padding:10px 3px}nav,.legend{gap:5px}.legend{font-size:11px}article{font-size:13px}article b{display:block;min-height:36px}strong{font-size:29px}.dots{gap:3px}small{font-size:11px}section{gap:6px}}
+
+.flow h2{text-align:left;font:26px Georgia;margin-bottom:6px}
+.flow p{margin:6px 0 10px;font-size:14px}
+.flow svg{display:block;touch-action:pan-y}
+.flow .keys{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#374f5b}
+.flow .keys i{border-radius:2px}
+.flow .pick{display:flex;align-items:center;gap:8px;margin:8px 0}
+.flow .pick button{background:#e5f2ec;flex:0 0 40px;color:#075e52;font-size:18px;padding:5px}
+.flow aside{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+.flow aside b{display:block;font-size:19px}
+.flow aside div+div{border-left:1px solid #b2d4c9;padding-left:14px}
+.flow small{display:block;margin:8px 0}
+
+@media(max-width:520px){.flow aside{padding:10px;font-size:12px}.flow aside b{font-size:15px}.flow h2{font-size:22px}.flow .keys{gap:7px;font-size:12px}}
+select{margin-top:12px} @media(max-width:480px){select{font-size:12px!important}} 
+body{background:white;line-height:1.32}
+main{max-width:1010px;margin:0 auto;padding:0 22px 10px;display:grid;grid-template-columns:1fr minmax(296px,37%);align-items:center;column-gap:16px}
+main>*{grid-column:1/-1;min-width:0}
+header{grid-column:1/-1}
+h1{grid-column:1;margin:8px 0;font-size:clamp(23px,3vw,31px)}
+select{grid-column:2;margin:0}
+nav{margin:7px 0 10px}
+nav button{padding:8px}
+h2,.flow h2{font:600 18px/1.3 system-ui;text-align:center;margin:3px 0 8px;letter-spacing:0}
+article{padding:10px}
+article b{min-height:0}
+strong{font-size:30px;margin:0}
+section{margin:10px 0}
+.dots{width:min(90%,clamp(120px,23dvh,185px));margin:8px auto;gap:3px}
+aside{padding:10px 14px}
+footer{margin-top:9px}
+details{margin:8px 0 0}
+summary{padding:4px 0}
+.panel:has(#sim):has(details[open]) section,.panel:has(#sim):has(details[open]) .legend{display:none}
+#sim{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto;grid-auto-flow:column;column-gap:22px}
+#sim p{margin:8px 0}
+#sim b{white-space:nowrap}
+#bars .row b{white-space:nowrap}
+.flow .keys{justify-content:center}
+.flow .pick{margin:3px 0}
+.flow aside b{font-size:17px}
+.flow aside div{min-width:0}
+.flow details[open]~*{display:none}
+@media(min-width:800px){
+.flow:not([hidden]){display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);column-gap:22px;align-items:center}
+.flow h2{grid-column:1/-1}
+.flow .keys,.flow svg,.flow .pick{grid-column:1}
+.flow aside{grid-column:2;grid-row:2/4;grid-template-columns:1fr;font-size:15px;padding:15px 20px}
+.flow aside div+div{border-left:none;border-top:1px solid #bad5cb;padding:10px 0 0}
+.flow aside b{font-size:21px}
+.flow #interpret{grid-column:2;grid-row:4;margin:0}
+.flow details{grid-column:1/-1}
+.flow:has(details[open]) #interpret{display:none}
+.flow details p{display:inline;font-size:13px}
+.flow details p+p:before{content:" "}
+.panel:has(#bars){max-width:800px;margin:auto}
+}
+@media(max-width:799px){
+main{display:block;padding:0 12px 6px}
+header,footer{font-size:11px}
+h1{font-size:23px;margin:5px 0}
+select{padding:7px!important}
+nav{margin:7px 0}
+nav button{padding:8px 2px}
+h2,.flow h2{font-size:16px}
+article{padding:7px 3px}
+.dots{width:min(88%,19dvh,155px)}
+.flow svg{max-height:34dvh}
+.flow aside{padding:8px;font-size:12px}
+.flow aside b{font-size:14px}
+.flow aside div+div{padding-left:7px}
+.flow:has(details[open]) #interpret{display:none}
+.flow details p,.flow #interpret{font-size:13px}
+#sim{display:block}
+#sim .row{font-size:12px}
+aside,.panel p{font-size:14px}
+footer{margin-top:6px}
+}
+@media(max-height:680px){
+body{font-size:14px}
+section{margin:5px 0}
+article{padding:5px}
+.dots{width:min(86%,19dvh);margin:4px auto}
+.flow svg{max-height:40dvh}
+.flow aside{padding:7px 10px}
+details,footer{margin-top:3px}
+}
+@media(max-width:799px) and (max-height:720px){
+.panel:has(#bars) p{margin:7px 0;font-size:13px}
+.bar{height:14px;margin:5px 0 12px}
+.panel:has(#sim):has(details[open]) aside{display:none}
+.flow details p{margin:4px 0}
+.flow:has(details[open]) aside{display:none}
+.flow:has(details[open]) .pick{display:none}
+#sim p{margin:5px 0}
+}
+@media(min-width:800px) and (max-height:700px){
+.flow svg{max-height:35dvh}
+.flow aside{font-size:13px}
+.flow aside b{font-size:17px}
+}
+@media(max-width:799px) and (max-height:640px){main{padding-bottom:0}nav{margin:3px 0}h1{margin:2px 0}footer{font-size:10px}.flow #interpret{margin:3px 0}.panel:has(#bars) p{line-height:1.2}} </style>
+<main><header><b>VAC · 01</b><span>Universidad de Sevilla · 2015–2020</span></header>
+<h1>Workload and academic performance</h1>
+<select aria-label="Degree programme" style="font:600 14px system-ui;width:100%;padding:9px;border:1px solid #a2c5bc;border-radius:9px;color:#005b50;background:#f1f8f6"><option value="209">Industrial Chemical Engineering · USE 209</option><option value="201">Industrial Electronics Engineering · USE 201</option></select>
+<nav><button>Performance</button><button>Credits</button><button>Flow</button></nav>
+<div class="panel"><h2>Two 6-credit courses · Per 100 enrolments</h2>
+<div class="legend"><span><i></i>Passed</span><span><i class="f"></i>Failed</span><span><i class="n"></i>Absent</span></div>
+<section></section><aside></aside><details><summary>Compare with the simulation</summary>Symbols represent rounded proportions. All enrolments count, including repeats.<p>Monte Carlo simulation with up to four attempts.</p><div id="sim"></div></details></div>
+<div class="panel" hidden><h2>Estimated minimum workload</h2><p>The minimum workload is the study time the average student needs to <strong style="display:inline;font:inherit;font-weight:700">pass the course in a single academic term</strong>.</p><p style="background:#eff6f5;padding:12px;border-radius:10px"><b>One ECTS credit represents 25 hours of work on average.</b> This includes classes, practical work, independent study and assessments.</p><div id="bars"></div><aside></aside><p>The dashed line shows the workload assigned to each course, <b>6 ECTS (150 hours)</b>. Estimated hours use the credit values shown.</p></div>
+<div class="panel flow" hidden>
+<h2>Where do bottlenecks occur?</h2>
+<div class="keys"><span><i style="background:#d8793c"></i>Credit shortfall</span><span><i></i>Surplus</span><span>┄ Balance</span></div>
+<svg viewBox="0 0 620 304" aria-label="Channel width by segment and cumulative credit shortfall in ECTS"></svg>
+<div class="pick"><button aria-label="Previous segment">←</button><input type="range" min="1" max="8" value="2" aria-label="Programme segment"><button aria-label="Next segment">→</button></div>
+<aside aria-live="polite"></aside>
+<p id="interpret"></p>
+<details><summary>How to read the chart</summary><p>Each segment represents 30 assigned ECTS credits, equivalent to 750 hours of work. The channel narrows where the estimated minimum workload exceeds 30 credits and widens where it falls below that level.</p>
+<p>Segments group courses in the order students take them. They may differ from scheduled semesters. Channel width is proportional to 30 divided by the minimum workload for the segment.</p>
+</details></div><footer><span id="source"></span><a href="https://doi.org/10.1080/03075079.2025.2571640" target="_blank" rel="noopener">Read the study</a></footer></main>
+<script>
+const all=s=>[...document.querySelectorAll(s)]
+all('nav button').forEach((b,i)=>b.onclick=()=>{all('nav button').forEach((k,j)=>k.setAttribute('aria-pressed',i===j));all('.panel').forEach((p,j)=>p.hidden=i!==j)})
+all('nav button')[0].click()
+const courses={"209": [[674, 147, 404, 17.8, 21.6, "2.44"], [336, 195, 111, 6.6, 58.2, "1.56"]], "201": [[972, 250, 541, 15.3, 25.4, "2.33"], [492, 326, 135, 5.9, 66.1, "1.43"]]}
+const hours=c=>Number((25*c).toFixed(1)).toLocaleString('en-GB')
+function refresh(){
+ const key=selector.value,rows=courses[key],names=['Computing','Business']
+ const rate=([n,a])=>100*a/n
+ document.querySelector('#source').textContent='Universidad de Sevilla · Programme '+key
+ document.querySelector('section').innerHTML=rows.map(([n,a,z],i)=>{
+ let dots=''
+ for(let j=0;j<100;j++) dots+='<i class="'+(j<Math.round(100*a/n)?'':j<100-Math.round(100*z/n)?'f':'n')+'"></i>'
+ return '<article><b>'+names[i]+'</b><strong>'+fmt(rate(rows[i]))+'%</strong><small>'+a+' passes out of '+n+'</small><div class="dots" aria-hidden="true">'+dots+'</div><small>'+fmt(100*(n-a-z)/n)+'% failed<br>'+fmt(100*z/n)+'% absent</small></article>'
+ }).join('')
+ all('aside')[0].innerHTML='Per 100 enrolments, there were about <b>'+Math.round(rate(rows[1])-rate(rows[0]))+' more passes in Business</b> than in Computing.'
+ document.querySelector('#sim').innerHTML=rows.map(([n,a,z,c,pass,avg],i)=>'<p><b>'+names[i]+'</b> · '+avg+' simulated enrolments per student</p>'+[rate(rows[i]),pass].map((v,j)=>'<div class="row"><span>Pass rate · '+(j?'simulated':'observed')+'</span><b>'+fmt(v)+'%</b></div><div style="background:#e6efec;margin:3px 0 7px"><div style="height:8px;background:'+(j?'#516784':'#008575')+';width:'+v+'%"></div></div>').join('')).join('')
+ document.querySelector('#bars').innerHTML=rows.map((r,i)=>'<div class="row">'+names[i]+'<b>'+fmt(r[3])+' ECTS · '+hours(r[3])+' h</b></div><div class="bar"><div style="width:'+5*r[3]+'%"></div></div>').join('')
+ all('aside')[1].innerHTML='In Computing, the estimated minimum workload exceeds the assigned 6 ECTS credits by <b>'+fmt(rows[0][3]-6)+' ECTS</b>. In Business, the estimate is '+fmt(rows[1][3])+' ECTS.'
+ draw()
+}
+const series={"209": [0, 56.95527, 119.455414, 161.896961, 203.284025, 236.056014, 261.120394, 298.013894, 343.946297], "201": [0, 52.704668, 113.831132, 160.140577, 201.107323, 241.320518, 273.100507, 308.876446, 328.627534]},selector=document.querySelector("select"),svg=document.querySelector('svg'),range=document.querySelector('input'),fmt=v=>v.toFixed(1).replace('.', '.'),signed=v=>(v>0?'+':'')+fmt(v)
+function draw(){
+ const v=series[selector.value],raw=v.map((n,i)=>[30*i,n])
+const d=v.map((n,i)=>n-30*i),w=v.slice(1).map((n,i)=>n-v[i]),h=w.map(n=>39*30/n),X=i=>30+70*i,Y=n=>264-n*.81
+
+ const k=+range.value, mobile=innerWidth<540,fs=mobile?21:15
+ const txt=(x,y,s,col='#274a52',anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="'+anchor+'" font-size="'+fs+'">'+s+'</text>'
+ let a='<rect x="'+X(k-1)+'" y="6" width="70" height="264" rx="8" fill="#eff4f4"/>'
+ const H=i=>h[Math.min(7,Math.max(0,i))]
+ for(let i=0;i<8;i++){
+ let x=X(i),l=(H(i-1)+h[i])/2,r=(H(i+1)+h[i])/2
+ for(let j=5;j>=1;j--){
+ let f=j/5,m=h[i]*f,L=l*f,R=r*f
+ a+='<path transform="translate('+x+' 76)" fill="'+(w[i]>30?'#d8793c':'#008579')+'" opacity="'+(j===5?.30:.22)+'" d="M0 '+(-L)+' Q10 '+(-m)+' 24 '+(-m)+' H46 Q60 '+(-m)+' 70 '+(-R)+' V'+R+' Q60 '+m+' 46 '+m+' H24 Q10 '+m+' 0 '+L+' Z"/>'
+ }
+ a+=txt(x+35,82,'→',w[i]>30?'#803507':'#005a52')
+ }
+ a+='<path d="M30 37H590M30 115H590" stroke="#435e63" stroke-dasharray="5 5"/>'+txt(30,152,'Cumulative shortfall (ECTS)','#17544e','start')+'<path d="M30 264H590" stroke="#afc6c4"/>'
+ a+='<polyline points="'+raw.map(([x,y])=>(30+x*70/30)+','+Y(y-x)).join(' ')+'" fill="none" stroke="#07685e" stroke-width="3"/>'
+ d.forEach((n,i)=>{const star=false;a+='<circle cx="'+X(i)+'" cy="'+Y(n)+'" r="'+(i===k?7:4)+'" fill="'+(star?'white':i===k?'#c35620':'#08675b')+'" stroke="#08675b" stroke-width="2"/>'+txt(X(i),292,(i*30))+txt(X(i),Y(n)-13,i?fmt(n):'0')})
+ for(const [x,y] of raw)if(x>192&&x%30)a+='<circle cx="'+(30+x*70/30)+'" cy="'+Y(y-x)+'" r="2.6" fill="#08675b"/>';svg.innerHTML=a
+ range.setAttribute('aria-valuetext',(k-1)*30+' to '+k*30+' ECTS')
+ const delta=w[k-1]-30
+ all('aside')[2].innerHTML='<div>Segment '+(k-1)*30+'–'+k*30+' ECTS<b>'+fmt(w[k-1])+' ECTS minimum</b>'+hours(w[k-1])+' estimated hours<br>'+fmt(Math.abs(delta))+' ECTS '+(delta>0?'shortfall':'surplus')+'</div><div>Total at '+k*30+' ECTS<b>'+fmt(v[k])+' ECTS minimum</b>'+hours(v[k])+' estimated hours<br>'+fmt(d[k])+' ECTS shortfall</div>'
+ document.querySelector('#interpret').textContent=k===2?'The first 60 credits require almost twice the assigned workload. The cumulative shortfall after two segments is '+fmt(d[2])+' ECTS.':(delta>0?'The shortfall rises':'The shortfall falls')+' from '+fmt(d[k-1])+' to '+fmt(d[k])+' ECTS.' 
+ all('.pick button').forEach((b,i)=>b.disabled=k===(i?8:1))
+}
+selector.onchange=refresh;range.oninput=draw
+all('.pick button').forEach((b,i)=>b.onclick=()=>{range.value=+range.value+(i?1:-1);draw()})
+svg.onclick=e=>{range.value=Math.ceil(((e.clientX-svg.getBoundingClientRect().left)*620/svg.clientWidth-30)/70);draw()}
+window.addEventListener('resize',draw);refresh()
+</script></html>
