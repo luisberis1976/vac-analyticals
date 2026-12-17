@@ -21,13 +21,47 @@ body{line-height:1.48}h2{text-align:left;font:normal 25px/1.15 Georgia;margin:12
 <details><summary>Continuous assessment and reliability</summary><p>Several independent tests can offset random fluctuations in study time. When three marks depend on the same piece of work, a single error can affect all three. Reproducibility means that different assessors applying the same criteria arrive at comparable results.</p><p>In the passing range, the red dots follow the blue Gaussian fit closely. This pattern is consistent with combining several independent contributions.</p></details>
 <details><summary>Class size, relationships and bias</summary><p>In a small elective or during dissertation supervision, instructors get to know each student’s work well. This familiarity helps them give feedback. It can also bias grading when an overall impression of a student shapes the judgement of a particular submission. This is the halo effect.</p></details>
 </div>
-<div class="panel" hidden><h2>How do we diagnose grade inflation?</h2>
-<p>The Biochemistry degree at the University of Seville illustrates all three assessment patterns. Select a pattern to explore the grade distribution and its σ index.</p>
+<div class="panel" hidden>
+<style>
+#types button[aria-pressed=true],#market[aria-pressed=true]{background:#a7371c;color:white}
+#types button{border-color:#d8c4bb}
+#people{border-block:1px solid #ded9d1}
+.band{display:grid;grid-template-columns:122px 1fr 32px;align-items:center;gap:7px;padding:9px 0;min-height:60px}
+.band+.band{border-top:1px solid #ece9e4}
+.band strong{font-size:14px;line-height:1.2;border-left:4px solid var(--ink);padding-left:7px}
+.band small{font-size:12px;font-weight:400;margin-top:3px}
+.band output{text-align:right;font:23px Georgia}
+.faces{display:flex;flex-wrap:wrap;gap:3px}
+.person{display:grid;place-items:center;width:21px;height:21px;background:var(--ink);border-radius:50%;font:16px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;color:white}
+#key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:13px;margin:10px 0}
+#numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+#numbers div{background:#f7f2ed;border-radius:10px;padding:10px;font-size:13px;color:#604138}
+#numbers b{display:block;font:25px Georgia;color:#963618}
+#market{border:1px solid #ac4428;color:#953014;width:100%;margin-bottom:8px}
+#market:disabled{display:none}
+#reading{background:#fcf0e9;color:#632915}
+#origin{margin:6px 0 10px}
+#ref{margin:12px 0;font-size:13px}
+#long{background:#f2eef9;color:#392553;padding:12px;border-radius:10px;font-size:14px}
+@media(max-width:520px){.band{grid-template-columns:97px 1fr 24px;gap:4px}.band strong{font-size:12px;padding-left:4px}.person{width:18px;height:18px;font-size:14px}.faces{gap:2px}#numbers div{padding:6px;font-size:12px}#numbers b{font-size:21px}#key{justify-content:flex-start;font-size:12px}}
+</style>
+<h2>Who gains and who loses from grade inflation?</h2>
+<p>The same 100 students keep their skills and knowledge. Only the assessment practices change. How many students end up in the highest grade band?</p>
 <div class="tags" id="types"><button>Standard</button><button>Non-standard I</button><button>Non-standard II</button></div>
-<div class="graph"><b id="course"></b><small id="sample"></small><div id="plot"></div><div class="metric"><strong id="sig"></strong><span id="impact"></span></div></div>
+<small id="origin">Simulation · Each face represents one student. The outline shows their original grade band.</small>
+<div id="people"></div>
+<div id="key"><span>😐 Unchanged</span><span>🙂 Moves up</span><span>🙁 Stands out less</span></div>
+<div id="numbers"><div>Course index σ<b id="sigma"></b></div><div>Students gaining<b id="gains"></b></div><div>Discriminating power<b id="power"></b></div></div>
 <aside id="reading" aria-live="polite"></aside>
-<small>University of Seville · 2015–2020 · SHE 2026b, Figs. 5, 7 and 6. The curves use grouped records for each course. Line segments connect the observed points.</small>
-<details><summary>How to read the curve and the σ index</summary><p>The horizontal axis ranks enrolments by grade. The horizontal distance between two grade thresholds represents the share of enrolments in that range. The dashed line marks the passing grade.</p><p>The index σ = (2/π) arctan(STD) summarises the shape of the distribution in the passing range. Values above 0.5 indicate standard assessment. Values from −0.5 to 0.5 inclusive indicate non-standard type I, and values below −0.5 indicate non-standard type II.</p></details>
+<button id="market" aria-pressed="false">Explore the long-term effect →</button>
+<div hidden id="long"><b>What if everyone competes for the same jobs?</b><p id="crowd"></p>If grades no longer help employers distinguish between candidates, they may introduce extra tests or require further qualifications. Even students who moved up a grade band could face these costs. The sad faces illustrate this shared risk. The study did not measure labour market outcomes.</div>
+<small id="ref"></small>
+<details><summary>From observed grades to 100 simulated students</summary>
+<p>The three profiles come from different courses in the Biochemistry degree at the University of Seville (2015–2020). For each course, σ = (2/π) arctan(STD). Values above 0.5 indicate standard assessment. Values from −0.5 to 0.5 inclusive indicate non-standard type I, and values below −0.5 indicate non-standard type II.</p>
+<p>We rank 100 simulated students by performance and keep their rank fixed across scenarios. Their percentiles run from 0.75 to 99.75 in steps of one. The last percentile lets us represent the small share of distinctions in the initial profile, below 1%. The no-pass category includes absences.</p>
+<p>The original counts refer to enrolments. Individual changes and gains are simulated. Differences between courses may also reflect course content and student composition.</p>
+<table style="width:100%;font-size:13px;text-align:right"><caption>Observed enrolments by course</caption><thead><tr><th>Grade band</th><th>Standard</th><th>Type I</th><th>Type II</th></tr></thead><tbody id="raw"></tbody></table></details>
+<details><summary>How do we measure the loss of distinction?</summary><p>We count pairs of students who started in different grade bands. Discriminating power is the percentage of these pairs that remain in different bands. When two previously distinct grades fall into the same band, the classification loses that distinction.</p><p>This measure illustrates the simulation and is separate from σ. A sad face marks a student who already held a distinction and now shares that band with more students. A smile indicates an immediate gain in grade band.</p></details>
 <details><summary>Engineering example · Computing and Business</summary><select aria-label="Degree" style="font:600 14px system-ui;width:100%;padding:9px;border:1px solid #a2c5bc;border-radius:9px;color:#005b50;background:#f1f8f6"><option value="209">Industrial Chemical Engineering · USE 209</option><option value="201">Industrial Electronics Engineering · USE 201</option></select><div id="extra"></div><small>Percentages of passing grades in the Pass, Merit and Distinction bands, respectively. The 95% confidence intervals for σ come from 50,000 multinomial simulations assuming independent enrolments. Both intervals for Business span types I and II.</small></details></div>
 <div class="panel" hidden><h2>How does assessment change over a degree?</h2>
 <p>In all three degrees, courses with standard assessment account for all 60 first-year credits. Differences emerge in the final two years.</p>
@@ -54,21 +88,44 @@ function choose(id,fn){let buttons=all('#'+id+' button');buttons.forEach((b,i)=>
 const svg=(body,title)=>'<svg viewBox="0 0 400 235" role="img" aria-label="'+title+'">'+body+'</svg>'
 const label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>'
 const line=(x,y,u,v,c='#d9e5e4')=>'<path stroke="'+c+'" d="M'+x+' '+y+'L'+u+' '+v+'"/>'
-choose('types',i=>{
-const code=[2240014,2240012,2240049][i], [n,a,b,c,d,std]=records[code],sigma=2*Math.atan(std)/Math.PI
-course.textContent=['Structure of Macromolecules','Experimental Biochemistry I','Final-year project'][i]
-sample.textContent=code+' · '+n+' enrolments · Fig. '+[5,7,6][i]
-const X=t=>38+338*t,Y=g=>190-16*g
-let h=label(8,17,'Grade','start')
-for(let g of [0,5,7,9,10])h+=label(29,Y(g)+4,g,'end')+(g===5?'<path stroke="#bf5a22" stroke-dasharray="5 4" d="M38 110H376"/>':line(38,Y(g),376,Y(g)))
-for(let t of [0,25,50,75,100])h+=label(X(t/100),210,t)
-let pts=[[a,0],[b,5],[c,7],[d,9],[1,10]].map(([t,g])=>[X(t),Y(g)])
-h+='<polyline fill="none" stroke="#05776c" stroke-width="3" points="'+pts.join(' ')+'"/>'+pts.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#143957"/>').join('')+label(207,231,'Enrolment percentile')
-plot.innerHTML=svg(h,course.textContent+' · grade by percentile')
-sig.textContent='σ = '+f(sigma,3)
-impact.textContent=['No evidence of inflation','Moderate inflation','Strong inflation'][i]
-reading.textContent=[f(100*(c-b)/(1-b))+'% of passing grades are at least 5 but below 7. Grades cluster near the pass mark.','The index is close to zero. Grades in the 7 to below 9 band account for '+f(100*(d-c)/(1-b))+'% of passing grades.',f(100*(1-d)/(1-b))+'% of passing grades are 9 or higher. This concentration at the top of the scale characterises strong grade inflation.'][i]
+const profile=[2240014,2240012,2240049].map(k=>records[k])
+const labels=['No pass','Pass','Merit','Distinction'],tones=['#64778b','#00776c','#6946ac','#b43616']
+const group=(r,j)=>[r[2],r[3],r[4],1].findIndex(x=>x>(j+.75)/100)
+const agents=Array.from({length:100},(_,j)=>{let e=document.createElement('span');e.className='person';e.style.setProperty('--ink',tones[group(profile[0],j)]);e.setAttribute('aria-hidden','true');return e})
+const byId=id=>document.getElementById(id)
+byId('people').innerHTML=labels.map((l,i)=>'<div class="band" style="--ink:'+tones[i]+'"><strong>'+l+'<small>'+['Below 5 or absent','5 to < 7','7 to < 9','9 a 10'][i]+'</small></strong><div class="faces"></div><output></output></div>').join('')
+const bins=all('.faces')
+byId('raw').innerHTML=labels.map((l,j)=>'<tr><th>'+l+'</th>'+profile.map(r=>'<td>'+Math.round(r[0]*([r[2],r[3],r[4],1][j]-[0,r[2],r[3],r[4]][j]))+'</td>').join('')+'</tr>').join('')
+let active=0
+function show(i,longTerm=false){
+active=i
+const r=profile[i],before=agents.map(e=>e.getBoundingClientRect()),base=agents.map((_,j)=>group(profile[0],j)),now=agents.map((_,j)=>group(r,j))
+let pairs=0,kept=0,gain=0
+agents.forEach((e,j)=>{
+const up=now[j]>base[j];gain+=+up
+for(let k=0;k<j;k++)if(base[k]!==base[j]){pairs++;kept+=+(now[k]!==now[j])}
+e.textContent=longTerm?'🙁':up?'🙂':i&&base[j]===3?'🙁':'😐'
+e.title='Student '+(j+1)+' · '+labels[base[j]]+' → '+labels[now[j]]
+bins[now[j]].append(e)
 })
+const counts=bins.map((b,j)=>{let n=b.children.length;b.nextElementSibling.value=n;return n})
+byId('sigma').textContent=f(2*Math.atan(r[5])/Math.PI,3)
+byId('gains').textContent=gain+' / 100'
+byId('power').textContent=f(100*kept/pairs,1)+'%'
+byId('reading').textContent=i?((i===1?'Moderate':'Strong')+' grade inflation. The only student who originally earned a distinction now shares that band with '+(counts[3]-1)+' others. Their grade remains high, but it tells us less about how they stand out.'):'Only one student earns a distinction. Choose a non-standard assessment and follow the student with the terracotta outline.'
+byId('market').disabled=!i
+byId('market').setAttribute('aria-pressed',longTerm)
+byId('market').textContent=longTerm?'← Back to the immediate effect':'Explore the long-term effect →'
+byId('long').hidden=!longTerm
+byId('crowd').textContent='In this group, '+counts[3]+' applicants now have a distinction. With the same number of jobs available, competition among top-grade applicants can increase even though their skills have stayed the same.'
+byId('key').hidden=longTerm
+byId('key').style.display=longTerm?'none':'flex'
+byId('numbers').children[1].firstChild.textContent=longTerm?'Initial gains':'Students gaining'
+byId('ref').textContent='Reference profile · '+['Structure of Macromolecules','Experimental Biochemistry I','Final-year project'][i]+' · '+r[0]+' enrolments · SHE 2026b, Fig. '+[5,7,6][i]+'.'
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)agents.forEach((e,j)=>{const a=before[j],b=e.getBoundingClientRect();if(a.width&&e.animate)e.animate([{transform:'translate('+(a.x-b.x)+'px,'+(a.y-b.y)+'px)'},{transform:'none'}],{duration:540,easing:'ease-out'})})
+}
+byId('market').onclick=()=>show(active,byId('long').hidden)
+choose('types',i=>show(i))
 choose('degrees',(i,name)=>{
 let v=[[60,60,48,0],[60,60,60,12],[60,60,42,18]][i],h=''
 for(let y of [0,15,30,45,60])h+=label(32,194-y*2.6,y,'end')+line(40,190-y*2.6,390,190-y*2.6)

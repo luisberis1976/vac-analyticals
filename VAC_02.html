@@ -21,13 +21,47 @@ body{line-height:1.48}h2{text-align:left;font:normal 25px/1.15 Georgia;margin:12
 <details><summary>Evaluación continua y confiabilidad</summary><p>Varias pruebas independientes permiten compensar fluctuaciones aleatorias de la dedicación. Si tres notas dependen de un mismo trabajo, un solo error puede afectar a las tres. Para que la evaluación sea reproducible, distintos evaluadores deben llegar a resultados comparables al aplicar los mismos criterios.</p><p>En la zona de aprobación, los puntos rojos se aproximan al ajuste gaussiano azul. Esa regularidad es compatible con la combinación de varias contribuciones independientes.</p></details>
 <details><summary>Tamaño del grupo, relaciones y sesgos</summary><p>En una optativa con pocos alumnos o durante la dirección de una tesis, el profesor conoce de cerca el trabajo de cada estudiante. Esa cercanía facilita la retroalimentación. También puede influir en la calificación cuando la impresión general del alumno condiciona el juicio sobre una entrega concreta. Es el efecto halo.</p></details>
 </div>
-<div class="panel" hidden><h2>¿Cómo se diagnostica la inflación de notas?</h2>
-<p>En Bioquímica de la Universidad de Sevilla aparecen los tres patrones de evaluación. Selecciona uno para ver cómo cambia la distribución de notas y su índice σ.</p>
+<div class="panel" hidden>
+<style>
+#types button[aria-pressed=true],#market[aria-pressed=true]{background:#a7371c;color:white}
+#types button{border-color:#d8c4bb}
+#people{border-block:1px solid #ded9d1}
+.band{display:grid;grid-template-columns:122px 1fr 32px;align-items:center;gap:7px;padding:9px 0;min-height:60px}
+.band+.band{border-top:1px solid #ece9e4}
+.band strong{font-size:14px;line-height:1.2;border-left:4px solid var(--ink);padding-left:7px}
+.band small{font-size:12px;font-weight:400;margin-top:3px}
+.band output{text-align:right;font:23px Georgia}
+.faces{display:flex;flex-wrap:wrap;gap:3px}
+.person{display:grid;place-items:center;width:21px;height:21px;background:var(--ink);border-radius:50%;font:16px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;color:white}
+#key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:13px;margin:10px 0}
+#numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+#numbers div{background:#f7f2ed;border-radius:10px;padding:10px;font-size:13px;color:#604138}
+#numbers b{display:block;font:25px Georgia;color:#963618}
+#market{border:1px solid #ac4428;color:#953014;width:100%;margin-bottom:8px}
+#market:disabled{display:none}
+#reading{background:#fcf0e9;color:#632915}
+#origin{margin:6px 0 10px}
+#ref{margin:12px 0;font-size:13px}
+#long{background:#f2eef9;color:#392553;padding:12px;border-radius:10px;font-size:14px}
+@media(max-width:520px){.band{grid-template-columns:97px 1fr 24px;gap:4px}.band strong{font-size:12px;padding-left:4px}.person{width:18px;height:18px;font-size:14px}.faces{gap:2px}#numbers div{padding:6px;font-size:12px}#numbers b{font-size:21px}#key{justify-content:flex-start;font-size:12px}}
+</style>
+<h2>¿Quién gana y quién pierde con la inflación de notas?</h2>
+<p>Los mismos 100 estudiantes conservan sus competencias. Cambia la forma de evaluarlos. ¿Cuántos acaban compartiendo la categoría más alta?</p>
 <div class="tags" id="types"><button>Estándar</button><button>No estándar I</button><button>No estándar II</button></div>
-<div class="graph"><b id="course"></b><small id="sample"></small><div id="plot"></div><div class="metric"><strong id="sig"></strong><span id="impact"></span></div></div>
+<small id="origin">Simulación · Cada cara representa a un estudiante. El borde conserva el color de su categoría inicial.</small>
+<div id="people"></div>
+<div id="key"><span>😐 Sin cambio</span><span>🙂 Sube de categoría</span><span>🙁 Pierde distinción</span></div>
+<div id="numbers"><div>Índice σ del curso<b id="sigma"></b></div><div>Beneficiados<b id="gains"></b></div><div>Poder discriminante<b id="power"></b></div></div>
 <aside id="reading" aria-live="polite"></aside>
-<small>Universidad de Sevilla · 2015–2020 · SHE 2026b, figuras 5, 7 y 6. Curvas reconstruidas con los registros agrupados de cada asignatura. Los segmentos unen los puntos observados.</small>
-<details><summary>Cómo leer la curva y el índice σ</summary><p>El eje horizontal ordena las matrículas por calificación. La distancia horizontal entre los puntos de dos umbrales indica qué proporción de matrículas queda en ese intervalo. La línea discontinua marca el mínimo para aprobar.</p><p>El índice σ = (2/π) arctan(STD) resume la forma de la distribución en la zona de aprobación. Por encima de 0,5, la evaluación es estándar. Entre −0,5 y 0,5, incluidos ambos extremos, es no estándar de tipo I. Por debajo de −0,5, es no estándar de tipo II.</p></details>
+<button id="market" aria-pressed="false">Explorar el efecto a largo plazo →</button>
+<div hidden id="long"><b>¿Qué ocurre si todos compiten por las mismas plazas?</b><p id="crowd"></p>Si los empleadores ya no pueden distinguir a los candidatos por sus notas, pueden recurrir a pruebas adicionales o exigir otras credenciales. Eso puede afectar incluso a quienes subieron de categoría. Las caras tristes ilustran este riesgo colectivo. El estudio no midió resultados laborales.</div>
+<small id="ref"></small>
+<details><summary>De las notas observadas a los 100 estudiantes</summary>
+<p>Los tres perfiles proceden de asignaturas distintas de Bioquímica de la Universidad de Sevilla (2015–2020). El índice σ se calcula con los registros de cada asignatura mediante σ = (2/π) arctan(STD). Por encima de 0,5 la evaluación es estándar. Entre −0,5 y 0,5 es no estándar I. Por debajo de −0,5 es no estándar II.</p>
+<p>Para ilustrar las diferencias, ordenamos 100 agentes por desempeño y conservamos su posición relativa al cambiar de escenario. Cada uno ocupa un percentil fijo, desde 0,75 hasta 99,75 en pasos de uno. El último permite representar la fracción de sobresalientes del perfil inicial, inferior al 1 %. La categoría sin aprobación incluye las ausencias.</p>
+<p>Las frecuencias originales son de matrículas. Los cambios individuales y los beneficios son simulados. Las diferencias entre asignaturas también pueden reflejar su contenido y la composición del alumnado.</p>
+<table style="width:100%;font-size:13px;text-align:right"><caption>Registros observados por asignatura</caption><thead><tr><th>Nota</th><th>Estándar</th><th>Tipo I</th><th>Tipo II</th></tr></thead><tbody id="raw"></tbody></table></details>
+<details><summary>¿Cómo se mide la pérdida de distinción?</summary><p>Contamos los pares de estudiantes que partían en categorías diferentes. El poder discriminante indica qué porcentaje de esos pares sigue en categorías distintas. Si dos estudiantes antes separados por su nota comparten ahora una categoría, esa distinción se pierde.</p><p>Es una medida ilustrativa de esta simulación, distinta del índice σ. La cara triste identifica a quien ya tenía sobresaliente y ahora comparte la categoría con más estudiantes. Una cara sonriente señala una ventaja inmediata en la calificación.</p></details>
 <details><summary>Aplicación en Ingeniería · Informática y Empresa</summary><select aria-label="Grado" style="font:600 14px system-ui;width:100%;padding:9px;border:1px solid #a2c5bc;border-radius:9px;color:#005b50;background:#f1f8f6"><option value="209">Ingeniería Química Industrial · USE 209</option><option value="201">Ingeniería Electrónica Industrial · USE 201</option></select><div id="extra"></div><small>Porcentajes sobre las notas aprobatorias, en el orden aprobado, notable y sobresaliente. Los intervalos del 95 % de σ se estimaron con 50.000 simulaciones multinomiales de matrículas independientes. En Empresa ambos intervalos abarcan los tipos I y II.</small></details></div>
 <div class="panel" hidden><h2>¿Cómo cambia la evaluación a lo largo de la carrera?</h2>
 <p>En los tres grados, los 60 créditos del primer año corresponden a asignaturas con evaluación estándar. El contraste aparece en los dos últimos años.</p>
@@ -54,21 +88,45 @@ function choose(id,fn){let buttons=all('#'+id+' button');buttons.forEach((b,i)=>
 const svg=(body,title)=>'<svg viewBox="0 0 400 235" role="img" aria-label="'+title+'">'+body+'</svg>'
 const label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>'
 const line=(x,y,u,v,c='#d9e5e4')=>'<path stroke="'+c+'" d="M'+x+' '+y+'L'+u+' '+v+'"/>'
-choose('types',i=>{
-const code=[2240014,2240012,2240049][i], [n,a,b,c,d,std]=records[code],sigma=2*Math.atan(std)/Math.PI
-course.textContent=['Estructura de Macromoléculas','Bioquímica Experimental I','Trabajo de Fin de Grado'][i]
-sample.textContent=code+' · '+n+' matrículas · Figura '+[5,7,6][i]
-const X=t=>38+338*t,Y=g=>190-16*g
-let h=label(8,17,'Nota','start')
-for(let g of [0,5,7,9,10])h+=label(29,Y(g)+4,g,'end')+(g===5?'<path stroke="#bf5a22" stroke-dasharray="5 4" d="M38 110H376"/>':line(38,Y(g),376,Y(g)))
-for(let t of [0,25,50,75,100])h+=label(X(t/100),210,t)
-let pts=[[a,0],[b,5],[c,7],[d,9],[1,10]].map(([t,g])=>[X(t),Y(g)])
-h+='<polyline fill="none" stroke="#05776c" stroke-width="3" points="'+pts.join(' ')+'"/>'+pts.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#143957"/>').join('')+label(207,231,'Percentil de matrículas')
-plot.innerHTML=svg(h,course.textContent+' · nota por percentil')
-sig.textContent='σ = '+f(sigma,3)
-impact.textContent=['Sin evidencia de inflación','Inflación moderada','Inflación fuerte'][i]
-reading.textContent=['El '+f(100*(c-b)/(1-b))+' % de las notas aprobatorias está entre 5 y menos de 7. Las calificaciones se concentran cerca del mínimo para aprobar.','El índice se acerca a cero. En esta asignatura predominan los notables, que representan el '+f(100*(d-c)/(1-b))+' % de las notas aprobatorias.','El '+f(100*(1-d)/(1-b))+' % de las notas aprobatorias alcanza al menos un 9. La concentración en el extremo superior caracteriza la inflación fuerte.'][i]
+
+const profile=[2240014,2240012,2240049].map(k=>records[k])
+const labels=['Sin aprobación','Suficiente','Notable','Sobresaliente'],tones=['#64778b','#00776c','#6946ac','#b43616']
+const group=(r,j)=>[r[2],r[3],r[4],1].findIndex(x=>x>(j+.75)/100)
+const agents=Array.from({length:100},(_,j)=>{let e=document.createElement('span');e.className='person';e.style.setProperty('--ink',tones[group(profile[0],j)]);e.setAttribute('aria-hidden','true');return e})
+const byId=id=>document.getElementById(id)
+byId('people').innerHTML=labels.map((l,i)=>'<div class="band" style="--ink:'+tones[i]+'"><strong>'+l+'<small>'+['< 5 o ausencia','5 a < 7','7 a < 9','9 a 10'][i]+'</small></strong><div class="faces"></div><output></output></div>').join('')
+const bins=all('.faces')
+byId('raw').innerHTML=labels.map((l,j)=>'<tr><th>'+l+'</th>'+profile.map(r=>'<td>'+Math.round(r[0]*([r[2],r[3],r[4],1][j]-[0,r[2],r[3],r[4]][j]))+'</td>').join('')+'</tr>').join('')
+let active=0
+function show(i,longTerm=false){
+active=i
+const r=profile[i],before=agents.map(e=>e.getBoundingClientRect()),base=agents.map((_,j)=>group(profile[0],j)),now=agents.map((_,j)=>group(r,j))
+let pairs=0,kept=0,gain=0
+agents.forEach((e,j)=>{
+const up=now[j]>base[j];gain+=+up
+for(let k=0;k<j;k++)if(base[k]!==base[j]){pairs++;kept+=+(now[k]!==now[j])}
+e.textContent=longTerm?'🙁':up?'🙂':i&&base[j]===3?'🙁':'😐'
+e.title='Estudiante '+(j+1)+' · '+labels[base[j]]+' → '+labels[now[j]]
+bins[now[j]].append(e)
 })
+const counts=bins.map((b,j)=>{let n=b.children.length;b.nextElementSibling.value=n;return n})
+byId('sigma').textContent=f(2*Math.atan(r[5])/Math.PI,3)
+byId('gains').textContent=gain+' / 100'
+byId('power').textContent=f(100*kept/pairs,1)+' %'
+byId('reading').textContent=i?('Inflación '+(i===1?'moderada':'fuerte')+'. El estudiante que antes era el único sobresaliente ahora comparte esa categoría con otros '+(counts[3]-1)+'. Su nota sigue siendo alta, pero distingue menos su desempeño.'):'Un solo estudiante alcanza el sobresaliente. Selecciona una evaluación no estándar y sigue al estudiante con el borde terracota.'
+byId('market').disabled=!i
+byId('market').setAttribute('aria-pressed',longTerm)
+byId('market').textContent=longTerm?'← Volver al efecto inmediato':'Explorar el efecto a largo plazo →'
+byId('long').hidden=!longTerm
+byId('crowd').textContent='En esta población, '+counts[3]+' candidatos presentan un sobresaliente para las mismas oportunidades. La competencia por esas plazas puede aumentar aunque las competencias individuales sigan iguales.'
+byId('key').hidden=longTerm
+byId('key').style.display=longTerm?'none':'flex'
+byId('numbers').children[1].firstChild.textContent=longTerm?'Ventaja inicial':'Beneficiados'
+byId('ref').textContent='Perfil de referencia · '+['Estructura de Macromoléculas','Bioquímica Experimental I','Trabajo de Fin de Grado'][i]+' · '+r[0]+' matrículas · SHE 2026b, figura '+[5,7,6][i]+'.'
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)agents.forEach((e,j)=>{const a=before[j],b=e.getBoundingClientRect();if(a.width&&e.animate)e.animate([{transform:'translate('+(a.x-b.x)+'px,'+(a.y-b.y)+'px)'},{transform:'none'}],{duration:540,easing:'ease-out'})})
+}
+byId('market').onclick=()=>show(active,byId('long').hidden)
+choose('types',i=>show(i))
 choose('degrees',(i,name)=>{
 let v=[[60,60,48,0],[60,60,60,12],[60,60,42,18]][i],h=''
 for(let y of [0,15,30,45,60])h+=label(32,194-y*2.6,y,'end')+line(40,190-y*2.6,390,190-y*2.6)
