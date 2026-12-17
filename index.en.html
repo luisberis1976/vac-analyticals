@@ -216,8 +216,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="answer"><a href="VAC_01.en.html">Workload and academic performance</a></div>
       </details>
       <details>
-        <summary data-number="02"><strong>Assessment practices</strong><span>What signs of grade inflation can we find in students’ marks?</span></summary>
-        <div class="answer"><p>We compare distributions of passing grades. The patterns can guide a review of assessment practices, although they cannot establish grade inflation on their own.</p><h3>Practical use</h3><p>Select courses for teaching teams to review assessment instruments and marking criteria.</p><a href="https://doi.org/10.1080/03075079.2025.2572513" target="_blank" rel="noopener noreferrer">Six science degrees in Seville · Read the paper ↗</a></div>
+        <summary data-number="02"><strong>Assessment practices</strong><span>How do we diagnose grade inflation?</span></summary>
+        <div class="answer"><a href="VAC_02.en.html">Assessment practices</a></div>
       </details>
       <details>
         <summary data-number="03"><strong>Student progression</strong><span>Where do delays begin and how do they accumulate?</span></summary>
@@ -265,7 +265,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
      box.querySelector('h2').textContent=btn.querySelector('strong').textContent;
      box.querySelector('.query').textContent=btn.querySelector('span').textContent;
      box.querySelector('.answer').replaceChildren(...item.querySelector('.answer').cloneNode(true).childNodes);
-     if(btn.dataset.number==='01'){
+     if(['01','02'].includes(btn.dataset.number)){
        const frame=document.createElement('iframe');
        frame.className='case-frame';
        frame.title=box.querySelector('h2').textContent;

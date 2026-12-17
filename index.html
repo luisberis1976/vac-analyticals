@@ -218,8 +218,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="answer"><a href="VAC_01.html">Carga académica y rendimiento</a></div>
       </details>
       <details>
-        <summary data-number="02"><strong>Prácticas de evaluación</strong><span>¿Qué indicios de inflación de notas aparecen en las calificaciones?</span></summary>
-        <div class="answer"><p>Comparamos cómo se distribuyen las notas aprobatorias. Los patrones observados orientan la revisión de las prácticas de evaluación, aunque por sí solos no demuestran inflación de notas.</p><h3>Aplicación</h3><p>Seleccionar asignaturas para revisar los instrumentos y criterios de evaluación junto con el equipo docente.</p><a href="https://doi.org/10.1080/03075079.2025.2572513" target="_blank" rel="noopener noreferrer">Seis grados de Ciencias en Sevilla · Ver publicación ↗</a></div>
+        <summary data-number="02"><strong>Prácticas de evaluación</strong><span>¿Cómo se diagnostica la inflación de notas?</span></summary>
+        <div class="answer"><a href="VAC_02.html">Prácticas de evaluación</a></div>
       </details>
       <details>
         <summary data-number="03"><strong>Progresión estudiantil</strong><span>¿Dónde comienzan los retrasos y cómo se acumulan?</span></summary>
@@ -267,7 +267,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
      box.querySelector('h2').textContent=btn.querySelector('strong').textContent;
      box.querySelector('.query').textContent=btn.querySelector('span').textContent;
      box.querySelector('.answer').replaceChildren(...item.querySelector('.answer').cloneNode(true).childNodes);
-     if(btn.dataset.number==='01'){
+     if(['01','02'].includes(btn.dataset.number)){
        const frame=document.createElement('iframe');
        frame.className='case-frame';
        frame.title=box.querySelector('h2').textContent;
