@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course flow · VAC 03</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eee9f7;color:#231936;font:1rem/1.45 system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:clamp(10px,2vw,18px);background:white;border-radius:22px}
+h1{font:clamp(1.7rem,6vw,2.4rem) Georgia,serif;margin:.25em 0}
+p{margin:.45em 0 .8em}
+header small{color:#69469d;font-weight:700;letter-spacing:.06em}
+.diagram{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin-block:1rem}
+.course,.passed,.exit{padding:10px;border-radius:12px;min-width:0}
+.course{background:#2d2045;color:#f7edff}
+.passed{background:linear-gradient(90deg,#e8f4ec,#f7fbf8);color:#245038}
+.exit{grid-column:1;background:linear-gradient(#eee8f6,#faf8fd);min-height:67px;text-align:center;color:#51366a}
+.period-box{grid-column:2;margin:0;padding:10px;background:#f1eafa;color:#422a62;border-radius:12px;font-size:.79rem;line-height:1.35;min-width:0}
+.period-box div{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.period-box dd{margin:0;font-weight:750;font-variant-numeric:tabular-nums}
+.period-box-title{display:block;margin-bottom:4px}
+.zone-title{font-size:.86rem;font-weight:750;margin-bottom:6px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(16px,1fr));gap:3px;align-content:start;justify-items:center;min-height:128px}
+.person,.moving{font:15px/1.2 system-ui,sans-serif}
+.person{display:block}
+[data-band]{display:inline-grid;place-items:center;width:1.36em;height:1.36em;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ring);background:var(--badge)}
+[data-band="1"]{--ring:#53c6b5;--badge:#133f41}
+[data-band="2"]{--ring:#ffcb64;--badge:#63431d}
+[data-band="3"]{--ring:#dbabf7;--badge:#52366c}
+.legend span{display:flex;align-items:center;gap:.28em}
+.legend{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:.2rem 0 .85rem;font-size:.85rem;color:#51366a}
+.moving{pointer-events:none;position:fixed;z-index:2}
+summary:focus-visible{outline:3px solid #926bd4;outline-offset:3px}
+#status{min-height:2.9em}
+.period-box details{margin:8px 0 0;padding-top:5px;border-top:1px solid #d7c8ea;font-size:inherit}
+.period-box details dl{margin:.35rem 0}
+.period-box details dl div{padding:3px 0;border-bottom:1px solid #e4d8f1}
+.period-box details h3{font-size:inherit;margin:.65em 0 .2em}
+.source-note{font-size:.78rem;color:#5b4c6c}
+details{font-size:.86rem;color:#483958;margin-top:12px}
+summary{cursor:pointer;font-weight:650}
+@media(max-width:460px){main{margin:0;border-radius:0}.people{grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:1px}.person,.moving{font-size:13px}.zone-title{font-size:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<header><small id="course-code"></small><h1 id="course-name"></h1></header>
+<div class="diagram">
+  <section class="course" aria-label="Students in the course">
+    <div class="zone-title">Students in the course</div>
+    <div class="people" id="active" aria-hidden="true"></div>
+  </section>
+  <section class="passed" id="passed" aria-label="Exit after passing">
+    <div class="zone-title">Exit after passing →</div>
+  </section>
+  <div class="exit" id="exit"><span class="zone-title">↓ Exit without passing</span></div>
+  <aside class="period-box" aria-label="Course indicators">
+    <b class="period-box-title">Course data</b>
+    <dl style="margin:0">
+      <div><dt>Enrolments per period</dt><dd data-value="0"></dd></div>
+      <div><dt>Passes per period</dt><dd data-value="1"></dd></div>
+      <div><dt>Pass rate per enrolment</dt><dd data-value="2"></dd></div>
+    </dl>
+    <details>
+      <summary>More indicators</summary>
+      <h3>Observed outcomes</h3>
+      <dl>
+        <div><dt>Students who reached the course</dt><dd data-value="3"></dd></div>
+        <div><dt>Enrolments</dt><dd data-value="4"></dd></div>
+        <div><dt>Passes</dt><dd data-value="5"></dd></div>
+        <div><dt>No pass recorded</dt><dd data-value="6"></dd></div>
+        <div><dt>Attempts per student</dt><dd data-value="7"></dd></div>
+        <div><dt>Mean grade among passing students</dt><dd data-value="8"></dd></div>
+      </dl>
+      <h3>Enrolment attempts</h3>
+      <dl>
+        <div><dt>First</dt><dd data-value="9"></dd></div>
+        <div><dt>Second</dt><dd data-value="10"></dd></div>
+        <div><dt>Third or later</dt><dd data-value="11"></dd></div>
+      </dl>
+      <h3>Estimated progression and workload</h3>
+      <dl>
+        <div><dt>Effective time of arrival</dt><dd data-value="12"></dd></div>
+        <div><dt>Effective time of completion</dt><dd data-value="13"></dd></div>
+        <div><dt>Nominal credits</dt><dd data-value="14"></dd></div>
+        <div><dt>Estimated minimum workload</dt><dd data-value="15"></dd></div>
+      </dl>
+      <p class="source-note"><span id="observed-periods"></span> observed periods. “No pass recorded” includes students whose outcomes were pending and those who withdrew or were dismissed.</p>
+    </details>
+  </aside>
+</div>
+<p class="legend" aria-label="Enrolment attempts"><span><i data-band="1" aria-hidden="true">🙂</i> First enrolment</span><span><i data-band="2" aria-hidden="true">😐</i> Second enrolment</span><span><i data-band="3" aria-hidden="true">😓</i> Third or later</span></p>
+<p id="status" aria-live="polite">Each face represents a simulated student. Faces entering from above represent new enrolments.</p>
+
+</main>
+<script>
+const fallback = {"code": "APHD00202", "name": "Newtonian Mechanics", "plan": 2, "redesign": 3, "students": 95, "passes": 74, "enrolments": 146, "rate": 0.507, "opportunities": [67.4, 14.7, 17.9], "nominal": 9, "adjusted": 12.888596421371178, "minimum": 13.157894736842104, "position": 2.491418967163265, "spread": 0.6068784864606747, "periods": 9, "passGrade": 4.5}
+const raw = new URLSearchParams(location.search).get('course')
+const record = raw ? JSON.parse(raw) : fallback
+const fmt = (value, digits = 1) => new Intl.NumberFormat('en-GB', {maximumFractionDigits:digits}).format(value)
+const values = [
+  fmt(record.enrolments / record.periods), fmt(record.passes / record.periods),
+  fmt(record.rate * 100) + '%', record.students, record.enrolments, record.passes,
+  (record.students - record.passes) + ' (' + fmt((1 - record.passes / record.students) * 100) + ' %)',
+  fmt(record.enrolments / record.students, 2), fmt(record.passGrade),
+  ...record.opportunities.map(value => fmt(value) + '%'),
+  fmt(Math.max(0, record.position - record.spread), 2) + ' sem.',
+  fmt(record.position + record.spread, 2) + ' sem.',
+  fmt(record.nominal) + ' SCT', fmt(record.minimum, 2) + ' SCT',
+]
+document.title = record.name + ' · Illustrative course flow'
+document.getElementById('course-code').textContent = record.code
+document.getElementById('course-name').textContent = record.name
+document.getElementById('observed-periods').textContent = record.periods
+document.querySelectorAll('[data-value]').forEach(cell => {
+  cell.textContent = values[Number(cell.dataset.value)]
+})
+new ResizeObserver(() => {
+  if (window.parent !== window) {
+    window.parent.postMessage({vacFlowHeight:Math.ceil(document.querySelector('main').getBoundingClientRect().height)}, '*')
+  }
+}).observe(document.querySelector('main'))
+
+const active = document.getElementById('active')
+const passed = document.getElementById('passed')
+const exit = document.getElementById('exit')
+const status = document.getElementById('status')
+const opportunityFaces = ['🙂', '😐', '😓']
+const targetClassSize = record.students
+const observedEnrolments = record.enrolments
+const observedPasses = record.passes
+const passProbability = observedPasses / observedEnrolments
+const persistenceProbability = (observedEnrolments - targetClassSize) / (observedEnrolments - observedPasses)
+const arrivalProbability = 1 - (1 - passProbability) * persistenceProbability
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+let students = []
+let passCount = 0
+let exitCount = 0
+
+function makeFace(expression) {
+  const face = document.createElement('span')
+  face.className = 'person'
+  face.textContent = expression
+  return face
+}
+
+function makeStudent() {
+  const face = makeFace(opportunityFaces[0])
+  face.dataset.opportunity = '1'
+  face.dataset.band = '1'
+  return face
+}
+
+function repeatStudent(face) {
+  const next = Number(face.dataset.opportunity) + 1
+  face.dataset.opportunity = String(next)
+  const band = Math.min(next, opportunityFaces.length)
+  face.dataset.band = String(band)
+  face.textContent = opportunityFaces[band - 1]
+}
+
+function start() {
+  passCount = 0
+  exitCount = 0
+  students = Array.from({length:targetClassSize}, makeStudent)
+  active.replaceChildren(...students)
+  status.textContent = 'Each face represents a simulated student. Faces entering from above represent new enrolments.'
+}
+
+async function move(face, expression, target, outcome, index) {
+  const origin = face.getBoundingClientRect()
+  const end = target.getBoundingClientRect()
+  face.style.visibility = 'hidden'
+  if (!reduceMotion.matches) {
+    const ghost = makeFace(expression)
+    ghost.className = 'moving'
+    ghost.setAttribute('aria-hidden', 'true')
+    ghost.style.left = origin.left + 'px'
+    ghost.style.top = origin.top + 'px'
+    document.body.append(ghost)
+    const targetX = outcome === 'pass' ? end.right - 18 : end.left + end.width * (.2 + (index % 7) * .1)
+    const targetY = outcome === 'exit' ? end.bottom - 4 : end.top + 22 + (index % 4) * 5
+    const x = targetX - origin.left
+    const y = targetY - origin.top
+    const stops = [
+      {transform:'translate(0,0)',opacity:1},
+      {transform:'translate(' + x * .55 + 'px,' + (y * .4 - 14) + 'px)',opacity:1,offset:.55},
+      {transform:'translate(' + x + 'px,' + y + 'px)',opacity:0},
+    ]
+    await ghost.animate(stops,{duration:650,delay:(index % 12) * 35,easing:'ease-in-out',fill:'both'}).finished
+    ghost.remove()
+  }
+  face.remove()
+}
+
+async function admitStudents() {
+  const newcomers = []
+  for (let candidate = 0; candidate < targetClassSize; candidate++) {
+    if (Math.random() < arrivalProbability) newcomers.push(makeStudent())
+  }
+  active.append(...newcomers)
+  students.push(...newcomers)
+  if (!reduceMotion.matches) {
+    await Promise.all(newcomers.map((face,index) => face.animate([
+      {transform:'translateY(-15px)',opacity:0},
+      {transform:'translateY(2px)',opacity:1,offset:.72},
+      {transform:'translateY(0)',opacity:1},
+    ],{duration:370,delay:(index % 12) * 24,fill:'backwards',easing:'ease-out'}).finished))
+  }
+  return newcomers.length
+}
+
+async function runRound() {
+  const stays = []
+  const motions = []
+  students.forEach((face,index) => {
+    if (Math.random() < passProbability) {
+      passCount++
+      motions.push(move(face,'🙂',passed,'pass',index))
+    } else if (Math.random() < persistenceProbability) {
+      repeatStudent(face)
+      stays.push(face)
+      if (!reduceMotion.matches) {
+        motions.push(face.animate([
+          {transform:'translateY(0)'},
+          {transform:'translateY(-8px)'},
+          {transform:'translateY(0)'},
+        ],{duration:380,delay:(index % 8) * 30}).finished)
+      }
+    } else {
+      exitCount++
+      motions.push(move(face,'😢',exit,'exit',index))
+    }
+  })
+  await Promise.all(motions)
+  students = [...stays]
+  const admitted = await admitStudents()
+  status.textContent = 'New students join those returning for another attempt. The colour and expression show each student’s enrolment attempt.'
+  status.setAttribute('aria-label', status.textContent + ' Passes: ' + passCount + '. Exits: ' + exitCount + '. Continuing: ' + stays.length + '. New arrivals: ' + admitted + '. Students in the course: ' + students.length + '.')
+}
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+
+async function runSimulation() {
+  start()
+  await wait(1000)
+  while (true) {
+    while (document.hidden) await wait(250)
+    await runRound()
+    await wait(1050)
+  }
+}
+
+runSimulation()
+</script>
+</body>
+</html>

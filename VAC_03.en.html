@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAC 03 · Student progression</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f2eff7;color:#211c32;font:16px/1.5 system-ui,sans-serif}
+main {max-width:800px;margin:18px auto;padding:28px;background:#fff;border-radius:22px}
+header,footer {display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.82rem;color:#514467}
+header b {color:#57378d;letter-spacing:.08em}
+h1 {margin:.45em 0 .2em;font:2.15rem/1.1 Georgia,serif}
+h2 {font:1.45rem Georgia,serif;margin:.7em 0 .35em}
+p {margin:.45em 0 .8em}
+nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;border-radius:12px;background:#eee9f7;margin:16px 0}
+button {font:inherit;cursor:pointer;color:#372454}
+nav button {padding:8px 3px;background:transparent;border:0;border-radius:8px;font-size:.88rem;font-weight:650}
+nav button[aria-pressed=true] {background:#56358b;color:white}
+.flow-preview{display:block;width:100%;height:400px;border:0;margin-top:10px;border-radius:12px}
+.problem {padding:4px 0 12px}
+.problem-hero {display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch;overflow:hidden;border-radius:16px;background:#1a1536;color:#f9f5ff}
+.problem-intro {padding:clamp(17px,4vw,30px);align-self:center}
+.problem-intro h2 {font:clamp(1.6rem,3.55vw,2.35rem)/1.13 Georgia,serif;margin:0 0 .5em;max-width:22ch}
+.problem-intro p {color:#e7dff5;font-size:.92rem;margin:.5em 0 1.1em}
+.problem-hero img {width:100%;height:100%;min-height:220px;object-fit:cover;object-position:center}
+.problem-next {padding:8px 13px;border:1px solid #c8aff5;border-radius:8px;background:#d7c3f9;color:#291941;font-weight:650}
+.problem-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.problem-panel {padding:13px 15px;border:1px solid #e0d5f2;border-radius:12px;background:#f8f4fd}
+.problem-panel h3 {font-size:1rem;margin:0 0 .35em;color:#402565}
+.problem-panel p {font-size:.91rem;margin:0}
+.problem-panel:last-child {grid-column:1/-1;background:#f0e9f9}
+@media(max-width:550px) {
+  .problem-hero,.problem-grid {grid-template-columns:1fr}
+  .problem-hero img {height:155px;min-height:0;object-position:center 60%}
+}
+button:focus-visible,a:focus-visible,summary:focus-visible {outline:3px solid #8662c8;outline-offset:2px}
+.sky {background:#261b3c;color:#f5efff;border-radius:14px;padding:12px}
+.map,.track {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:center}
+.map {font-size:.75rem;text-align:center;margin-bottom:8px}
+.track + .track {margin-top:9px}
+.node {position:relative;display:block;border:1px solid #9b83c5;background:#3d2b59;color:white;border-radius:8px;padding:6px 3px;min-height:66px;font-size:.78rem;line-height:1.15;overflow-wrap:anywhere}
+.node b {display:block;margin-top:4px;font-size:.7rem;color:#e9dbff}
+.node[aria-pressed=true] {background:#e3d5fa;color:#2d194d;border-color:white}
+.node[aria-pressed=true] b {color:#503580}
+.connector {display:grid;place-items:center;color:#cbb7eb;font-size:1.2rem;pointer-events:none}
+.legend {font-size:.76rem;margin:.6rem 0 0;color:#625675}
+.node-code {font:700 .8rem/1.3 ui-monospace,monospace;white-space:nowrap}
+.node-linked::before {content:"→";position:absolute;top:18px;left:-8px;color:#ddd0f2;font-size:.65rem}
+.attempts {display:grid;gap:3px;text-align:left;margin:6px 2px 0}
+.attempt {display:flex;flex-wrap:wrap;gap:1px;min-height:13px;padding:2px;border-radius:4px;background:#2d2140}
+.icon {display:inline-block;font-size:.62rem;line-height:1.1}
+
+.attempts + .legend {margin-top:8px}
+details {font-size:.87rem;margin:12px 0}
+summary {cursor:pointer;color:#4f317d;font-weight:650}
+table {width:100%;border-collapse:collapse;font-size:.84rem;margin-top:6px}
+td,th {text-align:left;border-bottom:1px solid #e0d7eb;padding:4px}
+td:last-child {text-align:right}
+a {color:#503181}
+@media(max-width:550px) {main {margin:0;padding:14px;border-radius:0}h1{font-size:1.8rem}.sky{padding:8px}.node{font-size:.68rem}.node-code{font-size:.62rem}}
+</style>
+</head>
+<body>
+<main>
+<header><b>VAC · 03</b><span>Physics · Universidad Católica del Norte · 2015–2019</span></header>
+<h1>Student progression</h1>
+
+<nav aria-label="Student progression views">
+<button type="button" aria-pressed="true">The problem</button>
+<button type="button" aria-pressed="false">Original curriculum</button>
+<button type="button" aria-pressed="false">Observed progression</button>
+<button type="button" aria-pressed="false">Redesigned curriculum</button>
+</nav>
+<section id="problem" class="problem" aria-labelledby="problem-title">
+  <div class="problem-hero">
+    <div class="problem-intro">
+      <h2 id="problem-title">How do students progress through a curriculum?</h2>
+      <p>The curriculum sets out the intended course sequence. Observed progression shows when students reach each course, how many pass and where repeat enrolments build up. As students advance, they develop the knowledge and skills needed for later courses.</p>
+      <button class="problem-next" id="problem-next" type="button">Explore the original curriculum →</button>
+    </div>
+    <img alt="" width="374" height="296" src="data:image/webp;base64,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">
+  </div>
+  <div class="problem-grid">
+    <div class="problem-panel">
+      <h3>Workload and course sequencing shape progression</h3>
+      <p>The effective workload of a course depends on student performance and on when students take it. Some reach a course before they have the preparation or academic maturity it requires. Others repeat a course while taking courses scheduled for later semesters. The courses compete for study time, and timetable or assessment clashes can make the workload harder to manage.</p>
+    </div>
+    <div class="problem-panel">
+      <h3>Who progresses, and who falls behind or leaves?</h3>
+      <p>In each course, some students pass and advance, others try again, and others withdraw or are dismissed from the programme. Grade inflation can make it easier to advance without a corresponding gain in learning. Assessment practices therefore matter when interpreting progression.</p>
+    </div>
+    <div class="problem-panel">
+      <h3>From observed progression to curriculum redesign</h3>
+      <p>In the Physics programme at Universidad Católica del Norte, we compare the planned sequence with the progression estimated from observed student performance. That evidence guides changes to course sequencing and credits. You can follow the same course in the original curriculum, the observed progression and the proposed redesign.</p>
+    </div>
+  </div>
+</section>
+<div id="analysis-views" hidden>
+<p id="view-text"></p>
+<div class="sky">
+  <div class="map" aria-hidden="true"><span>Semester I</span><span>Semester II</span><span>Semester III</span><span>Semester IV</span></div>
+  <div id="tracks" aria-label="Courses in the Physics and Mathematics sequences"></div>
+</div>
+<p class="legend">Physics is shown in the top row and Mathematics in the bottom row. The arrows indicate prerequisites in this part of the curriculum.</p>
+<div id="flow-key" hidden>
+  <p class="legend"><b>More faces mean more students reached the course.</b> All courses use the same scale. 🙂 First enrolment · 😐 Second enrolment · 😓 Third or later. The faces show the approximate distribution of enrolment attempts for each course.</p>
+</div>
+<section aria-live="polite" id="course"></section>
+
+<details id="flow-help" hidden><summary>How to read the observed progression</summary>
+<p>The curriculum sets a sequence. Workload, prior preparation and the demands of courses taken together shape students’ actual progression. Repeat enrolments can create bottlenecks. Withdrawal and dismissal reduce the number of students who continue.</p>
+<p>The interval endpoints are estimated from the numbers who reached and passed the course, following SHE 2024. Overlapping intervals indicate overlap on the effective time scale. Measuring concurrent enrolment requires linked student records.</p>
+<p>Passing allows students to advance. Assessment practices also shape what students must demonstrate to pass, as shown in <a href="VAC_02.en.html" target="_blank" rel="noopener">VAC 02</a>.</p>
+</details>
+</div>
+<footer><a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener">Read the SHE 2024 study</a></footer>
+</main>
+<script>
+const records = {"APHD00101": {"name": "Introduction to Physics", "plan": 1, "redesign": 1, "students": 136, "passes": 110, "enrolments": 179, "rate": 0.615, "opportunities": [76.5, 15.4, 8.1], "nominal": 8, "adjusted": 9.464090125837773, "minimum": 9.66183574879227, "position": 0.6559333886784644, "spread": 0.5150539594744584, "periods": 10, "passGrade": 4.8}, "AMTD00134": {"name": "Algebra", "plan": 1, "redesign": 1, "students": 139, "passes": 118, "enrolments": 175, "rate": 0.674, "opportunities": [80.6, 14.4, 5], "nominal": 8, "adjusted": 8.214115958274295, "minimum": 8.385744234800839, "position": 0.43262036405607585, "spread": 0.39778150519001915, "periods": 9, "passGrade": 5.2}, "APHD00202": {"name": "Newtonian Mechanics", "plan": 2, "redesign": 3, "students": 95, "passes": 74, "enrolments": 146, "rate": 0.507, "opportunities": [67.4, 14.7, 17.9], "nominal": 9, "adjusted": 12.888596421371178, "minimum": 13.157894736842104, "position": 2.491418967163265, "spread": 0.6068784864606747, "periods": 9, "passGrade": 4.5}, "AMTD00204": {"name": "Differential and Integral Calculus", "plan": 2, "redesign": 2, "students": 100, "passes": 82, "enrolments": 140, "rate": 0.586, "opportunities": [70.7, 21.2, 9.1], "nominal": 8, "adjusted": 10.124375483454362, "minimum": 10.335917312661499, "position": 2.1174908510780215, "spread": 0.4822357810989268, "periods": 10, "passGrade": 4.7}, "APHD00304": {"name": "Electricity and Magnetism", "plan": 3, "redesign": 4, "students": 65, "passes": 58, "enrolments": 89, "rate": 0.652, "opportunities": [72.3, 20, 7.7], "nominal": 8, "adjusted": 9.306729957474674, "minimum": 9.501187648456057, "position": 4.006582667945594, "spread": 0.2777226257571702, "periods": 10, "passGrade": 4.7}, "AMTD00306": {"name": "Multivariable Calculus", "plan": 3, "redesign": 3, "students": 78, "passes": 68, "enrolments": 87, "rate": 0.782, "opportunities": [89.7, 9, 1.3], "nominal": 6, "adjusted": 5.565530272864827, "minimum": 5.681818181818182, "position": 3.175604303997576, "spread": 0.33282702782777257, "periods": 10, "passGrade": 4.9}}
+const lanes = [
+  ['APHD00101', 'APHD00202', 'APHD00304'],
+  ['AMTD00134', 'AMTD00204', 'AMTD00306'],
+]
+const format = (value, digits = 1) => new Intl.NumberFormat('en-GB', {maximumFractionDigits:digits}).format(value)
+const percent = value => format(value * 100) + '%'
+const controls = [...document.querySelectorAll('nav button')]
+const tracks = document.getElementById('tracks')
+const course = document.getElementById('course')
+let view = -1
+let selection = 'APHD00202'
+const referenceStudents = records.APHD00101.students
+const referenceIcons = 24
+
+function locationFor(record) {
+  return view === 2 ? record.redesign : record.plan
+}
+
+function renderAttempts({students, opportunities}) {
+  const iconBudget = Math.round(students * referenceIcons / referenceStudents)
+  const total = opportunities.reduce((sum, value) => sum + value, 0)
+  const expected = opportunities.map(value => iconBudget * value / total)
+  const counts = expected.map(Math.floor)
+  // Preserve small nonzero categories when rounding to a fixed number of icons.
+  expected.forEach((value, index) => {
+    if (value > 0) counts[index] = Math.max(1, counts[index])
+  })
+  while (counts.reduce((sum, count) => sum + count, 0) < iconBudget) {
+    const missing = expected.map((value, index) => value - counts[index])
+    counts[missing.indexOf(Math.max(...missing))] += 1
+  }
+  while (counts.reduce((sum, count) => sum + count, 0) > iconBudget) {
+    const excess = counts.map((count, index) => count > 1 ? count - expected[index] : -Infinity)
+    counts[excess.indexOf(Math.max(...excess))] -= 1
+  }
+
+  const labels = ['First enrolment', 'Second enrolment', 'Third or later']
+  const faces = ['🙂', '😐', '😓']
+  return '<span class="attempts" aria-hidden="true">' + labels.map((label, index) => {
+    const icons = ('<span class="icon">' + faces[index] + '</span>').repeat(counts[index])
+    return '<span class="attempt" title="' + label + '">' + icons + '</span>'
+  }).join('') + '</span>'
+}
+
+
+function updateSelection() {
+  tracks.querySelectorAll('.node').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.code === selection)
+  })
+  const record = records[selection]
+  const start = Math.max(0, record.position - record.spread)
+  const end = record.position + record.spread
+  const pending = record.students - record.passes
+  const comparison = record.plan === record.redesign
+    ? 'The course remains in semester ' + record.plan + '.'
+    : 'The course moves from semester ' + record.plan + ' to semester ' + record.redesign + '.'
+  document.getElementById('flow-help').hidden = view !== 1
+  let content = '<h2>' + record.name + '</h2>'
+  if (view === 0) {
+    content += '<p>Semester ' + record.plan + ' · ' + record.nominal + ' nominal SCT credits.</p>'
+  } else if (view === 2) {
+    content += '<p><b>' + comparison + '</b> The proposed allocation is ' + format(record.adjusted) +
+      ' SCT, compared with ' + record.nominal + ' SCT in the original curriculum.</p><p>The effective course position estimated from the observed data was ' +
+      format(record.position, 2) + '. The redesign uses this evidence to adjust course sequencing and workload. Evaluating the changes would require follow-up data after implementation.</p>'
+  }
+  const metrics = [
+    ['Students who reached the course', record.students],
+    ['Students who passed', record.passes],
+    ['No pass recorded', pending],
+    ['Estimated arrival and completion (semesters)', format(start, 2) + ' → ' + format(end, 2)],
+    ['Recorded enrolments', record.enrolments],
+    ['Pass rate per enrolment', percent(record.rate)],
+    ['First / second / third or later enrolment', record.opportunities.map(value => format(value) + '%').join(' / ')],
+    ['Effective course position', format(record.position, 2)],
+    ['Dispersion on the effective time scale (semesters)', format(record.spread, 2)],
+    ['Estimated minimum workload', format(record.minimum) + ' SCT'],
+  ]
+  if (view === 1) {
+    content += '<iframe class="flow-preview" title="Animated course flow"></iframe>'
+    content += '<h3>Course indicators</h3><table aria-label="Course indicators">' +
+      metrics.map(([label, value]) => '<tr><th scope="row">' + label + '</th><td>' + value + '</td></tr>').join('') +
+      '</table><p class="legend">A student may enrol more than once. The pass rate per enrolment and the share of students who eventually pass use different denominators.</p>'
+  }
+  course.innerHTML = content
+  if (view === 1) {
+    const preview = course.querySelector('.flow-preview')
+    const params = new URLSearchParams({course:JSON.stringify({code:selection,...record})})
+    preview.src = 'VAC_03_flujo.en.html?' + params
+  }
+}
+
+function render() {
+  controls.forEach((button,i) => button.setAttribute('aria-pressed', i - 1 === view))
+  document.getElementById('problem').hidden = view !== -1
+  document.getElementById('analysis-views').hidden = view === -1
+  if (view === -1) {
+    course.replaceChildren()
+    return
+  }
+  document.getElementById('view-text').textContent = [
+    'The curriculum sets out the Physics and Mathematics sequences by semester. Choose a course to see its scheduled position and nominal credits.',
+    'Compare how many students reach each course and how their enrolment attempts are distributed. Choose a course code to see its indicators.',
+    'The proposal uses observed progression to adjust credits and course sequencing. The selected course stays the same when you switch views.',
+  ][view]
+  tracks.replaceChildren()
+  lanes.forEach(lane => {
+    const row = document.createElement('div')
+    row.className = 'track'
+    lane.forEach((code,index) => {
+      const record = records[code]
+      const col = locationFor(record)
+      if (index && col - locationFor(records[lane[index-1]]) > 1) {
+        const arrow = document.createElement('span')
+        arrow.className = 'connector'
+        arrow.style.gridColumn = col - 1
+        arrow.textContent = '→'
+        arrow.setAttribute('aria-hidden','true')
+        row.append(arrow)
+      }
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'node'
+      button.dataset.code = code
+      button.style.gridColumn = col
+      if (index && col - locationFor(records[lane[index-1]]) === 1) {
+        button.classList.add('node-linked')
+      }
+      button.title = record.name
+      button.setAttribute('aria-label', code + ' · ' + record.name)
+      const label = document.createElement('span')
+      label.className = 'node-code'
+      label.textContent = code
+      button.append(label)
+      if (view === 1) {
+        button.insertAdjacentHTML('beforeend', renderAttempts(record))
+      } else {
+        const credits = document.createElement('b')
+        credits.textContent = (view === 2 ? format(record.adjusted) : record.nominal) + ' SCT'
+        button.append(credits)
+      }
+      button.addEventListener('click', () => { selection = code; updateSelection() })
+      row.append(button)
+    })
+    tracks.append(row)
+  })
+  updateSelection()
+  document.getElementById('flow-key').hidden = view !== 1
+}
+
+window.addEventListener('message', event => {
+  const preview = course.querySelector('.flow-preview')
+  if (preview && event.source === preview.contentWindow && Number.isFinite(event.data?.vacFlowHeight)) {
+    preview.style.height = Math.max(240, Math.min(1500, event.data.vacFlowHeight)) + 'px'
+  }
+})
+controls.forEach((button,index) => button.addEventListener('click', () => { view = index - 1; render() }))
+document.getElementById('problem-next').addEventListener('click', () => {
+  view = 0
+  render()
+  controls[1].focus()
+})
+render()
+</script>
+</body>
+</html>

@@ -221,7 +221,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </details>
       <details>
         <summary data-number="03"><strong>Student progression</strong><span>Where do delays begin and how do they accumulate?</span></summary>
-        <div class="answer"><p>We compare the scheduled semester with when students first take and pass each course. This separates delays that arise before enrolment in a course from those that build up before students pass it.</p><h3>Practical use</h3><p>Decide whether to review prerequisites or strengthen support within a course.</p><a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">Physics at Universidad Católica del Norte · Read the paper ↗</a></div>
+        <div class="answer"><a href="VAC_03.en.html">Student progression</a></div>
       </details>
       <details>
         <summary data-number="04"><strong>Curriculum redesign and optimisation</strong><span>What could change if we adjusted credits and course sequencing?</span></summary>
@@ -265,7 +265,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
      box.querySelector('h2').textContent=btn.querySelector('strong').textContent;
      box.querySelector('.query').textContent=btn.querySelector('span').textContent;
      box.querySelector('.answer').replaceChildren(...item.querySelector('.answer').cloneNode(true).childNodes);
-     if(['01','02'].includes(btn.dataset.number)){
+     if(['01','02','03'].includes(btn.dataset.number)){
        const frame=document.createElement('iframe');
        frame.className='case-frame';
        frame.title=box.querySelector('h2').textContent;
@@ -276,6 +276,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
      box.scrollTop=0;
    };
    item.replaceWith(btn);
+ });
+ box.addEventListener('close',()=>{
+   const frame=box.querySelector('.case-frame');
+   if(frame?.getAttribute('src')==='VAC_03.en.html') frame.remove();
  });
  box.addEventListener('click',e=>{
    if(e.target!==box)return;

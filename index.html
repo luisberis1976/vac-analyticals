@@ -223,7 +223,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </details>
       <details>
         <summary data-number="03"><strong>Progresión estudiantil</strong><span>¿Dónde comienzan los retrasos y cómo se acumulan?</span></summary>
-        <div class="answer"><p>Comparamos el semestre previsto con el momento en que los estudiantes cursan y aprueban cada asignatura. Así distinguimos los retrasos que ya traen al llegar de los que se acumulan hasta aprobar.</p><h3>Aplicación</h3><p>Distinguir si conviene revisar los prerrequisitos o reforzar el acompañamiento dentro de la asignatura.</p><a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">Física en la Universidad Católica del Norte · Ver publicación ↗</a></div>
+        <div class="answer"><a href="VAC_03.html">Progresión estudiantil</a></div>
       </details>
       <details>
         <summary data-number="04"><strong>Rediseño y optimización curricular</strong><span>¿Qué cambiaría si reajustáramos los créditos y el orden de las asignaturas?</span></summary>
@@ -267,7 +267,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
      box.querySelector('h2').textContent=btn.querySelector('strong').textContent;
      box.querySelector('.query').textContent=btn.querySelector('span').textContent;
      box.querySelector('.answer').replaceChildren(...item.querySelector('.answer').cloneNode(true).childNodes);
-     if(['01','02'].includes(btn.dataset.number)){
+     if(['01','02','03'].includes(btn.dataset.number)){
        const frame=document.createElement('iframe');
        frame.className='case-frame';
        frame.title=box.querySelector('h2').textContent;
@@ -278,6 +278,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
      box.scrollTop=0;
    };
    item.replaceWith(btn);
+ });
+ box.addEventListener('close',()=>{
+   const frame=box.querySelector('.case-frame');
+   if(frame?.getAttribute('src')==='VAC_03.html') frame.remove();
  });
  box.addEventListener('click',e=>{
    if(e.target!==box)return;
