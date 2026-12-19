@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Expected tuition through graduation and the economic value of time for two engineering degrees in Valencia and Seville.">
+<title>VAC 06 · Economic costs</title>
+<style>
+:root {
+  --ink: #263544;
+  --muted: #5a6672;
+  --brass: #8A601F;
+  --ivory: #F7F3EA;
+  --line: #e3dccd;
+  --first: #a9bccb;
+  --repeat: #263544;
+  --pos: #3c6e8f;
+  --neg: #8A601F;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: white; font: 16px/1.45 system-ui, sans-serif; }
+main { max-width: 1010px; margin: auto; padding: 0 22px 14px; }
+.page-tag, footer { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; color: var(--muted); font-size: .81rem; }
+.page-tag b { color: var(--brass); letter-spacing: .12em; }
+h1, h2 { font-family: Georgia, serif; color: var(--ink); line-height: 1.12; }
+h1 { margin: 8px 0; font-size: clamp(1.5rem, 3vw, 1.95rem); }
+h2 { margin: 0 0 12px; font-size: clamp(1.5rem, 3.2vw, 2.25rem); }
+h3 { margin: 0 0 5px; font-size: .99rem; }
+p { margin: 0 0 .85em; }
+a { color: var(--brass); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; margin: 7px 0 12px; border-radius: 13px; background: var(--ivory); }
+nav button { border: 0; border-radius: 10px; background: transparent; color: var(--ink); font-size: .86rem; font-weight: 680; padding: 8px 4px; }
+nav button[aria-selected="true"], .next { background: var(--brass); color: white; }
+nav button:hover:not([aria-selected="true"]), .switch button:hover:not([aria-pressed="true"]) { background: #ede4d2; }
+.grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.2fr); gap: clamp(14px, 3vw, 26px); align-items: center; padding: clamp(14px, 3vw, 24px); border: 1px solid var(--line); border-radius: 16px; background: var(--ivory); }
+.grid p { font-size: .91rem; }
+.next { border: 0; border-radius: 8px; padding: 8px 12px; font-size: .85rem; font-weight: 680; margin-top: 3px; }
+figure { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+figcaption, .axis, .legend { font-size: .76rem; color: var(--muted); }
+figcaption { margin-top: 9px; }
+.figure-title { display: block; margin-bottom: 11px; font-size: .88rem; }
+strong, td, output { font-variant-numeric: tabular-nums; }
+/* Editorial cover */
+.cover { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cover h2 { font-size: clamp(1.6rem, 3.6vw, 2.5rem); }
+.illustration { padding: 0; overflow: hidden; background: #efe8da; }
+.illustration img { display: block; width: 100%; height: auto; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.facts div { padding: 9px 11px; border-radius: 10px; background: white; border: 1px solid var(--line); }
+.facts span { display: block; font-size: .76rem; color: var(--muted); }
+.facts strong { font-size: 1.25rem; font-family: Georgia, serif; }
+/* Degree comparison */
+.compare-row { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) 5.6rem; gap: 8px; align-items: center; margin: 10px 0; font-size: .84rem; }
+.compare-row small { display: block; color: var(--muted); font-size: .72rem; }
+.compare-row output, .compare-row > strong { text-align: right; font-weight: 700; }
+.stack { display: flex; height: 22px; border-radius: 5px; overflow: hidden; background: #f0ece3; }
+.stack span { display: block; height: 100%; }
+.stack .first { background: var(--first); }
+.stack .repeat { background: var(--repeat); }
+.stack .single { background: var(--ink); }
+.axis { position: relative; min-height: 1.2em; margin: 4px calc(5.6rem + 8px) 0 calc(7.2rem + 8px); }
+.axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.axis span:first-child { transform: none; }
+.axis span:last-child { transform: translateX(-100%); }
+.legend { display: flex; gap: 6px 16px; flex-wrap: wrap; margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: -2px; }
+.switch { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; }
+.switch button { border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px; background: var(--ivory); color: var(--ink); font-size: .78rem; }
+.switch button[aria-pressed="true"] { color: white; background: var(--brass); border-color: var(--brass); }
+table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+caption { text-align: left; font-weight: 700; font-size: .88rem; margin-bottom: 8px; }
+th, td { padding: 6px 7px; white-space: nowrap; border-bottom: 1px solid var(--line); text-align: right; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+thead th { font-size: .76rem; color: var(--muted); font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+.timeline { margin: 12px 0 4px; }
+.timeline .compare-row { grid-template-columns: 7.2rem minmax(0, 1fr); }
+.track { position: relative; height: 26px; background: #f0ece3; border-radius: 5px; }
+.mark { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--ink); }
+.mark.nominal { border-left: 2px dashed var(--muted); }
+.mark.minimum { border-left: 3px solid var(--first); }
+.mark.time { border-left: 3px solid var(--brass); }
+.mark.time.alt { border-left-style: dotted; }
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.readouts > div { border: 1px solid var(--line); border-radius: 12px; background: var(--ivory); padding: 12px 15px; }
+.readouts p { margin: 0; font-size: .87rem; }
+.callout { padding: 9px 11px; margin-top: 12px; border-left: 3px solid var(--brass); border-radius: 0 7px 7px 0; background: white; font-size: .81rem; }
+.callout p:last-child { margin-bottom: 0; }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 99px; background: #ede4d2; color: var(--brass); font-size: .7rem; font-weight: 700; letter-spacing: .03em; vertical-align: 1px; }
+.dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--ink); }
+.dot.slow { background: var(--brass); }
+.range { position: absolute; top: 50%; height: 4px; margin-top: -2px; background: #c9bfae; }
+/* NPV */
+.controls { display: grid; gap: 9px; margin: 4px 0 14px; }
+.controls label { display: grid; grid-template-columns: minmax(0, 1fr) 6.2rem; gap: 2px 8px; align-items: center; font-size: .82rem; }
+.controls input { grid-column: 1 / -1; width: 100%; accent-color: var(--brass); }
+.controls output { text-align: right; font-weight: 700; }
+.delta-row { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) 6.4rem; gap: 8px; align-items: center; margin: 10px 0; font-size: .84rem; }
+.delta-row output { text-align: right; font-weight: 700; }
+.delta { position: relative; height: 22px; background: #f0ece3; border-radius: 5px; }
+.delta::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--muted); }
+.delta span { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.closing { margin-top: 12px; padding: 12px 15px; border-radius: 12px; background: var(--ink); color: white; }
+.closing strong { font-family: Georgia, serif; font-size: 1.05rem; }
+.closing p { margin: 4px 0 0; font-size: .84rem; color: #e1e6ea; }
+footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+@media (max-width: 650px) {
+  main { padding: 0 12px 10px; }
+  .grid, .cover, .readouts { grid-template-columns: 1fr; }
+  nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  nav button { font-size: .75rem; }
+  .compare-row, .delta-row { grid-template-columns: 5.4rem minmax(0, 1fr) 4.8rem; }
+  .timeline .compare-row { grid-template-columns: 5.4rem minmax(0, 1fr); }
+  .axis { margin: 4px calc(4.8rem + 8px) 0 calc(5.4rem + 8px); }
+  .axis span:not(:first-child):not(:last-child) { display: none; }
+  #G6-5 .axis { margin-right: calc(4.8rem + 8px) !important; }
+  table { font-size: .72rem; }
+  th, td { padding: 5px 4px; }
+  caption { white-space: normal; }
+}
+
+.facts small { display: block; color: var(--muted); font-size: .71rem; }
+.chart-values { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 3px 13px; margin: -2px 0 5px; color: var(--muted); font-size: .73rem; }
+.chart-values b { color: var(--ink); white-space: nowrap; }
+#G6-2 .chart-values span, #G6-3 .chart-values span, #G6-4 .chart-values span { min-width: 0; }
+.time-values { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px 9px; }
+.timeline { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line); }
+#G6-3 .timeline .legend { gap: 4px 10px; }
+.data-details { margin-top: 10px; }
+.data-details summary { color: var(--brass); cursor: pointer; font-size: .79rem; font-weight: 650; }
+.data-details .table-wrap { margin-top: 8px; }
+.controls { padding: 11px 12px 8px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.controls output { white-space: nowrap; }
+@media (max-width: 650px) {
+  .chart-values { grid-column: 1 / -1; padding-inline: 2px; }
+  .time-values { grid-column: 2 / -1; }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="page-tag"><b>VAC · 06</b><span>Universitat Politècnica de València · University of Seville</span></header>
+<h1>Economic costs</h1>
+
+<nav aria-label="Economic cost views" role="tablist">
+  <button type="button" role="tab" id="tab-problema" aria-controls="problema" aria-selected="true">The problem</button>
+  <button type="button" role="tab" id="tab-matricula" aria-controls="matricula" aria-selected="false" tabindex="-1">Tuition fees</button>
+  <button type="button" role="tab" id="tab-ajuste" aria-controls="ajuste" aria-selected="false" tabindex="-1">Adjusting credits</button>
+  <button type="button" role="tab" id="tab-quien" aria-controls="quien" aria-selected="false" tabindex="-1">Who pays</button>
+  <button type="button" role="tab" id="tab-tiempo" aria-controls="tiempo" aria-selected="false" tabindex="-1">The value of time</button>
+</nav>
+
+<!-- 1. The problem -->
+<section id="problema" role="tabpanel" aria-labelledby="tab-problema" tabindex="0">
+  <div class="grid cover">
+    <div>
+      <h2>What does it cost to graduate when a degree takes longer than planned?</h2>
+      <p>In Valencia and Seville, Industrial Electronics Engineering is a <b>240-ECTS, four-year degree</b>. Under the common tuition scenario, the price per credit rises with each attempt. A student’s total tuition depends on how many enrolments they need.</p>
+      <div class="facts" aria-label="Mean time to degree among graduates">
+        <div><span>Valencia · UPV-163</span><strong>4.7 years</strong><small>to graduation</small></div>
+        <div><span>Seville · USE-201</span><strong>7.2 years</strong><small>to graduation</small></div>
+      </div>
+      <p>The same nominal duration can conceal important differences. When credits and course sequencing do not match the workload a cohort faces, students may need to repeat more courses, pay more in fees and take longer to graduate. That can delay entry into the labour market and the earnings that come with it.</p>
+      <button class="next" type="button" data-next="tab-matricula">See tuition costs →</button>
+    </div>
+    <figure class="illustration" id="G6-1">
+      <img src="imagenes/vac06_portada.en.webp" width="1120" height="840" alt="A ledger with expenses and income columns, tuition receipts in euros, coins and an unfolding calendar.">
+    </figure>
+  </div>
+  <div class="readouts">
+    <div><h3>From curriculum design to costs</h3><p>Credits, course sequencing and repeated enrolments shape the cost of studying: each repeat is paid again and lengthens the time to degree. This makes it possible to project how redesigning a curriculum would affect costs and to compare tuition spending with the economic value of time.</p></div>
+    <div><h3>Planning costs and comparing programmes</h3><p>Students and families can plan for the time and money they will need. Institutions can compare redesign proposals, anticipate their effects on the cost of studying and give incoming students a clearer idea of what to expect.</p></div>
+  </div>
+  <aside class="callout" aria-label="Public policy in Chile">
+    <p>Chile’s National Economic Prosecutor’s Office (FNE) identified gaps in the information available for comparing programmes that limit competition between institutions. Its study examines actual programme duration and graduates’ labour market outcomes. <a href="https://www.fne.gob.cl/wp-content/uploads/2026/01/EM092024FNE_Resumen_Ejecutivo_Final.pdf" target="_blank" rel="noopener">Higher Education Market Study · FNE (2026, in Spanish) ↗</a></p>
+  </aside>
+</section>
+
+<!-- 2. Tuition fees -->
+<section id="matricula" role="tabpanel" aria-labelledby="tab-matricula" tabindex="0" hidden>
+  <div class="grid">
+    <div>
+      <h2>How much do students pay, and how much is due to repeats?</h2>
+      <p>We compare the two degrees under a <b>common tuition scenario</b> based on average fees per ECTS credit in Engineering and Architecture at Spanish public universities from 2015–16 to 2019–20.</p>
+      <p>At those prices, expected tuition through graduation is <b>6,061 €</b> in Valencia and <b>12,869 €</b> in Seville, a difference of <b>6,808 €</b>. Repeat enrolments account for <b>57%</b> of that expenditure in Seville and <b>10%</b> in Valencia.</p>
+      <div class="callout"><p>The figures are estimates under a common fee schedule. Fees per ECTS credit are <b>22.85 €</b> on the first enrolment, <b>37.50 €</b> on the second and <b>77.25 €</b> on the third and subsequent enrolments, with up to four attempts per course. The comparison excludes regional fee schedules and Andalusia’s tuition rebate for credits passed.</p></div>
+      <button class="next" type="button" data-next="tab-ajuste">See what changes when credits are adjusted →</button>
+    </div>
+    <figure id="G6-2" aria-labelledby="g6-2-title">
+      <strong class="figure-title" id="g6-2-title">Expected tuition through graduation · current curriculum</strong>
+      <div class="compare-row"><span>Valencia<small>UPV-163</small></span>
+        <div class="stack" role="img" aria-label="Valencia: 5,484 euros for first enrolments and 577 for repeat enrolments"><span class="first" style="width:34.27%"></span><span class="repeat" style="width:3.61%"></span></div>
+        <strong>6,061 €</strong>
+        <div class="chart-values"><span>First enrolments <b>5,484 €</b></span><span>Repeat enrolments <b>577 €</b></span></div></div>
+      <div class="compare-row"><span>Seville<small>USE-201</small></span>
+        <div class="stack" role="img" aria-label="Seville: 5,484 euros for first enrolments and 7,385 for repeat enrolments"><span class="first" style="width:34.27%"></span><span class="repeat" style="width:46.16%"></span></div>
+        <strong>12,869 €</strong>
+        <div class="chart-values"><span>First enrolments <b>5,484 €</b></span><span>Repeat enrolments <b>7,385 €</b></span></div></div>
+      <div class="axis" aria-hidden="true"><span style="left:0">0</span><span style="left:50%">8,000</span><span style="left:100%">16,000 €</span></div>
+      <div class="legend"><span><i style="background:var(--first)"></i>First enrolments</span><span><i style="background:var(--repeat)"></i>Repeat enrolments</span></div>
+      <figcaption>Expected cost among graduates under the common tuition scenario. 2015–2020 cohorts.</figcaption>
+    </figure>
+  </div>
+  <div class="readouts">
+    <div><h3>The same cost on a first attempt</h3><p>Both degrees carry 240 ECTS credits, so enrolling in every course once costs the same: 240 credits at 22.85 € per credit, for a total of 5,484 €. Repeat enrolments account for the entire difference.</p></div>
+    <div><h3>Fees rise with each attempt</h3><p>A third enrolment costs more than three times as much as the first. Courses that require more attempts account for much of the added cost.</p></div>
+  </div>
+</section>
+
+<!-- 3. Adjusting credits -->
+<section id="ajuste" role="tabpanel" aria-labelledby="tab-ajuste" tabindex="0" hidden>
+  <div class="grid">
+    <div>
+      <h2>What changes when credits match workload?</h2>
+      <p>In the <b>“Workload-adjusted credits”</b> scenario, each course is assigned its estimated minimum credits. The model uses the same pass probability of <b>73%</b> for every course.</p>
+      <p>In Seville, mean tuition <b>changes very little</b>, from 12,869 € to 12,880 €. Students were already paying for much of that workload through repeat enrolments. The share of tuition due to repeats falls from <b>57%</b> to <b>42%</b>. In Valencia, tuition rises to 7,024 € and time to degree falls.</p>
+      <button class="next" type="button" data-next="tab-quien">See who pays →</button>
+    </div>
+    <figure id="G6-3" aria-labelledby="g6-3-title">
+      <strong class="figure-title" id="g6-3-title">Total tuition and fee breakdown</strong>
+      <div class="switch" role="group" aria-label="Credit allocation scenario">
+        <button type="button" data-plan="vigente" aria-pressed="true">Current curriculum</button>
+        <button type="button" data-plan="ajustado" aria-pressed="false">Workload-adjusted credits</button>
+      </div>
+      <div id="plan-chart" aria-live="polite">
+        <div class="compare-row" data-prog="upv"><span>Valencia<small>UPV-163</small></span><div class="stack" role="img"><span class="first"></span><span class="repeat"></span></div><output></output>
+          <div class="chart-values"><span>First enrolments <b data-first-value></b></span><span>Repeat enrolments <b data-repeat-value></b></span></div></div>
+        <div class="compare-row" data-prog="use"><span>Seville<small>USE-201</small></span><div class="stack" role="img"><span class="first"></span><span class="repeat"></span></div><output></output>
+          <div class="chart-values"><span>First enrolments <b data-first-value></b></span><span>Repeat enrolments <b data-repeat-value></b></span></div></div>
+      </div>
+      <div class="axis" aria-hidden="true"><span style="left:0">0</span><span style="left:50%">8,000</span><span style="left:100%">16,000 €</span></div>
+      <div class="legend"><span><i style="background:var(--first)"></i>First enrolments</span><span><i style="background:var(--repeat)"></i>Repeat enrolments</span></div>
+      <p id="plan-note" class="legend"></p>
+      <div class="timeline" aria-labelledby="timeline-title">
+        <strong class="figure-title" id="timeline-title">Nominal, estimated and observed duration</strong>
+        <div class="compare-row"><span>Valencia<small>UPV-163</small></span>
+          <div class="track" role="img" aria-label="Valencia: nominal duration 4 years, estimated minimum duration 3.0 years, observed mean time to degree 4.7 years and estimated mean with adjusted credits 4.1 years">
+            <span class="mark nominal" style="left:40%"></span><span class="mark minimum" style="left:29.9%"></span><span class="mark time" style="left:47.2%"></span><span class="mark time alt" style="left:41%"></span></div>
+          <div class="chart-values time-values">
+            <span>Nominal <b>4 years</b></span><span>Minimum <b>3.0 years</b></span>
+            <span>Observed <b>4.7 years</b></span><span>Adjusted <b>4.1 years</b></span>
+          </div></div>
+        <div class="compare-row"><span>Seville<small>USE-201</small></span>
+          <div class="track" role="img" aria-label="Seville: nominal duration 4 years, estimated minimum duration 5.5 years, observed mean time to degree 7.2 years and estimated mean with adjusted credits 7.5 years">
+            <span class="mark nominal" style="left:40%"></span><span class="mark minimum" style="left:54.8%"></span><span class="mark time" style="left:72%"></span><span class="mark time alt" style="left:75.1%"></span></div>
+          <div class="chart-values time-values">
+            <span>Nominal <b>4 years</b></span><span>Minimum <b>5.5 years</b></span>
+            <span>Observed <b>7.2 years</b></span><span>Adjusted <b>7.5 years</b></span>
+          </div></div>
+        
+        <div class="legend"><span><i style="border-left:2px dashed var(--muted)"></i>Nominal</span><span><i style="background:var(--first)"></i>Estimated minimum</span><span><i style="background:var(--brass)"></i>Time to degree, observed</span><span><i style="border-left:3px dotted var(--brass)"></i>Time to degree, adjusted credits</span></div>
+      </div>
+      <figcaption>Common tuition scenario.</figcaption>
+    </figure>
+  </div>
+  <details class="data-details"><summary>View tuition and duration table</summary><div class="table-wrap">
+    <table>
+      <caption>Current curriculum versus workload-adjusted credits</caption>
+      <thead><tr><th scope="col">Indicator</th><th scope="col">Current curriculum</th><th scope="col">Workload-adjusted credits</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">UPV-163 · tuition, common scenario</th><td>6,061 €</td><td>7,024 €</td></tr>
+        <tr><th scope="row">USE-201 · tuition, common scenario</th><td>12,869 €</td><td>12,880 €</td></tr>
+        <tr><th scope="row">UPV-163 · mean time to degree</th><td>4.7 years observados</td><td>4.1 years estimados</td></tr>
+        <tr><th scope="row">USE-201 · mean time to degree</th><td>7.2 years observados</td><td>7.5 years estimados</td></tr>
+      </tbody>
+    </table>
+  </div></details>
+  <div class="readouts">
+    <div><h3>Minimum duration</h3><p>Estimated minimum duration expresses the workload in years of study: 3.0 in Valencia and 5.5 in Seville, against a nominal duration of four years. Time to degree also reflects attempts and academic performance.</p></div>
+    <div><h3>A more informative signal</h3><p>Both degrees are presented as four-year programmes. Matching credits to workload would give students a clearer idea of the time and costs they can expect.</p></div>
+  </div>
+</section>
+
+<!-- 4. Who pays -->
+<section id="quien" role="tabpanel" aria-labelledby="tab-quien" tabindex="0" hidden>
+  <div class="grid">
+    <div>
+      <h2>Who pays more within the same degree?</h2>
+      <p>We group graduates by time to degree and compare their mean tuition. In Seville, the fastest quarter graduates in <b>5.2 to 6.8 years</b> and pays about <b>10,700 €</b>. The slowest quarter takes <b>7.6 to 9.8 years</b> and pays about <b>15,100 €</b>.</p>
+      <p>The gap is smaller in Valencia, at about <b>5,600 €</b> versus <b>6,700 €</b>. Students can pay different amounts for the same degree credits depending on their path to graduation.</p>
+      <div class="callout"><p><span class="tag">Supplementary simulation</span> 40,000 graduate pathways per degree, simulated using observed course pass rates and the common tuition scenario. Time to degree is proportional to the credits enrolled in, with the mean calibrated to observed completion times.</p></div>
+      <button class="next" type="button" data-next="tab-tiempo">See the value of time →</button>
+    </div>
+    <figure id="G6-4" aria-labelledby="g6-4-title">
+      <strong class="figure-title" id="g6-4-title">Mean tuition for the fastest and slowest quarters</strong>
+      <div class="compare-row"><span>Valencia<small>UPV-163</small></span>
+        <div class="track" role="img" aria-label="Valencia: 5,600 euros for the fastest quarter and 6,700 euros for the slowest">
+          <span class="range" style="left:35%;width:6.9%"></span><span class="dot" style="left:35%"></span><span class="dot slow" style="left:41.9%"></span></div>
+        <strong>+1,100 €</strong>
+        <div class="chart-values"><span>Fastest <b>5,600 €</b></span><span>Slowest <b>6,700 €</b></span></div></div>
+      <div class="compare-row"><span>Seville<small>USE-201</small></span>
+        <div class="track" role="img" aria-label="Seville: 10,700 euros for the fastest quarter and 15,100 euros for the slowest">
+          <span class="range" style="left:66.9%;width:27.5%"></span><span class="dot" style="left:66.9%"></span><span class="dot slow" style="left:94.4%"></span></div>
+        <strong>+4,400 €</strong>
+        <div class="chart-values"><span>Fastest <b>10,700 €</b></span><span>Slowest <b>15,100 €</b></span></div></div>
+      <div class="axis" aria-hidden="true"><span style="left:0">0</span><span style="left:50%">8,000</span><span style="left:100%">16,000 €</span></div>
+      <div class="legend"><span><i style="background:var(--ink);border-radius:50%"></i>Fastest quarter</span><span><i style="background:var(--brass);border-radius:50%"></i>Slowest quarter</span></div>
+      <details class="data-details"><summary>View tuition cost percentiles</summary><div class="table-wrap">
+        <table>
+          <caption>Distribution of tuition costs among graduates · Table S5</caption>
+          <thead><tr><th scope="col">Degree</th><th scope="col">P5</th><th scope="col">P50</th><th scope="col">P95</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">UPV-163</th><td>5,482 €</td><td>5,989 €</td><td>7,015 €</td></tr>
+            <tr><th scope="row">USE-201</th><td>10,021 €</td><td>12,791 €</td><td>16,034 €</td></tr>
+          </tbody>
+        </table>
+      </div></details>
+      <figcaption>Time to degree in the two groups is 4.5–4.6 and 4.8–6.0 years in Valencia, and 5.2–6.8 and 7.6–9.8 years in Seville. Tuition amounts are rounded to the nearest hundred euros.</figcaption>
+    </figure>
+  </div>
+  <div class="readouts">
+    <div><h3>Who bears the extra cost?</h3><p>Because fees rise with each attempt, students who need more attempts bear more of the cost in courses with insufficient credits.</p></div>
+    <div><h3>Tuition and delayed earnings</h3><p>Students who take longer can pay more in tuition and enter the labour market later. Both effects can weigh more heavily on students with fewer resources.</p></div>
+  </div>
+</section>
+
+<!-- 5. The value of time -->
+<section id="tiempo" role="tabpanel" aria-labelledby="tab-tiempo" tabindex="0" hidden>
+  <div class="grid">
+    <div>
+      <h2>What is the economic value of graduating sooner?</h2>
+      <p>Net present value (NPV) discounts study costs and later earnings back to the start of the degree. We compare the current curriculum and workload-adjusted credits <b>within each degree</b> under the same tuition scenario.</p>
+      <p>In Valencia, adjusted credits raise tuition by about 1,000 € and shorten time to degree by about 0.6 years, increasing NPV by about <b>24,500 €</b>. In Seville, time to degree changes little and NPV declines by about <b>11,400 €</b>.</p>
+      <div class="controls" role="group" aria-label="Simulation assumptions">
+        <label for="rate">Annual discount rate <output id="rate-out" for="rate"></output><input id="rate" type="range" min="1" max="6" step="0.5" value="3"></label>
+        <label for="living">Living costs while studying <output id="living-out" for="living"></output><input id="living" type="range" min="6000" max="16000" step="100" value="11300"></label>
+        <label for="income">Reference annual earnings <output id="income-out" for="income"></output><input id="income" type="range" min="25000" max="45000" step="1" value="35191"></label>
+      </div>
+    </div>
+    <figure id="G6-5" aria-labelledby="g6-5-title">
+      <strong class="figure-title" id="g6-5-title">Change in NPV with adjusted credits</strong>
+      <div id="npv-chart" aria-live="polite">
+        <div class="delta-row" data-prog="upv"><span>Valencia<small style="display:block;color:var(--muted);font-size:.72rem">4.7 → 4.1 years</small></span><div class="delta" role="img"><span></span></div><output></output></div>
+        <div class="delta-row" data-prog="use"><span>Seville<small style="display:block;color:var(--muted);font-size:.72rem">7.2 → 7.5 years</small></span><div class="delta" role="img"><span></span></div><output></output></div>
+      </div>
+      <div class="axis" style="margin-right:calc(6.4rem + 8px)" aria-hidden="true"><span style="left:0">−40,000</span><span style="left:50%">0</span><span style="left:100%">+40,000 €</span></div>
+      <details class="data-details"><summary>View NPV breakdown</summary><div class="table-wrap">
+        <table id="npv-table">
+          <caption>NPV breakdown per graduate in euros (present value at entry)</caption>
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Years</th><th scope="col">Tuition</th><th scope="col">Living costs</th><th scope="col">Earnings</th><th scope="col">NPV</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div></details>
+      <figcaption>The model assumes zero earnings while studying, constant earnings from graduation until 47 years after entry, and tuition spread equally across the study period. The earnings reference is the average social security contribution base for Electronics Engineering four years after graduation (SIIU, 2017–18 cohort). Annual living costs use 12 months of EUROSTUDENT VIII’s 1,148 € monthly estimate, less approximately 206 € in fees per month.</figcaption>
+    </figure>
+  </div>
+  <div class="closing">
+    <strong>Illustrative scenarios for students who graduate</strong>
+    <p>The tuition estimates cover students who graduate. NPV depends on the cost and earnings assumptions. It excludes scholarships, paid work during study and wage growth with experience.</p>
+  </div>
+</section>
+
+<footer>
+  <span>Sources: SIIU, <a href="https://www.fundacioncyd.org/la-fundacion-cyd-publica-la-situacion-socioeconomica-del-estudiantado-de-educacion-superior-en-espana-una-comparacion-europea/" target="_blank" rel="noopener">EUROSTUDENT VIII · Fundación CYD ↗</a> and <a href="https://www.fundacioncyd.org/wp-content/uploads/2024/12/Anexo-estadistico_-ICYD2024.pdf#page=16" target="_blank" rel="noopener">CYD Report 2024 ↗</a></span>
+</footer>
+</main>
+<script>
+const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+function activateTab(tab) {
+  for (const control of tabs) {
+    const selected = control === tab;
+    control.setAttribute('aria-selected', String(selected));
+    control.tabIndex = selected ? 0 : -1;
+    document.getElementById(control.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+for (const tab of tabs) {
+  tab.addEventListener('click', () => activateTab(tab));
+  tab.addEventListener('keydown', event => {
+    const index = tabs.indexOf(tab);
+    const targets = { ArrowLeft: (index - 1 + tabs.length) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    const target = tabs[targets[event.key]];
+    activateTab(target);
+    target.focus();
+  });
+}
+for (const button of document.querySelectorAll('[data-next]')) {
+  button.addEventListener('click', () => {
+    const target = document.getElementById(button.dataset.next);
+    activateTab(target);
+    target.focus();
+  });
+}
+
+const eur = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0, useGrouping: true });
+const num1 = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const money = v => `${eur.format(Math.round(v))} €`;
+const plain = v => (v < 0 ? '−' : '') + money(Math.abs(v)).replace(' €', '');
+const signed = v => (v >= 0 ? '+' : '−') + money(Math.abs(v));
+
+/* Expected first and repeat enrolment costs under the common tuition scenario */
+const DATA = {
+  upv: { name: 'Valencia · UPV-163',
+    vigente: { first: 5484, repeat: 577, years: 4.72 },
+    ajustado: { first: 4095, repeat: 2929, years: 2.99 / 0.73 } },
+  use: { name: 'Seville · USE-201',
+    vigente: { first: 5484, repeat: 7385, years: 7.20 },
+    ajustado: { first: 7509, repeat: 5371, years: 5.48 / 0.73 } }
+};
+const SCALE = 16000;
+
+const planButtons = Array.from(document.querySelectorAll('[data-plan]'));
+function drawPlan(plan) {
+  for (const row of document.querySelectorAll('#plan-chart .compare-row')) {
+    const d = DATA[row.dataset.prog][plan];
+    const total = d.first + d.repeat;
+    row.querySelector('.first').style.width = `${d.first / SCALE * 100}%`;
+    row.querySelector('.repeat').style.width = `${d.repeat / SCALE * 100}%`;
+    row.querySelector('output').textContent = money(total);
+    row.querySelector('[data-first-value]').textContent = money(d.first);
+    row.querySelector('[data-repeat-value]').textContent = money(d.repeat);
+    row.querySelector('.stack').setAttribute('aria-label',
+      `${DATA[row.dataset.prog].name}: ${money(d.first)} for first enrolments and ${money(d.repeat)} for repeats (${Math.round(d.repeat / total * 100)}% from repeats)`);
+  }
+  const u = DATA.use[plan];
+  document.getElementById('plan-note').textContent =
+    `Share of tuition due to repeat enrolments in Seville: ${Math.round(u.repeat / (u.first + u.repeat) * 100)}%.`;
+}
+for (const button of planButtons) {
+  button.addEventListener('click', () => {
+    for (const control of planButtons) control.setAttribute('aria-pressed', String(control === button));
+    drawPlan(button.dataset.plan);
+  });
+}
+drawPlan('vigente');
+
+/* Illustrative NPV with continuous discounting equivalent to the annual rate */
+const HORIZON = 47;
+const rate = document.getElementById('rate');
+const living = document.getElementById('living');
+const income = document.getElementById('income');
+function annuity(g, a, b) { return (Math.exp(-g * a) - Math.exp(-g * b)) / g; }
+function npv(s, r, L, E) {
+  const g = Math.log(1 + r);
+  const T = s.years, C = s.first + s.repeat;
+  const tuition = -C / T * annuity(g, 0, T);
+  const life = -L * annuity(g, 0, T);
+  const earn = E * annuity(g, T, HORIZON);
+  return { T, tuition, life, earn, total: tuition + life + earn };
+}
+function drawNPV() {
+  const r = Number(rate.value) / 100, L = Number(living.value), E = Number(income.value);
+  document.getElementById('rate-out').textContent = `${num1.format(r * 100)}%`;
+  document.getElementById('living-out').textContent = money(L);
+  document.getElementById('income-out').textContent = money(E);
+  const body = document.querySelector('#npv-table tbody');
+  body.textContent = '';
+  for (const key of ['upv', 'use']) {
+    const a = npv(DATA[key].vigente, r, L, E), b = npv(DATA[key].ajustado, r, L, E);
+    for (const [label, v] of [['current curriculum', a], ['adjusted credits', b]]) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<th scope="row">${key === 'upv' ? 'UPV-163' : 'USE-201'} · ${label}</th><td>${num1.format(v.T)}</td><td>${plain(v.tuition)}</td><td>${plain(v.life)}</td><td>${plain(v.earn)}</td><td><b>${plain(v.total)}</b></td>`;
+      body.append(tr);
+    }
+    const d = b.total - a.total;
+    const row = document.querySelector(`#npv-chart [data-prog="${key}"]`);
+    const bar = row.querySelector('.delta span');
+    const w = Math.min(Math.abs(d) / 40000, 1) * 50;
+    bar.style.left = d >= 0 ? '50%' : `${50 - w}%`;
+    bar.style.width = `${w}%`;
+    bar.style.background = d >= 0 ? 'var(--pos)' : 'var(--neg)';
+    row.querySelector('output').textContent = signed(d);
+    row.querySelector('.delta').setAttribute('aria-label', `${DATA[key].name}: change in NPV ${signed(d)}`);
+  }
+}
+for (const input of [rate, living, income]) input.addEventListener('input', drawNPV);
+drawNPV();
+</script>
+</body>
+</html>
