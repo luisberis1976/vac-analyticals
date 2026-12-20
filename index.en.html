@@ -70,10 +70,6 @@ h3 { line-height: 1.23; }
 .story-copy { max-width: 67ch; color: var(--muted); font-size: clamp(1.12rem, 1.8vw, 1.35rem); line-height: 1.6; }
 .story-copy p + p { margin-top: 15px; }
 .story-copy strong { color: var(--ink); }
-.case { background: #e9f1ed; }
-.experience-teaser { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px 32px; }
-.experience-visit { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:8px 15px; border:1px solid #6b9486; border-radius:8px; color:var(--teal); font-weight:700; text-decoration:none; }
-.experience-visit:hover { background:#fff; text-decoration:underline; }
 .refs { padding: 0; margin: 23px 0 0; list-style: none; max-width: 850px; }
 .refs li { display: grid; grid-template-columns: minmax(105px, .24fr) 1fr; align-items: baseline; gap: 12px 20px; border-top: 1px solid var(--line); padding: 13px 0; }
 .refs time, .refdate { color: var(--muted); font-size: .84rem; font-weight: 650; }
@@ -364,15 +360,6 @@ html {
       </article>
     </div>
   </section>
-  <section class="case section" id="caso" aria-labelledby="titulo-casos">
-    <div class="wrap experience-teaser" id="experiencias">
-      <div>
-        <h2 id="titulo-casos">Experiences</h2>
-        <p class="section-intro">Interactive dashboards and research outputs that help institutions explore academic data, compare scenarios and inform decisions.</p>
-      </div>
-      <a class="experience-visit" id="comparacion-use-upv" href="experiencias.en.html">Explore experiences <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
   <section class="section wrap research-gallery" id="publicaciones" aria-labelledby="titulo-publicaciones">
     <div class="research-gallery-heading">
       <h2 id="titulo-publicaciones">Research stories</h2>
@@ -616,12 +603,18 @@ html {
 </script>
 <script>
 (() => {
-  const teamLink = document.getElementById('nosotros');
-  const openTeamPage = () => {
-    if (location.hash === '#nosotros') location.replace(teamLink.href);
+  const oldAnchors = new Map([
+    ['#nosotros', document.getElementById('nosotros').href],
+    ['#caso', 'experiencias.en.html'],
+    ['#experiencias', 'experiencias.en.html'],
+    ['#comparacion-use-upv', 'experiencias.en.html#comparacion-use-upv'],
+  ]);
+  const openMovedSection = () => {
+    const page = oldAnchors.get(location.hash);
+    if (page) location.replace(page);
   };
-  openTeamPage();
-  window.addEventListener('hashchange', openTeamPage);
+  openMovedSection();
+  window.addEventListener('hashchange', openMovedSection);
 })();
 </script>
 </body>
