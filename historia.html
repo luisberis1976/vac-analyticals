@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Historias sobre el origen y la evolución de la metodología VAC.">
+<meta name="description" content="Historias de docencia e investigación sobre enseñanza, aprendizaje y diseño curricular en educación superior.">
 <title>Blog | VAC Analyticals</title>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
 <link rel="stylesheet" href="blog.css">
@@ -11,6 +11,9 @@
 <link rel="alternate" hreflang="es" href="historia.html">
 <link rel="alternate" hreflang="en" href="historia.en.html">
 <script src="idioma.js" defer></script>
+<style>
+.site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
+</style>
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -18,11 +21,11 @@
   <div class="site-header-inner">
     <a class="site-brand" href="index.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
     <nav class="site-nav" aria-label="Navegación principal">
-      <a href="index.html#que-es-vac">¿Qué es VAC?</a>
+      <a href="index.html#inicio">Home</a>
       <a href="index.html#metodologia">Analíticas</a>
-      <a href="index.html#caso">Experiencias</a>
       <a href="index.html#publicaciones">Publicaciones</a>
-      <a href="sobre-nosotros.html">Sobre nosotros</a>
+      <a href="sobre-nosotros.html">Nosotros</a>
+      <a href="experiencias.html">Experiencias</a>
       <a href="historia.html" aria-current="page">Blog</a>
       <a href="contacto.html">Contacto</a>
       <span class="site-language" role="group" aria-label="Idioma"><a class="language-button" href="historia.en.html" hreflang="en" aria-label="Cambiar idioma a inglés"><span lang="es" aria-current="true">ES</span><span aria-hidden="true"> | </span><span lang="en">EN</span></a></span>
@@ -33,7 +36,7 @@
   <div class="hero">
     <div class="wrap">
       <h1>Blog</h1>
-      <p>Experiencias de docencia, gestión curricular e investigación que muestran cómo surgen preguntas, qué revelan los datos y cómo se usan para tomar decisiones en la educación superior. A veces, con un toque de humor.</p>
+      <p>Experiencias de docencia, gestión curricular e investigación en educación superior. Contamos cómo surgen las preguntas y qué aportan los datos para entender la enseñanza, el aprendizaje y las decisiones curriculares.</p>
     </div>
   </div>
   <section class="wrap story-list" aria-labelledby="historias">
@@ -97,6 +100,13 @@
 </main>
 <footer><div class="wrap"><a href="index.html">Volver a la portada de VAC Analyticals</a></div></footer>
 <script>
+  const siteHeader = document.querySelector('.site-header');
+  function updateHeaderHeight() {
+    document.documentElement.style.setProperty('--header-height', Math.ceil(siteHeader.getBoundingClientRect().height) + 'px');
+  }
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+
   const legacyLinks = {
     gestion: "origen-de-vac.html",
     estudio: "como-estudian-los-alumnos.html",

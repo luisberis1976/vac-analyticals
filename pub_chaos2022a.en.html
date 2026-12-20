@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student workload I · Chaos 2022</title>
+<meta name="description" content="Research brief on study time and performance in an online university course.">
+<style>
+:root { color-scheme: light; --ink:#14233a; --muted:#516077; --line:#dce2e9; --paper:#f8f7f3; --teal:#005b50; --c-ex:#00846f; --c-pl:#9d571e; --c-pc:#275f91; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Aptos,"Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:1050px; margin:auto; padding:clamp(12px,3vw,34px); }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.12; margin:0; }
+h1 { font-size:clamp(2rem,5.1vw,3.68rem); letter-spacing:-.035em; }
+h2 { font-size:clamp(1.48rem,3vw,2.1rem); }
+p { margin:.65em 0 0; }
+a { color:var(--teal); text-underline-offset:.2em; }
+a:focus-visible,summary:focus-visible { outline:3px solid #ba642c; outline-offset:4px; }
+.hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr); gap:clamp(18px,4vw,45px); align-items:center; padding:clamp(20px,4.3vw,48px); background:#10253a; color:white; border-radius:20px; box-shadow:0 14px 33px #14233a20; }
+.kicker { margin:0 0 11px; color:#b2dfce; font-size:.82rem; font-weight:750; letter-spacing:.04em; }
+.meta { color:#d1e0e7; font-size:.9rem; margin-top:13px; }
+.lead { max-width:52ch; color:#f1f7fa; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:21px; }
+.btn { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; font-weight:700; font-size:.89rem; text-decoration:none; border:1px solid #b7d9d0; border-radius:8px; color:#e4f5f0; }
+.btn.primary { color:#123c33; background:#cceadd; }
+.btn:hover { text-decoration:underline; }
+.feature { padding:clamp(16px,3vw,26px); color:var(--ink); background:#fffcf5; border-radius:14px; }
+.feature h2 { font-size:clamp(1.32rem,2.6vw,1.85rem); }
+.metrics { margin:12px 0 0; }
+.metric { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 9px; margin-top:8px; }
+.metric .metric-name { align-self:end; font-size:.9rem; }
+.metric .metric-value { font:1.48rem/1.2 Georgia,serif; margin:0; }
+.track { grid-column:1/-1; height:8px; border-radius:4px; background:#e1e5e5; }
+.track i { display:block; width:var(--share); height:100%; border-radius:inherit; background:var(--series); }
+.feature p { font-size:.79rem; color:var(--muted); }
+.context { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:17px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.context > div { background:white; padding:clamp(14px,2.8vw,25px); }
+.context h2 { font-size:1.24rem; }
+.context p { color:var(--muted); font-size:.93rem; }
+.figure-panel, .application, .citation { border:1px solid var(--line); border-radius:15px; margin-top:19px; background:white; padding:clamp(14px,3.2vw,32px); }
+figure { margin:0; }
+.chart { position:relative; margin-top:12px; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+figcaption, .source { color:var(--muted); font-size:.9rem; max-width:74ch; }
+.source { font-size:.8rem; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 15px; font-size:.83rem; margin:13px 0 0; padding:0; list-style:none; }
+.legend li { display:flex; align-items:center; gap:6px; }
+.sw { width:11px; height:11px; border-radius:50%; background:var(--series); }
+.sw.square { border-radius:2px; }
+.sw.diamond { border-radius:1px; transform:rotate(45deg); }
+.sw.line { width:19px; height:3px; border-radius:0; }
+.sw.reference { width:19px; height:0; border-top:2px dashed #8190a0; border-radius:0; }
+.tip { position:absolute; pointer-events:none; background:white; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px #0b172a22; padding:7px 10px; font-size:.81rem; line-height:1.3; opacity:0; max-width:100%; z-index:1; }
+.tip.on { opacity:1; }
+.axis text,.lbl { fill:var(--muted); font-size:14px; }
+.lbl-strong { fill:var(--ink); font-size:14px; font-weight:650; }
+.chart g[tabindex]:focus-visible { outline:2px solid #ba642c; outline-offset:2px; }
+details { margin-top:10px; font-size:.9rem; }
+summary { width:fit-content; cursor:pointer; color:var(--teal); font-weight:700; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; margin-top:8px; }
+th,td { padding:4px 9px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child,td:first-child { text-align:left; }
+.application { background:#eef5f1; }
+.application p,.citation p { max-width:72ch; }
+.citation h2 { font-size:1.35rem; }
+.citation p { font-size:.91rem; }
+@media(max-width:700px) {
+  .hero,.context { grid-template-columns:minmax(0,1fr); }
+  .chart svg text { font-size:19px; }
+  .chart svg .note { display:none; }
+}
+</style>
+  <link rel="alternate" hreflang="es" href="pub_chaos2022a.html">
+  <link rel="alternate" hreflang="en" href="pub_chaos2022a.en.html">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Chaos · 2022</p>
+      <h1>Student workload I. Evidence from digital platforms</h1>
+      <p class="meta">L. Velazquez, B. Atenas and J. C. Castro-Palacio · 32(10), 103130</p>
+      <p class="lead">When do students study, and how does that effort show up in their results? A semester of online Newtonian Mechanics shows how recorded study time was distributed and how academic performance progressed.</p>
+      <div class="actions" aria-label="Access the study">
+        <a class="btn primary" href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer">Read in the journal <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.researchgate.net/publication/360207171_Quantitative_methods_to_determine_the_student_workload_I_An_empirical_study_case_based_on_digital_platforms" target="_blank" rel="noopener noreferrer">Preprint on ResearchGate <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="pub_chaos2022a.html" hreflang="es" lang="es">Español</a>
+      </div>
+    </div>
+    <aside class="feature" aria-labelledby="hallazgo">
+      <h2 id="hallazgo">A quarter of the videos account for much of the activity</h2>
+      <div class="metrics">
+        <div class="metric"><span class="metric-name">Views</span><strong class="metric-value">51%</strong><div class="track" aria-hidden="true" style="--share:51%;--series:var(--c-pc)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Watch time</span><strong class="metric-value">62%</strong><div class="track" aria-hidden="true" style="--share:62%;--series:var(--c-pl)"><i></i></div></div>
+      </div>
+      <p>Share accounted for by the top 24 of 95 videos, ranked separately for each measure.</p>
+    </aside>
+  </header>
+
+  <section class="context" aria-label="Executive summary">
+    <div><h2>What was studied</h2><p>An online university course in Newtonian Mechanics taught in 2020. Activity recorded on course platforms was linked to the results of its 12 assessments.</p></div>
+    <div><h2>What the study adds</h2><p>The records show when study activity peaks and how performance changes across the semester. Both patterns help inform a review of academic workload.</p></div>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="concentracion">
+    <h2 id="concentracion">Watch time is more concentrated than views</h2>
+    <figure aria-labelledby="concentracion">
+      <ul class="legend" aria-label="Series">
+        <li><span class="sw line" style="--series:var(--c-pc)" aria-hidden="true"></span>Views · Gini 0.36</li>
+        <li><span class="sw line" style="--series:var(--c-pl)" aria-hidden="true"></span>Watch time · Gini 0.49</li>
+        <li><span class="sw reference" aria-hidden="true"></span>Equal use across videos</li>
+      </ul>
+      <div class="chart" id="fig2"></div>
+      <figcaption>Each curve ranks videos from least to most used for its measure. The farther the curve is from the diagonal, the more concentrated the activity.</figcaption>
+      <p class="source">Adapted from the study’s Lorenz curves (Figure 8 in the preprint).</p>
+    </figure>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="avance">
+    <h2 id="avance">Gains in assessment scores varied over the semester</h2>
+    <figure aria-labelledby="avance">
+      <ul class="legend" aria-label="Assessment types">
+        <li><span class="sw" style="--series:var(--c-pc)" aria-hidden="true"></span>Short test</li>
+        <li><span class="sw square" style="--series:var(--c-pl)" aria-hidden="true"></span>Laboratory assignment</li>
+        <li><span class="sw diamond" style="--series:var(--c-ex)" aria-hidden="true"></span>Exam</li>
+      </ul>
+      <div class="chart" id="fig1"></div>
+      <figcaption>Each point represents an assessment. The axes show the cumulative share of recorded study time and the cumulative score relative to the maximum possible. A steeper slope indicates a larger score gain per unit of recorded time.</figcaption>
+      <details><summary>View assessment data</summary><div class="table-wrap"><table id="t1"><thead><tr><th scope="col">Assessment</th><th scope="col">Cumulative time</th><th scope="col">Cumulative score</th><th scope="col">Learning rate</th></tr></thead><tbody></tbody></table></div></details>
+    </figure>
+  </section>
+
+  <section class="application" aria-labelledby="aplicacion">
+    <h2 id="aplicacion">Implications for credit allocation</h2>
+    <p>Reviewing recorded study time alongside academic performance supports decisions about credit allocation. In this case, an independent institutional study cited by the authors suggested increasing Newtonian Mechanics from <strong>9 to 14 SCT-Chile credits</strong>.</p>
+  </section>
+
+  <section class="citation" aria-labelledby="citar">
+    <h2 id="citar">How to cite</h2>
+    <p>Velazquez, L., Atenas, B. and Castro-Palacio, J. C. (2022). <span lang="en">Quantitative methods to determine the student workload. I. Empirical study based on digital platforms.</span> <i>Chaos</i>, 32(10), 103130. <a href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer">doi:10.1063/5.0103719</a></p>
+  </section>
+</main>
+<script>
+const D = {"lv":[[0.0,0.0],[0.0105,0.0013],[0.0211,0.0035],[0.0316,0.0058],[0.0421,0.0084],[0.0526,0.0113],[0.0632,0.0142],[0.0737,0.0177],[0.0842,0.0213],[0.0947,0.0252],[0.1053,0.029],[0.1158,0.0329],[0.1263,0.0371],[0.1368,0.0413],[0.1474,0.0458],[0.1579,0.0503],[0.1684,0.0548],[0.1789,0.0597],[0.1895,0.0645],[0.2,0.0697],[0.2105,0.0751],[0.2211,0.0806],[0.2316,0.0861],[0.2421,0.0919],[0.2526,0.0977],[0.2632,0.1035],[0.2737,0.1093],[0.2842,0.1154],[0.2947,0.1216],[0.3053,0.1277],[0.3158,0.1338],[0.3263,0.14],[0.3368,0.1464],[0.3474,0.1532],[0.3579,0.1599],[0.3684,0.1667],[0.3789,0.1735],[0.3895,0.1803],[0.4,0.187],[0.4105,0.1938],[0.4211,0.2009],[0.4316,0.208],[0.4421,0.2151],[0.4526,0.2225],[0.4632,0.2302],[0.4737,0.238],[0.4842,0.246],[0.4947,0.2541],[0.5053,0.2622],[0.5158,0.2702],[0.5263,0.2786],[0.5368,0.287],[0.5474,0.2954],[0.5579,0.3041],[0.5684,0.3131],[0.5789,0.3222],[0.5895,0.3312],[0.6,0.3402],[0.6105,0.3496],[0.6211,0.3589],[0.6316,0.3689],[0.6421,0.3789],[0.6526,0.3889],[0.6632,0.3995],[0.6737,0.4102],[0.6842,0.4208],[0.6947,0.4318],[0.7053,0.4431],[0.7158,0.455],[0.7263,0.4673],[0.7368,0.4795],[0.7474,0.4924],[0.7579,0.5053],[0.7684,0.5189],[0.7789,0.5327],[0.7895,0.5472],[0.8,0.5618],[0.8105,0.5766],[0.8211,0.5927],[0.8316,0.6092],[0.8421,0.6262],[0.8526,0.645],[0.8632,0.664],[0.8737,0.684],[0.8842,0.7049],[0.8947,0.7262],[0.9053,0.7475],[0.9158,0.7704],[0.9263,0.7946],[0.9368,0.8188],[0.9474,0.8439],[0.9579,0.87],[0.9684,0.8971],[0.9789,0.9278],[0.9895,0.9626],[1.0,1.0]],"lh":[[0.0,0.0],[0.0105,0.0013],[0.0211,0.0027],[0.0316,0.0043],[0.0421,0.006],[0.0526,0.0078],[0.0632,0.0097],[0.0737,0.0118],[0.0842,0.0138],[0.0947,0.016],[0.1053,0.0183],[0.1158,0.0208],[0.1263,0.0233],[0.1368,0.0258],[0.1474,0.0287],[0.1579,0.0315],[0.1684,0.0346],[0.1789,0.0376],[0.1895,0.0408],[0.2,0.0441],[0.2105,0.0475],[0.2211,0.0509],[0.2316,0.0543],[0.2421,0.0577],[0.2526,0.0613],[0.2632,0.065],[0.2737,0.0688],[0.2842,0.0725],[0.2947,0.0763],[0.3053,0.0803],[0.3158,0.0844],[0.3263,0.0884],[0.3368,0.0927],[0.3474,0.0973],[0.3579,0.1019],[0.3684,0.1066],[0.3789,0.1115],[0.3895,0.1164],[0.4,0.1213],[0.4105,0.1263],[0.4211,0.1313],[0.4316,0.1363],[0.4421,0.142],[0.4526,0.1478],[0.4632,0.1537],[0.4737,0.16],[0.4842,0.1665],[0.4947,0.1733],[0.5053,0.1801],[0.5158,0.187],[0.5263,0.1943],[0.5368,0.2016],[0.5474,0.209],[0.5579,0.2166],[0.5684,0.2242],[0.5789,0.232],[0.5895,0.2401],[0.6,0.2481],[0.6105,0.2563],[0.6211,0.2645],[0.6316,0.2729],[0.6421,0.2815],[0.6526,0.2904],[0.6632,0.2994],[0.6737,0.3086],[0.6842,0.318],[0.6947,0.3276],[0.7053,0.3373],[0.7158,0.3473],[0.7263,0.3578],[0.7368,0.3689],[0.7474,0.3807],[0.7579,0.3925],[0.7684,0.4045],[0.7789,0.4167],[0.7895,0.4302],[0.8,0.4442],[0.8105,0.4592],[0.8211,0.4748],[0.8316,0.492],[0.8421,0.5105],[0.8526,0.5292],[0.8632,0.5481],[0.8737,0.5675],[0.8842,0.5904],[0.8947,0.614],[0.9053,0.6377],[0.9158,0.6658],[0.9263,0.6981],[0.9368,0.7337],[0.9474,0.7695],[0.9579,0.8065],[0.9684,0.844],[0.9789,0.8833],[0.9895,0.9382],[1.0,1.0]],"gv":0.357,"gh":0.491,"n":95,"ev":[["PC1",0.183,0.014,0.08],["PC2",0.257,0.029,0.2],["PL1",0.369,0.079,0.45],["EX1",0.506,0.159,0.58],["PL2",0.547,0.198,0.96],["PC3",0.619,0.221,0.32],["PL3",0.654,0.268,1.35],["EX2",0.714,0.344,1.28],["PC4",0.759,0.364,0.43],["EX3",0.874,0.416,0.45],["PL4",0.89,0.461,2.88],["EX4",1.0,0.569,0.98]]};
+const NS = 'http://www.w3.org/2000/svg';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent && parent.appendChild(e);
+  return e;
+}
+const fmt = (v, d = 2) => v.toFixed(d);
+function frame(host, W, H, m, xl, yl, xmax, ymax, xt, yt) {
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-labelledby': host.id === 'fig1' ? 'avance' : 'concentracion' }, host);
+  const sx = v => m.l + v / xmax * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, fmt(t, 1)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + (m.b > 50 ? 26 : 18), 'text-anchor': 'middle' }, g, fmt(t, 1));
+  el('line', { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+function tooltip(host) { const t = document.createElement('div'); t.className = 'tip'; host.appendChild(t); return t; }
+function place(tip, host, x, y, html) {
+  tip.innerHTML = html; tip.classList.add('on');
+  const r = host.getBoundingClientRect(), s = host.querySelector('svg').viewBox.baseVal, k = r.width / s.width;
+  let left = x * k + 12, top = y * k - 40;
+  if (left + tip.offsetWidth > r.width) left = x * k - tip.offsetWidth - 12;
+  tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
+}
+
+// Figure 1
+(() => {
+  const host = document.getElementById('fig1');
+  const S = host.clientWidth < 600, W = S ? 620 : 900, H = S ? 560 : 420, m = S ? { l: 72, r: 20, t: 20, b: 66 } : { l: 58, r: 24, t: 16, b: 46 };
+  const { svg, sx, sy } = frame(host, W, H, m, 'Share of recorded study time', 'Cumulative score', 1, 0.6, [0, .2, .4, .6, .8, 1], [0, .2, .4, .6]);
+  const col = c => c.startsWith('PC') ? css('--c-pc') : c.startsWith('PL') ? css('--c-pl') : css('--c-ex');
+  const pts = [['Start', 0, 0, 0], ...D.ev];
+  const maxU = Math.max(...D.ev.map(e => e[3]));
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    el('line', { x1: sx(a[1]), y1: sy(a[2]), x2: sx(b[1]), y2: sy(b[2]), stroke: '#14233a', 'stroke-opacity': 0.35 + 0.45 * b[3] / maxU, 'stroke-width': 1.5 + 4 * b[3] / maxU, 'stroke-linecap': 'round' }, svg);
+  }
+  const tip = tooltip(host);
+  const tb = document.querySelector('#t1 tbody');
+  D.ev.forEach(([c, A, P, u], i) => {
+    const x = sx(A), y = sy(P), g = el('g', { tabindex: 0, 'aria-label': `${c}: time ${fmt(A)}, score ${fmt(P, 3)}, rate ${fmt(u)}` }, svg);
+    if (c.startsWith('EX')) el('rect', { x: x - 6, y: y - 6, width: 12, height: 12, transform: `rotate(45 ${x} ${y})`, fill: col(c), stroke: '#fff', 'stroke-width': 2 }, g);
+    else if (c.startsWith('PL')) el('rect', { x: x - 6, y: y - 6, width: 12, height: 12, rx: 2, fill: col(c), stroke: '#fff', 'stroke-width': 2 }, g);
+    else el('circle', { cx: x, cy: y, r: 6.5, fill: col(c), stroke: '#fff', 'stroke-width': 2 }, g);
+    el('circle', { cx: x, cy: y, r: 16, fill: 'transparent' }, g);
+    if (c === 'PL4') el('text', { x: x - 11, y: y - 12, 'text-anchor': 'end', class: 'lbl-strong' }, g, 'PL4');
+    const show = () => place(tip, host, x, y, `<b>${c}</b><br>Cumulative time ${fmt(A)}<br>Cumulative score ${fmt(P, 3)}<br>Learning rate ${fmt(u)}`);
+    g.addEventListener('mouseenter', show); g.addEventListener('focus', show);
+    g.addEventListener('mouseleave', () => tip.classList.remove('on')); g.addEventListener('blur', () => tip.classList.remove('on'));
+    tb.insertAdjacentHTML('beforeend', `<tr><td>${c}</td><td>${fmt(A, 3)}</td><td>${fmt(P, 3)}</td><td>${fmt(u)}</td></tr>`);
+  });
+})();
+
+// Figure 2
+(() => {
+  const host = document.getElementById('fig2');
+  const S = host.clientWidth < 600, W = S ? 620 : 900, H = S ? 600 : 440, m = S ? { l: 72, r: 20, t: 20, b: 66 } : { l: 58, r: 24, t: 16, b: 46 };
+  const { svg, sx, sy } = frame(host, W, H, m, 'Cumulative share of videos', 'Cumulative share of use', 1, 1, [0, .2, .4, .6, .8, 1], [0, .2, .4, .6, .8, 1]);
+  el('line', { x1: sx(0), y1: sy(0), x2: sx(1), y2: sy(1), stroke: '#9aa5b4', 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }, svg);
+  const path = d => d.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1)).join(' ');
+  el('path', { d: path(D.lv), fill: 'none', stroke: css('--c-pc'), 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+  el('path', { d: path(D.lh), fill: 'none', stroke: css('--c-pl'), 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+  el('line', { x1: sx(0), x2: sx(1), y1: sy(.5), y2: sy(.5), stroke: '#c3cbd5', 'stroke-dasharray': '2 4' }, svg);
+  el('text', { x: sx(.02), y: sy(.5) - 7, class: 'lbl note' }, svg, 'Half of all activity');
+  const tip = tooltip(host);
+  const cross = el('line', { y1: m.t, y2: H - m.b, stroke: '#14233a', 'stroke-opacity': .25, visibility: 'hidden' }, svg);
+  const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, svg);
+  hit.addEventListener('mousemove', ev => {
+    const r = svg.getBoundingClientRect(), k = W / r.width, x = (ev.clientX - r.left) * k;
+    const f = Math.min(1, Math.max(0, (x - m.l) / (W - m.l - m.r))), i = Math.round(f * (D.lv.length - 1));
+    cross.setAttribute('x1', sx(D.lv[i][0])); cross.setAttribute('x2', sx(D.lv[i][0])); cross.setAttribute('visibility', 'visible');
+    const top = 100 - Math.round(D.lv[i][0] * 100);
+    place(tip, host, sx(D.lv[i][0]), sy(D.lv[i][1]), `${top}% at the top of each ranking<br>Views: <b>${100 - Math.round(D.lv[i][1] * 100)}%</b> · Watch time: <b>${100 - Math.round(D.lh[i][1] * 100)}%</b>`);
+  });
+  hit.addEventListener('mouseleave', () => { tip.classList.remove('on'); cross.setAttribute('visibility', 'hidden'); });
+})();
+</script>
+</body>
+</html>

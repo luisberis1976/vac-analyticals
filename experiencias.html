@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estudios de caso y tableros interactivos para explorar resultados académicos, comparar escenarios de rediseño y orientar decisiones institucionales.">
+<title>Experiencias | VAC Analyticals</title>
+<link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
+<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="banner.css?v=language-button-1">
+<link rel="alternate" hreflang="es" href="experiencias.html">
+<link rel="alternate" hreflang="en" href="experiencias.en.html">
+<script src="idioma.js" defer></script>
+<style>
+.research-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:12px; }
+.research-story { display:grid; min-width:0; }
+.research-story-link { display:grid; grid-template-rows:auto 1fr; min-width:0; overflow:hidden; text-decoration:none; border:1px solid #dedfd7; border-radius:15px; background:#fffcf7; box-shadow:0 6px 19px #14233a0c; }
+.research-story-link:hover { border-color:#658c81; }
+.research-story-image { aspect-ratio:2 / 1; background:#243d3b var(--story-cover,var(--research-cover)) center 62% / cover no-repeat; }
+.research-story-copy { display:flex; flex-direction:column; gap:8px; padding:17px 19px 18px; min-width:0; }
+.research-story-ref { color:#3a5e57; font-size:.78rem; line-height:1.4; font-weight:650; }
+.research-story-ref cite { font-style:normal; }
+.research-story-copy h2 { font:500 clamp(1.24rem,2.15vw,1.73rem)/1.14 Georgia,serif; letter-spacing:-.022em; }
+.research-story-summary { font-size:.92rem; line-height:1.45; }
+.research-story-action { display:block; color:var(--teal); font-size:.84rem; font-weight:700; margin-top:auto; padding-top:5px; }
+@media(max-width:880px) { .research-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) {
+  .research-grid { grid-template-columns:minmax(0,1fr); }
+}
+.site-nav > a[aria-current="page"] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
+.experience-gallery { padding-block:clamp(28px,5vw,64px); }
+.experience-gallery .research-grid { margin-top:0; }
+.experience-cover { display:block; width:100%; height:auto; object-fit:cover; }
+.experience-access { font-size:.83rem; color:var(--muted); }
+
+.experience-hero {
+  --experience-banner: url("imagenes/experiencias-banda.webp");
+  display: grid;
+  align-items: center;
+  min-height: clamp(320px, 30vw, 480px);
+  background-color: #0a1d2c;
+  background-image:
+    linear-gradient(90deg, #0a1d2cfa 0%, #0a1d2ce8 33%, #0a1d2ca8 51%, #0a1d2c26 72%, transparent 100%),
+    var(--experience-banner);
+  background-position: center, right center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.experience-hero .wrap { padding-block: clamp(45px, 6vw, 86px); }
+.experience-hero-copy { width: min(49%, 56ch); }
+.experience-hero h1 { font-size: clamp(2.65rem, 5.75vw, 5.1rem); }
+.experience-hero p { color: #eef5f6; line-height: 1.65; }
+.experience-pending { position: relative; }
+.research-story-link:hover h2, .research-story-link:focus-within h2 { text-decoration: underline; }
+.experience-status-button {
+  width: fit-content;
+  padding: 5px 0 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+.experience-status-button::after { content: ""; position: absolute; inset: 0; }
+.experience-status {
+  width: min(520px, calc(100% - 28px));
+  max-height: min(88dvh, 700px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fffcf7;
+}
+.experience-status::backdrop { background: #081825bb; }
+.experience-status img { display: block; width: 100%; height: auto; }
+.experience-status-copy { padding: clamp(16px, 4vw, 28px); }
+.experience-status h2 { margin: 0 0 10px; font-size: clamp(1.45rem, 4vw, 2.1rem); color: var(--ink); }
+.experience-status p { margin: 0; color: var(--muted); }
+.experience-status form { margin-top: 18px; }
+.experience-status form button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--teal);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .experience-hero { min-height: 0; background: #0a1d2c; }
+  .experience-hero .wrap { padding-block: 40px 12px; }
+  .experience-hero-copy { width: 100%; max-width: 57ch; }
+  .experience-hero::after {
+    content: "";
+    min-height: clamp(175px, 38vw, 255px);
+    background:
+      linear-gradient(180deg, #0a1d2c 0%, #0a1d2c4d 29%, transparent 62%),
+      var(--experience-banner) right 49% / max(100%, 660px) auto no-repeat;
+    pointer-events: none;
+  }
+}
+</style>
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="index.html#inicio">Home</a>
+      <a href="index.html#metodologia">Analíticas</a>
+      <a href="index.html#publicaciones">Publicaciones</a>
+      <a href="sobre-nosotros.html">Nosotros</a>
+      <a href="experiencias.html" aria-current="page">Experiencias</a>
+      <a href="historia.html">Blog</a>
+      <a href="contacto.html">Contacto</a>
+      <span class="site-language" role="group" aria-label="Idioma"><a class="language-button" href="experiencias.en.html" hreflang="en" aria-label="Cambiar idioma a inglés"><span lang="es" aria-current="true">ES</span><span aria-hidden="true"> | </span><span lang="en">EN</span></a></span>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="hero experience-hero">
+    <div class="wrap">
+      <div class="experience-hero-copy">
+        <h1 id="titulo-experiencias">Experiencias</h1>
+        <p>Estudios de caso y tableros interactivos para explorar resultados académicos, comparar escenarios de rediseño y orientar decisiones institucionales.</p>
+      </div>
+    </div>
+  </div>
+  <section class="wrap experience-gallery" aria-labelledby="titulo-experiencias">
+    <div class="research-grid">
+      <article class="research-story" id="comparacion-use-upv">
+        <a class="research-story-link" href="https://vac-analyticals.wisereindeer3.chatgpt.site" target="_blank" rel="noopener noreferrer" aria-labelledby="comparacion-use-upv-titulo">
+          <img class="research-story-image experience-cover" src="imagenes/experiencia-dashboard.webp" alt="" width="1100" height="550" loading="lazy" decoding="async">
+          <div class="research-story-copy">
+            <p class="research-story-ref">Tablero interactivo · USE y UPV</p>
+            <h2 id="comparacion-use-upv-titulo">Comparación de grados de ingeniería</h2>
+            <p class="research-story-summary">Compara la carga académica estimada de grados afines y explora qué implican las diferencias para el reconocimiento de créditos.</p>
+            <p class="experience-access">Acceso para colaboradores autorizados.</p>
+            <span class="research-story-action" aria-hidden="true">Abrir tablero ↗</span>
+          </div>
+        </a>
+      </article>
+      <article class="research-story" id="rediseno-fisica">
+        <div class="research-story-link experience-pending">
+          <img class="research-story-image experience-cover" src="imagenes/experiencia-dashboard.webp" alt="" width="1100" height="550" loading="lazy" decoding="async">
+          <div class="research-story-copy">
+            <p class="research-story-ref">Resultado de investigación · UCN</p>
+            <h2 id="rediseno-fisica-titulo">Rediseño de la Licenciatura en Física</h2>
+            <p class="research-story-summary">Examina la malla y sus indicadores por asignatura para identificar dónde se frena el avance y qué secuencias conviene revisar.</p>
+            <button type="button" class="research-story-action experience-status-button" aria-haspopup="dialog" aria-controls="experience-status" aria-labelledby="rediseno-fisica-titulo rediseno-fisica-estado" data-experience-title="rediseno-fisica-titulo" id="rediseno-fisica-estado">En construcción</button>
+          </div>
+        </div>
+      </article>
+      <article class="research-story" id="evaluacion-ciencias">
+        <div class="research-story-link experience-pending">
+          <img class="research-story-image experience-cover" src="imagenes/experiencia-dashboard.webp" alt="" width="1100" height="550" loading="lazy" decoding="async">
+          <div class="research-story-copy">
+            <p class="research-story-ref">Resultado de investigación · USE</p>
+            <h2 id="evaluacion-ciencias-titulo">Prácticas de evaluación en Ciencias</h2>
+            <p class="research-story-summary">Compara distribuciones de notas de distintas prácticas de evaluación y examina cómo se interpretan los indicadores de calidad.</p>
+            <button type="button" class="research-story-action experience-status-button" aria-haspopup="dialog" aria-controls="experience-status" aria-labelledby="evaluacion-ciencias-titulo evaluacion-ciencias-estado" data-experience-title="evaluacion-ciencias-titulo" id="evaluacion-ciencias-estado">En construcción</button>
+          </div>
+        </div>
+      </article>
+      <article class="research-story" id="rediseno-matematicas">
+        <div class="research-story-link experience-pending">
+          <img class="research-story-image experience-cover" src="imagenes/experiencia-dashboard.webp" alt="" width="1100" height="550" loading="lazy" decoding="async">
+          <div class="research-story-copy">
+            <p class="research-story-ref">Resultado de investigación · USE</p>
+            <h2 id="rediseno-matematicas-titulo">Rediseño del Grado en Matemáticas</h2>
+            <p class="research-story-summary">Consulta los datos por grado y año para identificar déficits de créditos que pueden orientar el rediseño curricular.</p>
+            <button type="button" class="research-story-action experience-status-button" aria-haspopup="dialog" aria-controls="experience-status" aria-labelledby="rediseno-matematicas-titulo rediseno-matematicas-estado" data-experience-title="rediseno-matematicas-titulo" id="rediseno-matematicas-estado">En construcción</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <dialog class="experience-status" id="experience-status" aria-labelledby="experience-status-title" aria-describedby="experience-status-message">
+    <img src="imagenes/experiencia-dashboard.webp" alt="" width="1100" height="550">
+    <div class="experience-status-copy">
+      <h2 id="experience-status-title">En construcción</h2>
+      <p id="experience-status-message">Esta experiencia está en construcción.</p>
+      <form method="dialog"><button type="submit" autofocus>Cerrar</button></form>
+    </div>
+  </dialog>
+</main>
+<footer><div class="wrap"><a href="#inicio">Volver arriba ↑</a></div></footer>
+<script>
+  const header = document.querySelector('.site-header');
+  const updateHeaderHeight = () => document.documentElement.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
+
+  const statusDialog = document.getElementById('experience-status');
+  const statusTitle = document.getElementById('experience-status-title');
+  let statusOpener;
+  for (const button of document.querySelectorAll('.experience-status-button')) {
+    button.addEventListener('click', () => {
+      statusTitle.textContent = document.getElementById(button.dataset.experienceTitle).textContent;
+      statusOpener = button;
+      statusDialog.showModal();
+    });
+  }
+  statusDialog.addEventListener('click', event => {
+    if (event.target === statusDialog) statusDialog.close();
+  });
+  statusDialog.addEventListener('close', () => statusOpener?.focus());
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carga de estudio II · Chaos 2022</title>
+<meta name="description" content="Ficha de Chaos 2022 sobre curvas de aprendizaje y simulación Monte Carlo del avance estudiantil en un curso.">
+<style>
+:root { color-scheme: light; --ink:#14233a; --muted:#516077; --line:#dce2e9; --paper:#f8f7f3; --teal:#005b50; --c-ex:#00846f; --c-pl:#9d571e; --c-pc:#275f91; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Aptos,"Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:1050px; margin:auto; padding:clamp(12px,3vw,34px); }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.12; margin:0; }
+h1 { font-size:clamp(2rem,5.1vw,3.68rem); letter-spacing:-.035em; }
+h2 { font-size:clamp(1.48rem,3vw,2.1rem); }
+p { margin:.65em 0 0; }
+a { color:var(--teal); text-underline-offset:.2em; }
+a:focus-visible,summary:focus-visible { outline:3px solid #ba642c; outline-offset:4px; }
+.hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr); gap:clamp(18px,4vw,45px); align-items:center; padding:clamp(20px,4.3vw,48px); background:#10253a; color:white; border-radius:20px; box-shadow:0 14px 33px #14233a20; }
+.kicker { margin:0 0 11px; color:#b2dfce; font-size:.82rem; font-weight:750; letter-spacing:.04em; }
+.meta { color:#d1e0e7; font-size:.9rem; margin-top:13px; }
+.lead { max-width:52ch; color:#f1f7fa; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:21px; }
+.btn { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; font-weight:700; font-size:.89rem; text-decoration:none; border:1px solid #b7d9d0; border-radius:8px; color:#e4f5f0; }
+.btn.primary { color:#123c33; background:#cceadd; }
+.btn:hover { text-decoration:underline; }
+.feature { padding:clamp(16px,3vw,26px); color:var(--ink); background:#fffcf5; border-radius:14px; }
+.feature h2 { font-size:clamp(1.32rem,2.6vw,1.85rem); }
+.metrics { margin:12px 0 0; }
+.metric { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 9px; margin-top:8px; }
+.metric .metric-name { align-self:end; font-size:.9rem; }
+.metric .metric-value { font:1.48rem/1.2 Georgia,serif; margin:0; }
+.track { grid-column:1/-1; height:8px; border-radius:4px; background:#e1e5e5; }
+.track i { display:block; width:var(--share); height:100%; border-radius:inherit; background:var(--series); }
+.feature p { font-size:.79rem; color:var(--muted); }
+.context { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:17px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.context > div { background:white; padding:clamp(14px,2.8vw,25px); }
+.context h2 { font-size:1.24rem; }
+.context p { color:var(--muted); font-size:.93rem; }
+.figure-panel, .application, .citation { border:1px solid var(--line); border-radius:15px; margin-top:19px; background:white; padding:clamp(14px,3.2vw,32px); }
+figure { margin:0; }
+.chart { position:relative; margin-top:12px; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+figcaption, .source { color:var(--muted); font-size:.9rem; max-width:74ch; }
+.source { font-size:.8rem; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 15px; font-size:.83rem; margin:13px 0 0; padding:0; list-style:none; }
+.legend li { display:flex; align-items:center; gap:6px; }
+.sw { width:11px; height:11px; border-radius:50%; background:var(--series); }
+.sw.square { border-radius:2px; }
+.sw.diamond { border-radius:1px; transform:rotate(45deg); }
+.sw.line { width:19px; height:3px; border-radius:0; }
+.sw.reference { width:19px; height:0; border-top:2px dashed #8190a0; border-radius:0; }
+.tip { position:absolute; pointer-events:none; background:white; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px #0b172a22; padding:7px 10px; font-size:.81rem; line-height:1.3; opacity:0; max-width:100%; z-index:1; }
+.tip.on { opacity:1; }
+.axis text,.lbl { fill:var(--muted); font-size:14px; }
+.lbl-strong { fill:var(--ink); font-size:14px; font-weight:650; }
+.chart g[tabindex]:focus-visible { outline:2px solid #ba642c; outline-offset:2px; }
+details { margin-top:10px; font-size:.9rem; }
+summary { width:fit-content; cursor:pointer; color:var(--teal); font-weight:700; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; margin-top:8px; }
+th,td { padding:4px 9px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child,td:first-child { text-align:left; }
+.application { background:#eef5f1; }
+.application p,.citation p { max-width:72ch; }
+.citation h2 { font-size:1.35rem; }
+.citation p { font-size:.91rem; }
+@media(max-width:700px) {
+  .hero,.context { grid-template-columns:minmax(0,1fr); }
+  .chart svg text { font-size:19px; }
+  .chart svg .note { display:none; }
+}
+.controls { display:flex; flex-wrap:wrap; gap:14px 28px; align-items:end; margin-top:16px; padding:14px 16px; background:var(--paper); border-radius:12px; }
+.controls fieldset { border:0; margin:0; padding:0; }
+.controls legend, .controls label { display:block; font-size:.82rem; font-weight:700; color:var(--muted); margin-bottom:6px; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:white; }
+.seg button { min-width:42px; min-height:36px; padding:4px 10px; border:0; border-left:1px solid var(--line); background:white; color:var(--ink); font:inherit; font-weight:650; cursor:pointer; }
+.seg button:first-child { border-left:0; }
+.seg button[aria-pressed="true"] { background:var(--teal); color:white; }
+.range { display:flex; align-items:center; gap:10px; font-size:.86rem; color:var(--muted); }
+.range input { width:170px; accent-color:var(--teal); }
+.run { min-height:36px; padding:6px 14px; border:1px solid var(--teal); border-radius:8px; background:white; color:var(--teal); font:inherit; font-weight:700; cursor:pointer; }
+.run:hover { background:#e9f1ed; }
+.readouts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:14px; }
+.readouts div { border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.readouts b { display:block; font:1.35rem/1.2 Georgia,serif; }
+.readouts span { color:var(--muted); font-size:.8rem; }
+.panels { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:18px; margin-top:8px; }
+.panels h3 { font:700 .9rem/1.3 Aptos,"Segoe UI",system-ui,sans-serif; margin:10px 0 0; }
+@media(max-width:700px) { .panels { grid-template-columns:minmax(0,1fr); } .readouts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
+  <link rel="alternate" hreflang="es" href="pub_chaos2022b.html">
+  <link rel="alternate" hreflang="en" href="pub_chaos2022b.en.html">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Chaos · 2022</p>
+      <h1>Carga de estudio II. Modelos estadísticos e indicadores</h1>
+      <p class="meta">B. Atenas, L. Velazquez y J. C. Castro-Palacio · 32(10), 103124</p>
+      <p class="lead">¿Cómo avanza un grupo de estudiantes en un curso a lo largo de sus intentos? Las notas finales que cada universidad ya registra permiten trazar su curva de aprendizaje, y una simulación Monte Carlo reproduce cómo se forma.</p>
+      <div class="actions" aria-label="Acceso al estudio">
+        <a class="btn primary" href="https://doi.org/10.1063/5.0104307" target="_blank" rel="noopener noreferrer">Leer en la revista <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.researchgate.net/publication/360217573_Quantitative_methods_to_determine_the_student_workload_II_Statistical_models_for_the_microcurricular_performance_indicators" target="_blank" rel="noopener noreferrer">Preprint en ResearchGate <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="pub_chaos2022b.en.html" hreflang="en" lang="en">English</a>
+      </div>
+    </div>
+    <aside class="feature" aria-labelledby="hallazgo">
+      <h2 id="hallazgo">Más oportunidades, más avance… y más tiempo</h2>
+      <div class="metrics">
+        <div class="metric"><span class="metric-name">Avance promedio del grupo</span><strong class="metric-value">+29 %</strong><div class="track" aria-hidden="true" style="--share:29%;--series:var(--c-ex)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Intentos promedio por estudiante</span><strong class="metric-value">+56 %</strong><div class="track" aria-hidden="true" style="--share:56%;--series:var(--c-pl)"><i></i></div></div>
+      </div>
+      <p>Simulación de un curso en que aprueba cerca de la mitad en cada intento, al pasar de 1 a 3 oportunidades para aprobar. El tiempo crece más que el avance.</p>
+    </aside>
+  </header>
+
+  <section class="context" aria-label="Resumen ejecutivo">
+    <div><h2>Qué se estudió</h2><p>El historial de notas finales de un curso: cuántos intentos necesitó cada estudiante y qué nota máxima alcanzó. Esas notas siguen un patrón regular, con una campana en la zona de aprobación y una franja plana en la de reprobación, que refleja el abandono.</p></div>
+    <div><h2>Qué aporta</h2><p>Con ese patrón, una simulación de agentes en la que los estudiantes aprueban, repiten o salen reproduce los indicadores de cursos reales. La curva de aprendizaje del grupo resume en una figura el avance que logra un curso y el tiempo que le cuesta.</p></div>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="simulacion">
+    <h2 id="simulacion">Cada oportunidad extra alarga la curva de aprendizaje</h2>
+    <p>Simulación Monte Carlo con 1.000 estudiantes por semestre durante 10 semestres. Se pueden cambiar las reglas y volver a simular.</p>
+    <div class="controls">
+      <fieldset><legend>Oportunidades para aprobar</legend><div class="seg" id="k-seg" role="group"></div></fieldset>
+      <div><label for="dif">Exigencia del curso</label><div class="range"><span>baja</span><input id="dif" type="range" min="0" max="4" step="1" value="3"><span>alta</span></div></div>
+      <button class="run" id="run" type="button">Nueva simulación</button>
+    </div>
+    <div class="readouts" aria-live="polite">
+      <div><b id="r-ap">–</b><span>aprueba en cada intento</span></div>
+      <div><b id="r-n">–</b><span>intentos promedio</span></div>
+      <div><b id="r-q">–</b><span>avance promedio (escala 0 a 1)</span></div>
+      <div><b id="r-g">–</b><span>estudiantes en el registro</span></div>
+    </div>
+    <div class="panels">
+      <figure aria-labelledby="cap-a">
+        <h3 id="cap-a">Curvas de aprendizaje del grupo</h3>
+        <ul class="legend" id="leg-a" aria-label="Oportunidades"></ul>
+        <div class="chart" id="figA"></div>
+        <figcaption>Los estudiantes se ordenan del que avanza más rápido al más lento. Cada curva acumula la nota máxima alcanzada (avance) frente a los intentos usados (permanencia). El punto de referencia es aprobar en el primer intento con la nota mínima.</figcaption>
+      </figure>
+      <figure aria-labelledby="cap-b">
+        <h3 id="cap-b">Notas finales simuladas</h3>
+        <ul class="legend" aria-label="Zonas">
+          <li><span class="sw square" style="--series:var(--c-pl)" aria-hidden="true"></span>Reprobado</li>
+          <li><span class="sw square" style="--series:var(--c-ex)" aria-hidden="true"></span>Aprobado</li>
+        </ul>
+        <div class="chart" id="figB"></div>
+        <figcaption>Escala chilena de 1,0 a 7,0, con aprobación desde 4,0. La campana de los aprobados y la franja plana de los reprobados son la huella que reproduce el modelo.</figcaption>
+      </figure>
+    </div>
+    <p class="source">Modelo de agentes del artículo (regla de eliminación tras un número máximo de oportunidades), recalculado en la página. Los valores son ilustrativos.</p>
+  </section>
+
+  <section class="application" aria-labelledby="aplicacion">
+    <h2 id="aplicacion">Para qué sirve</h2>
+    <p>La curva de aprendizaje muestra si un curso permite que el estudiante promedio apruebe en su primer intento o si el avance se consigue a costa de repetir. Comparar curvas entre cursos, cohortes o reglas académicas ayuda a ver dónde el plan de estudios frena la progresión.</p>
+  </section>
+
+  <section class="citation" aria-labelledby="citar">
+    <h2 id="citar">Cómo citar</h2>
+    <p>Atenas, B., Velazquez, L. y Castro-Palacio, J. C. (2022). <span lang="en">Quantitative methods to determine the student workload. II. Statistical models for the microcurricular performance indicators.</span> <i>Chaos</i>, 32(10), 103124. <a href="https://doi.org/10.1063/5.0104307" target="_blank" rel="noopener noreferrer">doi:10.1063/5.0104307</a></p>
+    <p>Preprint: <a href="https://www.researchgate.net/publication/360217573_Quantitative_methods_to_determine_the_student_workload_II_Statistical_models_for_the_microcurricular_performance_indicators" target="_blank" rel="noopener noreferrer">ResearchGate</a></p>
+  </section>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent && parent.appendChild(e);
+  return e;
+}
+const fmt = (v, d = 2) => v.toFixed(d).replace('.', ',');
+function frame(host, W, H, m, xl, yl, x0, xmax, ymax, xt, yt, xd = 1, yd = 1) {
+  host.querySelector('svg')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' frente a ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (xmax - x0) * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, fmt(t, yd)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + (m.b > 50 ? 26 : 18), 'text-anchor': 'middle' }, g, fmt(t, xd));
+  el('line', { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+function tooltip(host) { const t = document.createElement('div'); t.className = 'tip'; host.appendChild(t); return t; }
+function place(tip, host, x, y, html) {
+  tip.innerHTML = html; tip.classList.add('on');
+  const r = host.getBoundingClientRect(), s = host.querySelector('svg').viewBox.baseVal, k = r.width / s.width;
+  let left = x * k + 12, top = y * k - 40;
+  if (left + tip.offsetWidth > r.width) left = x * k - tip.offsetWidth - 12;
+  tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
+}
+
+// Modelo de agentes con regla de eliminación (Chaos 32, 103124)
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function grade(r, amin) {
+  const g = (3 * amin + (1.05 - amin) * (r() + r() + r())) / 3;
+  if (g >= 0.5) return Math.min(1, g);
+  return r() < 0.02 ? 0 : 0.5 * r();
+}
+function simulate(k, amin, seed, N = 1000, m = 10, mr = 5) {
+  const r = rng(seed); let next = 0, tries = 0, pass = 0;
+  const st = Array.from({ length: N }, () => ({ id: next++, n: 0 })), rec = new Map(), hist = new Array(12).fill(0);
+  for (let s = 0; s < mr + m; s++) {
+    for (let i = 0; i < N; i++) {
+      const a = st[i], g = grade(r, amin); a.n++;
+      if (s >= mr) {
+        let e = rec.get(a.id); if (!e) { e = { n: 0, q: 0 }; rec.set(a.id, e); }
+        e.n++; e.q = Math.max(e.q, g); tries++; if (g >= 0.5) pass++;
+        const g7 = Math.round((1 + 6 * g) * 10) / 10; hist[Math.min(11, Math.floor((g7 - 1) / 0.5))]++;
+      }
+      if (g >= 0.5 || a.n >= k) st[i] = { id: next++, n: 0 };
+    }
+  }
+  const L = [...rec.values()].sort((a, b) => b.q / b.n - a.q / a.n), G = L.length;
+  let cn = 0, cq = 0; const curve = [[0, 0]];
+  L.forEach((e, i) => { cn += e.n / G; cq += e.q / G; if (i % 10 === 9 || i === G - 1) curve.push([cn, cq]); });
+  return { G, curve, nG: cn, qG: cq, ap: pass / tries, hist, tries };
+}
+
+const AMIN = [0.3, 0.2, 0.1, 0.0, -0.2];
+const RAMP = ['#9ccfc1', '#55a993', '#1d8170', '#00493f'];
+const state = { k: 3, d: 3, seed: 7 };
+const seg = document.getElementById('k-seg');
+for (let k = 1; k <= 4; k++) {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.setAttribute('aria-pressed', k === state.k);
+  b.addEventListener('click', () => { state.k = k; seg.querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', i + 1 === k)); draw(); });
+  seg.appendChild(b);
+}
+document.getElementById('dif').addEventListener('input', e => { state.d = +e.target.value; draw(); });
+document.getElementById('run').addEventListener('click', () => { state.seed = (state.seed * 7919 + 13) % 100000; draw(); });
+document.getElementById('leg-a').innerHTML = RAMP.map((c, i) => `<li><span class="sw line" style="--series:${c}" aria-hidden="true"></span>${i + 1} oportunidad${i ? 'es' : ''}</li>`).join('') + '<li><span class="sw diamond" style="--series:#ba642c" aria-hidden="true"></span>Referencia</li>';
+
+function geom(host, tall) {
+  const S = host.clientWidth < 520;
+  return S ? { S, W: 620, H: tall ? 600 : 520, m: { l: 72, r: 20, t: 20, b: 66 } } : tall ? { S, W: 600, H: 470, m: { l: 58, r: 18, t: 16, b: 50 } } : { S, W: 440, H: 380, m: { l: 58, r: 14, t: 16, b: 50 } };
+}
+function draw() {
+  const amin = AMIN[state.d];
+  const runs = [1, 2, 3, 4].map(k => simulate(k, amin, state.seed));
+  const cur = runs[state.k - 1];
+  document.getElementById('r-ap').textContent = Math.round(cur.ap * 100) + ' %';
+  document.getElementById('r-n').textContent = fmt(cur.nG);
+  document.getElementById('r-q').textContent = fmt(cur.qG);
+  document.getElementById('r-g').textContent = cur.G.toLocaleString('es-CL');
+
+  // Panel A
+  const hA = document.getElementById('figA'); hA.querySelector('.tip')?.remove();
+  const { W, H, m } = geom(hA, true);
+  const xmax = Math.max(2, Math.ceil(Math.max(...runs.map(r => r.nG)) * 2) / 2);
+  const xt = []; for (let t = 0; t <= xmax + 1e-9; t += 0.5) xt.push(t);
+  const A = frame(hA, W, H, m, 'Permanencia acumulada (intentos)', 'Avance acumulado', 0, xmax, 0.8, xt, [0, .2, .4, .6, .8], 1, 1);
+  const path = d => d.map((p, i) => (i ? 'L' : 'M') + A.sx(p[0]).toFixed(1) + ' ' + A.sy(p[1]).toFixed(1)).join(' ');
+  runs.forEach((r, i) => {
+    const on = i + 1 === state.k;
+    el('path', { d: path(r.curve), fill: 'none', stroke: RAMP[i], 'stroke-width': on ? 3.2 : 1.6, 'stroke-opacity': on ? 1 : .75, 'stroke-linejoin': 'round' }, A.svg);
+    const e = r.curve[r.curve.length - 1];
+    el('circle', { cx: A.sx(e[0]), cy: A.sy(e[1]), r: on ? 6 : 4, fill: RAMP[i], stroke: '#fff', 'stroke-width': 2 }, A.svg);
+  });
+  const cx = A.sx(1), cy = A.sy(.5);
+  el('rect', { x: cx - 6, y: cy - 6, width: 12, height: 12, transform: `rotate(45 ${cx} ${cy})`, fill: '#ba642c', stroke: '#fff', 'stroke-width': 2 }, A.svg);
+  el('text', { x: cx + 12, y: cy + 22, 'text-anchor': 'start', class: 'lbl-strong' }, A.svg, 'Referencia');
+  const e = cur.curve[cur.curve.length - 1];
+  el('text', { x: A.sx(e[0]) + 10, y: A.sy(e[1]) + 22, 'text-anchor': e[0] > xmax * .8 ? 'end' : 'start', class: 'lbl-strong' }, A.svg, `${state.k} oport.`);
+  const tipA = tooltip(hA);
+  const cross = el('line', { y1: m.t, y2: H - m.b, stroke: '#14233a', 'stroke-opacity': .25, visibility: 'hidden' }, A.svg);
+  const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, A.svg);
+  hit.addEventListener('mousemove', ev => {
+    const rc = A.svg.getBoundingClientRect(), x = (ev.clientX - rc.left) * W / rc.width;
+    const v = (x - m.l) / (W - m.l - m.r) * xmax, c = cur.curve;
+    let j = c.findIndex(p => p[0] >= v); if (j < 0) j = c.length - 1;
+    const p = c[j], frac = Math.round(j / (c.length - 1) * 100);
+    cross.setAttribute('x1', A.sx(p[0])); cross.setAttribute('x2', A.sx(p[0])); cross.setAttribute('visibility', 'visible');
+    place(tipA, hA, A.sx(p[0]), A.sy(p[1]), `${state.k} oportunidad${state.k > 1 ? 'es' : ''}<br>${frac} % más rápido del grupo<br>Permanencia ${fmt(p[0])} · Avance ${fmt(p[1])}`);
+  });
+  hit.addEventListener('mouseleave', () => { tipA.classList.remove('on'); cross.setAttribute('visibility', 'hidden'); });
+
+  // Panel B
+  const hB = document.getElementById('figB'); hB.querySelector('.tip')?.remove();
+  const gB = geom(hB, false);
+  const fr = cur.hist.map(v => v / cur.tries), ymax = Math.ceil(Math.max(...fr) * 20) / 20;
+  const yt = []; for (let t = 0; t <= ymax + 1e-9; t += .05) yt.push(+t.toFixed(2));
+  const B = frame(hB, gB.W, gB.H, gB.m, 'Nota final', 'Fracción de intentos', 1, 7, ymax, [1, 2, 3, 4, 5, 6, 7], yt, 0, 2);
+  const tipB = tooltip(hB);
+  fr.forEach((v, i) => {
+    const a = 1 + i * .5, x = B.sx(a) + 1, w = B.sx(a + .5) - B.sx(a) - 2, y = B.sy(v), h = B.sy(0) - y;
+    const g = el('g', { tabindex: 0, 'aria-label': `Notas ${fmt(a, 1)} a ${fmt(a + .5, 1)}: ${Math.round(v * 100)} %` }, B.svg);
+    el('path', { d: h > 4 ? `M${x} ${B.sy(0)}V${y + 4}q0 -4 4 -4h${w - 8}q4 0 4 4V${B.sy(0)}Z` : `M${x} ${B.sy(0)}h${w}v${-h}h${-w}Z`, fill: a < 4 ? css('--c-pl') : css('--c-ex') }, g);
+    el('rect', { x, y: gB.m.t, width: w, height: B.sy(0) - gB.m.t, fill: 'transparent' }, g);
+    const show = () => place(tipB, hB, x + w / 2, y, `Notas ${fmt(a, 1)}–${fmt(a + .5, 1)}<br><b>${fmt(v * 100, 1)} %</b> de los intentos`);
+    g.addEventListener('mouseenter', show); g.addEventListener('focus', show);
+    g.addEventListener('mouseleave', () => tipB.classList.remove('on')); g.addEventListener('blur', () => tipB.classList.remove('on'));
+  });
+  el('line', { x1: B.sx(4), x2: B.sx(4), y1: gB.m.t, y2: B.sy(0), stroke: '#14233a', 'stroke-opacity': .4, 'stroke-dasharray': '4 4' }, B.svg);
+  el('text', { x: B.sx(4) - 6, y: gB.m.t + 12, 'text-anchor': 'end', class: 'lbl note' }, B.svg, 'aprobación 4,0');
+}
+draw();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECTS credits and quality · SHE 2026</title>
+<meta name="description" content="Research brief on ECTS credit allocation, academic performance and quality assurance policy in higher education.">
+<style>
+:root { color-scheme: light; --ink:#14233a; --muted:#516077; --line:#dce2e9; --paper:#f8f7f3; --teal:#005b50; --c-ex:#00846f; --c-pl:#9d571e; --c-pc:#275f91; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Aptos,"Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:1050px; margin:auto; padding:clamp(12px,3vw,34px); }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.12; margin:0; }
+h1 { font-size:clamp(2rem,5.1vw,3.68rem); letter-spacing:-.035em; }
+h2 { font-size:clamp(1.48rem,3vw,2.1rem); }
+p { margin:.65em 0 0; }
+a { color:var(--teal); text-underline-offset:.2em; }
+a:focus-visible,summary:focus-visible { outline:3px solid #ba642c; outline-offset:4px; }
+.hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr); gap:clamp(18px,4vw,45px); align-items:center; padding:clamp(20px,4.3vw,48px); background:#10253a; color:white; border-radius:20px; box-shadow:0 14px 33px #14233a20; }
+.kicker { margin:0 0 11px; color:#b2dfce; font-size:.82rem; font-weight:750; letter-spacing:.04em; }
+.meta { color:#d1e0e7; font-size:.9rem; margin-top:13px; }
+.lead { max-width:52ch; color:#f1f7fa; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:21px; }
+.btn { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; font-weight:700; font-size:.89rem; text-decoration:none; border:1px solid #b7d9d0; border-radius:8px; color:#e4f5f0; }
+.btn.primary { color:#123c33; background:#cceadd; }
+.btn:hover { text-decoration:underline; }
+.feature { padding:clamp(16px,3vw,26px); color:var(--ink); background:#fffcf5; border-radius:14px; }
+.feature h2 { font-size:clamp(1.32rem,2.6vw,1.85rem); }
+.metrics { margin:12px 0 0; }
+.metric { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 9px; margin-top:8px; }
+.metric .metric-name { align-self:end; font-size:.9rem; }
+.metric .metric-value { font:1.48rem/1.2 Georgia,serif; margin:0; }
+.track { grid-column:1/-1; height:8px; border-radius:4px; background:#e1e5e5; }
+.track i { display:block; width:var(--share); height:100%; border-radius:inherit; background:var(--series); }
+.feature p { font-size:.79rem; color:var(--muted); }
+.context { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:17px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.context > div { background:white; padding:clamp(14px,2.8vw,25px); }
+.context h2 { font-size:1.24rem; }
+.context p { color:var(--muted); font-size:.93rem; }
+.figure-panel, .application, .citation { border:1px solid var(--line); border-radius:15px; margin-top:19px; background:white; padding:clamp(14px,3.2vw,32px); }
+figure { margin:0; }
+.chart { position:relative; margin-top:12px; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+figcaption, .source { color:var(--muted); font-size:.9rem; max-width:74ch; }
+.source { font-size:.8rem; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 15px; font-size:.83rem; margin:13px 0 0; padding:0; list-style:none; }
+.legend li { display:flex; align-items:center; gap:6px; }
+.sw { width:11px; height:11px; border-radius:50%; background:var(--series); }
+.sw.square { border-radius:2px; }
+.sw.diamond { border-radius:1px; transform:rotate(45deg); }
+.sw.line { width:19px; height:3px; border-radius:0; }
+.sw.reference { width:19px; height:0; border-top:2px dashed #8190a0; border-radius:0; }
+.tip { position:absolute; pointer-events:none; background:white; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px #0b172a22; padding:7px 10px; font-size:.81rem; line-height:1.3; opacity:0; max-width:100%; z-index:1; }
+.tip.on { opacity:1; }
+.axis text,.lbl { fill:var(--muted); font-size:14px; }
+.lbl-strong { fill:var(--ink); font-size:14px; font-weight:650; }
+.chart g[tabindex]:focus-visible { outline:2px solid #ba642c; outline-offset:2px; }
+details { margin-top:10px; font-size:.9rem; }
+summary { width:fit-content; cursor:pointer; color:var(--teal); font-weight:700; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; margin-top:8px; }
+th,td { padding:4px 9px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child,td:first-child { text-align:left; }
+.application { background:#eef5f1; }
+.application p,.citation p { max-width:72ch; }
+.citation h2 { font-size:1.35rem; }
+.citation p { font-size:.91rem; }
+@media(max-width:700px) {
+  .hero,.context { grid-template-columns:minmax(0,1fr); }
+  .chart svg text { font-size:19px; }
+  .chart svg .note { display:none; }
+}
+.seg { display:inline-flex; margin-top:12px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:white; }
+.seg button { min-height:34px; padding:4px 14px; border:0; border-left:1px solid var(--line); background:white; color:var(--ink); font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; }
+.seg button:first-child { border-left:0; }
+.seg button[aria-pressed="true"] { background:var(--teal); color:white; }
+@keyframes fluir { to { stroke-dashoffset:-44; } }
+.flowline { animation:fluir 2.4s linear infinite; }
+@media (prefers-reduced-motion:reduce) { .flowline { animation:none; } }
+</style>
+<link rel="alternate" hreflang="es" href="pub_she2026a.html"><link rel="alternate" hreflang="en" href="pub_she2026a.en.html"><style>.study-cover { margin:16px 0 0; }
+.study-cover img { display:block; width:100%; height:auto; border-radius:15px; }</style></head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Studies in Higher Education · 2026</p>
+      <h1>ECTS credits and quality: evidence for public policy reform</h1>
+      <p class="meta">L. Velazquez, B. Atenas, N. Cruz Hernández and J. C. Castro Palacio · 51(11), 2688–2719</p>
+      <p class="lead">Do credit regulations give students the study time they need? Evidence from 19 STEM degrees at Universidad de Sevilla shows that identical credit allocations can correspond to different workloads and outcomes.</p>
+      <div class="actions" aria-label="Read the study">
+        <a class="btn primary" href="https://doi.org/10.1080/03075079.2025.2571640" target="_blank" rel="noopener noreferrer">Read the journal article <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.researchgate.net/publication/396235632_ECTS_Credits_and_Quality_Evidence_for_Public_Policy_Reform" target="_blank" rel="noopener noreferrer">Preprint on ResearchGate <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="feature" aria-labelledby="hallazgo">
+      <h2 id="hallazgo">Uniform credit allocations can mask different workloads</h2>
+      <div class="metrics">
+        <div class="metric"><span class="metric-name">Courses worth 6 ECTS across 67 four-year degrees</span><strong class="metric-value">80%</strong><div class="track" aria-hidden="true" style="--share:80%;--series:var(--teal)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Annual pass rates with the same 60 ECTS per year</span><strong class="metric-value">33–95%</strong><div class="track" aria-hidden="true" style="--share:95%;--series:var(--c-pl)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Estimated minimum duration of nominal four-year degrees</span><strong class="metric-value">2.9–5.7 years</strong><div class="track" aria-hidden="true" style="--share:100%;--series:var(--c-pc)"><i></i></div></div>
+      </div>
+      <p>Six science and thirteen engineering degrees, 2015–2020, using publicly available enrolment and pass data.</p>
+    </aside>
+  </header>
+
+  <figure class="study-cover"><img src="imagenes/SHE_2026a_portada.webp" alt="Three stacks of books of different heights beneath a fixed six-credit reference." width="1100" height="550"></figure><section class="context" aria-label="Executive summary">
+    <div><h2>What the study examined</h2><p>The study examined how credit allocation relates to student performance and quality indicators. It also asked whether Spain’s quality assurance policy gives students the study time they need to achieve the intended learning outcomes.</p></div>
+    <div><h2>What the study contributes</h2><p>Standard allocations of 240 ECTS per degree and six ECTS per course can miss actual study demands. The study proposes estimating credit requirements from academic performance data.</p></div>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="cadena">
+    <h2 id="cadena">From policy to the classroom</h2>
+    <figure aria-labelledby="cadena">
+      <div class="chart" id="fig1"></div>
+      <figcaption>Rules intended to support credit recognition and mobility also shape the study time allocated to each course. When that time falls short, the effects can compound through lower pass rates, longer study times and higher costs, influencing who is able to graduate.</figcaption>
+      <p class="source">Royal Decrees 1393/2007 and 822/2021, and guidance from ANECA and the Andalusian accreditation agency. Tuition charges follow the regulations of the regional government of Andalusia.</p>
+    </figure>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="rendimiento">
+    <h2 id="rendimiento">60 ECTS on paper, annual pass rates from 33% to 95%</h2>
+    <figure aria-labelledby="rendimiento">
+      <ul class="legend" aria-label="Year of study">
+        <li><span class="sw" style="--series:#9cbedb" aria-hidden="true"></span>Year 1</li>
+        <li><span class="sw" style="--series:#5b8fbe" aria-hidden="true"></span>Year 2</li>
+        <li><span class="sw" style="--series:#2f6fa3" aria-hidden="true"></span>Year 3</li>
+        <li><span class="sw" style="--series:#173f63" aria-hidden="true"></span>Year 4</li>
+        <li><span class="sw line" style="--series:#14233a" aria-hidden="true"></span>Trend</li>
+      </ul>
+      <div class="chart" id="fig2"></div>
+      <figcaption>Each point represents a year of study in one of the 19 degrees. Every year carries 60 ECTS. Annual credit pass rates track the gap between declared and estimated credit requirements (r = 0.97). Shortfalls occur mainly in the early years, and surpluses in the later years. When declared and estimated requirements match, the pass rate is about 70%.</figcaption>
+      <details><summary>View the data by degree and year</summary><div class="table-wrap"><table id="t2"><thead><tr><th scope="col">Degree</th><th scope="col">Year</th><th scope="col">Required credits</th><th scope="col">Gap</th><th scope="col">Credit pass rate</th></tr></thead><tbody></tbody></table></div></details>
+      <p class="source">The credit pass rate is the share of enrolled credits passed in a given year. The gap is the declared 60 ECTS minus the estimated credit requirement. Public data from Universidad de Sevilla, 2015–2020. See Figure 10 of the article.</p>
+    </figure>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="seis">
+    <h2 id="seis">Six credits for most courses</h2>
+    <figure aria-labelledby="seis">
+      <ul class="legend" aria-label="Credits per course">
+        <li><span class="sw square" style="--series:var(--teal)" aria-hidden="true"></span>6 ECTS</li>
+        <li><span class="sw square" style="--series:var(--c-pl)" aria-hidden="true"></span>4.5 ECTS</li>
+        <li><span class="sw square" style="--series:var(--c-pc)" aria-hidden="true"></span>12 ECTS</li>
+        <li><span class="sw square" style="--series:#aab4c0" aria-hidden="true"></span>Other values</li>
+      </ul>
+      <div class="chart" id="fig3"></div>
+      <figcaption>Across the 67 four-year degrees offered by Universidad de Sevilla, 80% of courses carry 6 ECTS. Engineering is the only field that frequently uses another value, 4.5 ECTS. Uniformity simplifies curriculum design and credit recognition, while the study time required varies by course.</figcaption>
+      <p class="source">3,753 courses from the curricula published by Universidad de Sevilla in 2024. See Figure 14 of the article.</p>
+    </figure>
+  </section>
+
+  <section class="application" aria-labelledby="aplicacion">
+    <h2 id="aplicacion">Implications for higher education policy</h2>
+    <p>Some nominal four-year degrees require close to five and a half years of study at the estimated minimum, and students take nearly seven years on average. Higher fees for repeated enrolments can make completion depend on what families can afford. Within the four-year framework, institutions can redistribute credits across years to reflect observed progression. The study proposes that regulation incorporate credit estimation based on academic data.</p>
+  </section>
+
+  <section class="citation" aria-labelledby="citar">
+    <h2 id="citar">How to cite</h2>
+    <p>Velazquez, L., Atenas, B., Cruz Hernández, N., &amp; Castro Palacio, J. C. (2026). <span lang="en">ECTS credits and quality: evidence for public policy reform.</span> <i>Studies in Higher Education</i>, 51(11), 2688–2719. <a href="https://doi.org/10.1080/03075079.2025.2571640" target="_blank" rel="noopener noreferrer">doi:10.1080/03075079.2025.2571640</a></p>
+    <p>Preprint: <a href="https://www.researchgate.net/publication/396235632_ECTS_Credits_and_Quality_Evidence_for_Public_Policy_Reform" target="_blank" rel="noopener noreferrer">ResearchGate</a></p>
+  </section>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent && parent.appendChild(e);
+  return e;
+}
+const fmt = (v, d = 2) => v.toFixed(d);
+function frame(host, W, H, m, xl, yl, x0, xmax, ymax, xt, yt, xd = 1, yd = 1) {
+  host.querySelector('svg')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' versus ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (xmax - x0) * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, fmt(t, yd)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + (m.b > 50 ? 26 : 18), 'text-anchor': 'middle' }, g, fmt(t, xd));
+  el('line', { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+function tooltip(host) { const t = document.createElement('div'); t.className = 'tip'; host.appendChild(t); return t; }
+function place(tip, host, x, y, html) {
+  tip.innerHTML = html; tip.classList.add('on');
+  const r = host.getBoundingClientRect(), s = host.querySelector('svg').viewBox.baseVal, k = r.width / s.width;
+  let left = x * k + 12, top = y * k - 40;
+  if (left + tip.offsetWidth > r.width) left = x * k - tip.offsetWidth - 12;
+  tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
+}
+
+function axes(host, W, H, m, x0, x1, y0, y1, xt, yt, xl, yl, xf, yf) {
+  host.querySelector('svg')?.remove(); host.querySelector('.tip')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' versus ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), sy = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, yf(t)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + 24, 'text-anchor': 'middle' }, g, xf(t));
+  el('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+const NAMES={"153": "Biology", "162": "Physics", "171": "Mathematics", "177": "Chemistry", "196": "Statistics", "224": "Biochemistry", "197": "Aerospace Engineering", "199": "Telecommunications Engineering", "200": "Electrical Engineering", "201": "Industrial Electronics Engineering", "202": "Industrial Design and Product Development Engineering", "203": "Industrial Technologies Engineering", "207": "Mechanical Engineering", "208": "Chemical Engineering", "209": "Industrial Chemical Engineering", "221": "Energy Engineering", "225": "Civil Engineering", "227": "Industrial Organisation Engineering", "228": "Electronics, Robotics and Mechatronics Engineering"};
+const Y=[[153, 1, 52.7, 7.3, 79.1], [153, 2, 60.0, -0.0, 70.2], [153, 3, 51.7, 8.3, 76.5], [153, 4, 47.2, 12.8, 80.8], [162, 1, 65.0, -5.0, 66.4], [162, 2, 72.2, -12.2, 58.4], [162, 3, 59.2, 0.8, 68.6], [162, 4, 44.5, 15.5, 81.3], [171, 1, 71.1, -11.1, 60.7], [171, 2, 67.5, -7.5, 64.4], [171, 3, 59.9, 0.1, 70.6], [171, 4, 45.2, 14.8, 84.2], [177, 1, 69.0, -9.0, 65.7], [177, 2, 72.2, -12.2, 58.8], [177, 3, 73.6, -13.6, 61.8], [177, 4, 44.6, 15.4, 79.8], [196, 1, 60.1, -0.1, 72.7], [196, 2, 69.6, -9.6, 60.0], [196, 3, 54.6, 5.4, 76.2], [196, 4, 49.6, 10.4, 78.0], [224, 1, 48.4, 11.6, 83.8], [224, 2, 49.2, 10.8, 82.4], [224, 3, 38.1, 21.9, 95.3], [224, 4, 36.6, 23.4, 94.7], [197, 1, 61.3, -1.3, 68.9], [197, 2, 78.6, -18.6, 53.3], [197, 3, 52.1, 7.9, 76.0], [197, 4, 47.7, 12.3, 79.3], [199, 1, 84.8, -24.8, 49.7], [199, 2, 83.4, -23.4, 50.2], [199, 3, 66.1, -6.1, 63.2], [199, 4, 52.6, 7.4, 73.4], [200, 1, 119.7, -59.7, 36.4], [200, 2, 80.8, -20.8, 54.1], [200, 3, 60.3, -0.3, 72.6], [200, 4, 49.5, 10.5, 82.5], [201, 1, 113.8, -53.8, 37.0], [201, 2, 95.2, -35.2, 45.8], [201, 3, 69.9, -9.9, 62.8], [201, 4, 49.7, 10.3, 80.2], [202, 1, 78.0, -18.0, 55.4], [202, 2, 65.2, -5.2, 64.9], [202, 3, 76.5, -16.5, 58.1], [202, 4, 51.5, 8.5, 77.7], [203, 1, 63.4, -3.4, 66.7], [203, 2, 78.4, -18.4, 55.3], [203, 3, 58.2, 1.8, 70.9], [203, 4, 50.5, 9.5, 78.1], [207, 1, 101.3, -41.3, 42.4], [207, 2, 80.8, -20.8, 54.2], [207, 3, 65.7, -5.7, 67.1], [207, 4, 48.5, 11.5, 83.7], [208, 1, 84.9, -24.9, 50.2], [208, 2, 88.8, -28.8, 47.9], [208, 3, 67.3, -7.3, 64.4], [208, 4, 51.5, 8.5, 78.6], [209, 1, 122.1, -62.1, 32.9], [209, 2, 105.6, -45.6, 44.0], [209, 3, 73.6, -13.6, 58.1], [209, 4, 50.1, 9.9, 80.7], [221, 1, 83.6, -23.6, 50.2], [221, 2, 78.5, -18.5, 55.6], [221, 3, 57.8, 2.2, 74.0], [221, 4, 45.7, 14.3, 83.9], [225, 1, 102.6, -42.6, 41.9], [225, 2, 90.3, -30.3, 49.2], [225, 3, 64.9, -4.9, 66.1], [225, 4, 43.6, 16.4, 88.5], [227, 1, 66.7, -6.7, 63.2], [227, 2, 68.9, -8.9, 63.1], [227, 3, 51.6, 8.4, 84.5], [227, 4, 45.9, 14.1, 87.5], [228, 1, 56.0, 4.0, 73.5], [228, 2, 62.3, -2.3, 65.6], [228, 3, 59.5, 0.5, 69.1], [228, 4, 42.4, 17.6, 86.4]];
+const CRED={"ING": {"4,5": 457, "6": 978, "12": 39, "otros": 54}, "SCI": {"4,5": 0, "6": 235, "12": 23, "otros": 13}, "HUM": {"4,5": 0, "6": 691, "12": 92, "otros": 1}, "SSC": {"4,5": 2, "6": 864, "12": 17, "otros": 29}, "HEA": {"4,5": 1, "6": 232, "12": 6, "otros": 19}};
+
+const YEARCOL = ['#9cbedb', '#5b8fbe', '#2f6fa3', '#173f63'];
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v), 1);
+function redraw(host, draw) { draw(); let wd = host.clientWidth; addEventListener('resize', () => { if (Math.abs(host.clientWidth - wd) > 40) { wd = host.clientWidth; draw(); } }); }
+
+// Figura 1: cadena causal
+(() => {
+  const host = document.getElementById('fig1');
+  const N = [
+    ['Policy', 'Regulations: 240 ECTS', '6 ECTS for core courses', '#14233a'],
+    ['Practice', '6 ECTS is the usual unit:', '80% of courses', css('--teal')],
+    ['Mismatch', 'Core courses need more', 'credits than allocated', css('--c-pl')],
+    ['Credit pass rate', 'Lower early pass rates,', 'longer study time', css('--c-pl')],
+    ['Cost', 'Tuition nearly doubles', 'with each new attempt', css('--c-pc')],
+    ['Equity', 'Completion depends on', 'ability to fund extra years', css('--c-pc')]
+  ];
+  function draw() {
+    host.querySelector('svg')?.remove();
+    const S = host.clientWidth < 600, W = S ? 620 : 900;
+    const bw = S ? 440 : 250, bh = S ? 108 : 96;
+    const pos = S ? N.map((_, i) => [W / 2, 70 + i * 150]) : [[150, 70], [450, 70], [750, 70], [750, 250], [450, 250], [150, 250]];
+    const H = S ? 70 + 5 * 150 + 70 : 330;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Sequence: ' + N.map(n => n[0] + ', ' + n[1] + ' ' + n[2]).join('; ') }, host);
+    const defs = el('defs', {}, svg), mk = el('marker', { id: 'ar1', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+    el('path', { d: 'M0 0L10 5L0 10Z', fill: '#516077' }, mk);
+    for (let i = 0; i < N.length - 1; i++) {
+      const [x0, y0] = pos[i], [x1, y1] = pos[i + 1];
+      let d;
+      if (y0 === y1) { const s = Math.sign(x1 - x0); d = `M${x0 + s * bw / 2} ${y0}L${x1 - s * (bw / 2 + 4)} ${y1}`; }
+      else if (S) d = `M${x0} ${y0 + bh / 2}L${x1} ${y1 - bh / 2 - 4}`;
+      else d = `M${x0 + bw / 2} ${y0}C${x0 + bw / 2 + 70} ${y0} ${x1 + bw / 2 + 70} ${y1} ${x1 + bw / 2 + 4} ${y1}`;
+      el('path', { d, fill: 'none', stroke: '#c3cbd5', 'stroke-width': 6 }, svg);
+      el('path', { d, fill: 'none', stroke: '#516077', 'stroke-width': 2, 'marker-end': 'url(#ar1)' }, svg);
+      el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-dasharray': '6 16', class: 'flowline' }, svg);
+    }
+    N.forEach((n, i) => {
+      const [cx, cy] = pos[i], x = cx - bw / 2, y = cy - bh / 2, g = el('g', {}, svg);
+      el('rect', { x, y, width: bw, height: bh, rx: 12, fill: '#fff', stroke: n[3], 'stroke-width': 2 }, g);
+      el('rect', { x, y, width: 8, height: bh, rx: 4, fill: n[3] }, g);
+      el('text', { x: x + 22, y: y + 30, class: 'lbl-strong' }, g, n[0]);
+      el('text', { x: x + 22, y: y + 58, class: 'lbl' }, g, n[1]);
+      el('text', { x: x + 22, y: y + 80, class: 'lbl' }, g, n[2]);
+    });
+  }
+  redraw(host, draw);
+})();
+
+// Figura 2: rendimiento anual frente a brecha
+(() => {
+  const host = document.getElementById('fig2');
+  const tb = document.querySelector('#t2 tbody');
+  Y.forEach(r => tb.insertAdjacentHTML('beforeend', `<tr><td>${r[0]} · ${NAMES[r[0]]}</td><td>${r[1]}</td><td>${fmt(r[2], 1)}</td><td>${sgn(r[3])}</td><td>${fmt(r[4], 1)}%</td></tr>`));
+  const P = [1.06756749e-05, 6.04812238e-03, 9.02963935e-01, 7.00852479e+01];
+  const fit = x => ((P[0] * x + P[1]) * x + P[2]) * x + P[3];
+  function draw() {
+    const S = host.clientWidth < 600, W = S ? 620 : 900, H = S ? 580 : 480, m = { l: S ? 84 : 74, r: 24, t: 24, b: 64 };
+    const { svg, sx, sy } = axes(host, W, H, m, -65, 27, 30, 100, S ? [-60, -40, -20, 0, 20] : [-60, -50, -40, -30, -20, -10, 0, 10, 20], [30, 40, 50, 60, 70, 80, 90, 100],
+      'Annual credit gap (declared − required, ECTS)', 'Annual credit pass rate', t => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t), t => t + '%');
+    el('line', { x1: sx(0), x2: sx(0), y1: sy(100), y2: sy(30), stroke: '#8190a0', 'stroke-dasharray': '4 5' }, svg);
+    el('line', { x1: sx(-65), x2: sx(27), y1: sy(70), y2: sy(70), stroke: '#8190a0', 'stroke-dasharray': '4 5' }, svg);
+    el('text', { x: sx(0) - 8, y: sy(100) + 16, 'text-anchor': 'end', class: 'lbl' }, svg, '← credit shortfall');
+    el('text', { x: sx(0) + 8, y: sy(100) + 16, class: 'lbl' }, svg, 'credit surplus →');
+    el('text', { x: sx(-64), y: sy(70) - 8, class: 'lbl' }, svg, 'matched credits: ≈ 70%');
+    const xs = []; for (let x = -63; x <= 25; x += 1) xs.push(x);
+    el('path', { d: 'M' + xs.map(x => sx(x).toFixed(1) + ' ' + sy(fit(x)).toFixed(1)).join('L'), stroke: '#14233a', 'stroke-opacity': .7, 'stroke-width': 2, fill: 'none' }, svg);
+    const tip = tooltip(host);
+    [...Y].sort((a, b) => a[1] - b[1]).forEach(r => {
+      const x = sx(r[3]), y = sy(r[4]), c = YEARCOL[r[1] - 1];
+      const g = el('g', { tabindex: 0, 'aria-label': `${NAMES[r[0]]}, year ${r[1]}: gap ${sgn(r[3])} ECTS, credit pass rate ${fmt(r[4], 1)}%` }, svg);
+      el('circle', { cx: x, cy: y, r: 14, fill: 'transparent' }, g);
+      el('circle', { cx: x, cy: y, r: 9, fill: c, stroke: '#fff', 'stroke-width': 2 }, g);
+      el('text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: r[1] > 2 ? '#fff' : '#14233a', style: 'font-size:11px;pointer-events:none' }, g, r[1]);
+      const show = () => place(tip, host, x, y, `<b>${NAMES[r[0]]}</b> · Year ${r[1]}<br>Declared 60 · required ${fmt(r[2], 1)} ECTS<br>Credit pass rate ${fmt(r[4], 1)}%`);
+      g.addEventListener('mouseenter', show); g.addEventListener('focus', show);
+      g.addEventListener('mouseleave', () => tip.classList.remove('on')); g.addEventListener('blur', () => tip.classList.remove('on'));
+    });
+  }
+  redraw(host, draw);
+})();
+
+// Figura 3: créditos por asignatura según rama
+(() => {
+  const host = document.getElementById('fig3');
+  const F = [['ING', 'Engineering and Architecture'], ['SCI', 'Science'], ['HUM', 'Arts and Humanities'], ['SSC', 'Social Sciences and Law'], ['HEA', 'Health Sciences']];
+  const K = [['6', css('--teal'), '6 ECTS'], ['4,5', css('--c-pl'), '4.5 ECTS'], ['12', css('--c-pc'), '12 ECTS'], ['otros', '#aab4c0', 'other credit values']];
+  function draw() {
+    host.querySelector('svg')?.remove(); host.querySelector('.tip')?.remove();
+    const S = host.clientWidth < 600, W = S ? 620 : 900, lw = S ? 0 : 230, rowH = S ? 78 : 50, top = 10;
+    const H = top + F.length * rowH + 4;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Distribution of course credit values by field' }, host);
+    const x0 = lw + 4, x1 = W - 10, tip = tooltip(host);
+    F.forEach(([k, name], i) => {
+      const c = CRED[k], tot = K.reduce((s, q) => s + c[q[0]], 0);
+      const yb = top + i * rowH + (S ? 30 : 8), bh = S ? 32 : 30;
+      el('text', { x: S ? x0 : lw - 10, y: S ? yb - 10 : yb + 21, 'text-anchor': S ? 'start' : 'end', class: 'lbl-strong' }, svg, name);
+      let x = x0;
+      K.forEach(([q, col, lab]) => {
+        const w = c[q] / tot * (x1 - x0); if (w <= 0) return;
+        const g = el('g', { tabindex: 0, 'aria-label': `${name}: ${fmt(c[q] / tot * 100, 0)}% of courses with ${lab}` }, svg);
+        el('rect', { x: x + 1, y: yb, width: Math.max(w - 2, 1), height: bh, rx: 3, fill: col }, g);
+        if (w > 60) el('text', { x: x + 10, y: yb + bh / 2 + 5, fill: '#fff', 'font-weight': 700, style: 'font-size:14px' }, g, fmt(c[q] / tot * 100, 0) + '%');
+        const xx = x + w / 2;
+        const show = () => place(tip, host, xx, yb, `<b>${name}</b><br>${lab}: ${c[q]} of ${tot} courses (${fmt(c[q] / tot * 100, 1)}%)`);
+        g.addEventListener('mouseenter', show); g.addEventListener('focus', show);
+        g.addEventListener('mouseleave', () => tip.classList.remove('on')); g.addEventListener('blur', () => tip.classList.remove('on'));
+        x += w;
+      });
+    });
+  }
+  redraw(host, draw);
+})();
+</script>
+</body>
+</html>

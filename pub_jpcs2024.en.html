@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online study in the first and second years · JPCS 2024</title>
+<meta name="description" content="Research brief on how first- and second-year Physics students study online, published in the Journal of Physics: Conference Series in 2024.">
+<link rel="alternate" hreflang="es" href="pub_jpcs2024.html">
+<link rel="alternate" hreflang="en" href="pub_jpcs2024.en.html">
+<style>
+:root { color-scheme: light; --ink:#14233a; --muted:#516077; --line:#dce2e9; --paper:#f8f7f3; --teal:#005b50; --c-ex:#00846f; --c-pl:#9d571e; --c-pc:#275f91; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Aptos,"Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:1050px; margin:auto; padding:clamp(12px,3vw,34px); }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.12; margin:0; }
+h1 { font-size:clamp(2rem,5.1vw,3.68rem); letter-spacing:-.035em; }
+h2 { font-size:clamp(1.48rem,3vw,2.1rem); }
+p { margin:.65em 0 0; }
+a { color:var(--teal); text-underline-offset:.2em; }
+a:focus-visible,summary:focus-visible { outline:3px solid #ba642c; outline-offset:4px; }
+.hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr); gap:clamp(18px,4vw,45px); align-items:center; padding:clamp(20px,4.3vw,48px); background:#10253a; color:white; border-radius:20px; box-shadow:0 14px 33px #14233a20; }
+.kicker { margin:0 0 11px; color:#b2dfce; font-size:.82rem; font-weight:750; letter-spacing:.04em; }
+.meta { color:#d1e0e7; font-size:.9rem; margin-top:13px; }
+.lead { max-width:52ch; color:#f1f7fa; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:21px; }
+.btn { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; font-weight:700; font-size:.89rem; text-decoration:none; border:1px solid #b7d9d0; border-radius:8px; color:#e4f5f0; }
+.btn.primary { color:#123c33; background:#cceadd; }
+.btn:hover { text-decoration:underline; }
+.feature { padding:clamp(16px,3vw,26px); color:var(--ink); background:#fffcf5; border-radius:14px; }
+.feature h2 { font-size:clamp(1.32rem,2.6vw,1.85rem); }
+.metrics { margin:12px 0 0; }
+.metric { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 9px; margin-top:8px; }
+.metric .metric-name { align-self:end; font-size:.9rem; }
+.metric .metric-value { font:1.48rem/1.2 Georgia,serif; margin:0; }
+.track { grid-column:1/-1; height:8px; border-radius:4px; background:#e1e5e5; }
+.track i { display:block; width:var(--share); height:100%; border-radius:inherit; background:var(--series); }
+.feature p { font-size:.79rem; color:var(--muted); }
+.context { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:17px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.context > div { background:white; padding:clamp(14px,2.8vw,25px); }
+.context h2 { font-size:1.24rem; }
+.context p { color:var(--muted); font-size:.93rem; }
+.figure-panel, .application, .citation { border:1px solid var(--line); border-radius:15px; margin-top:19px; background:white; padding:clamp(14px,3.2vw,32px); }
+figure { margin:0; }
+.chart { position:relative; margin-top:12px; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+figcaption, .source { color:var(--muted); font-size:.9rem; max-width:74ch; }
+.source { font-size:.8rem; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 15px; font-size:.83rem; margin:13px 0 0; padding:0; list-style:none; }
+.legend li { display:flex; align-items:center; gap:6px; }
+.sw { width:11px; height:11px; border-radius:50%; background:var(--series); }
+.sw.square { border-radius:2px; }
+.sw.diamond { border-radius:1px; transform:rotate(45deg); }
+.sw.line { width:19px; height:3px; border-radius:0; }
+.sw.reference { width:19px; height:0; border-top:2px dashed #8190a0; border-radius:0; }
+.tip { position:absolute; pointer-events:none; background:white; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px #0b172a22; padding:7px 10px; font-size:.81rem; line-height:1.3; opacity:0; max-width:100%; z-index:1; }
+.tip.on { opacity:1; }
+.axis text,.lbl { fill:var(--muted); font-size:14px; }
+.lbl-strong { fill:var(--ink); font-size:14px; font-weight:650; }
+.chart g[tabindex]:focus-visible { outline:2px solid #ba642c; outline-offset:2px; }
+details { margin-top:10px; font-size:.9rem; }
+summary { width:fit-content; cursor:pointer; color:var(--teal); font-weight:700; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; margin-top:8px; }
+th,td { padding:4px 9px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child,td:first-child { text-align:left; }
+.application { background:#eef5f1; }
+.application p,.citation p { max-width:72ch; }
+.citation h2 { font-size:1.35rem; }
+.citation p { font-size:.91rem; }
+@media(max-width:700px) {
+  .hero,.context { grid-template-columns:minmax(0,1fr); }
+  .chart svg text { font-size:19px; }
+  .chart svg .note { display:none; }
+}
+.seg { display:inline-flex; margin-top:12px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:white; }
+.seg button { min-height:34px; padding:4px 14px; border:0; border-left:1px solid var(--line); background:white; color:var(--ink); font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; }
+.seg button:first-child { border-left:0; }
+.seg button[aria-pressed="true"] { background:var(--teal); color:white; }
+.study-cover { margin:16px 0 0; }
+.study-cover img { display:block; width:100%; height:auto; border-radius:15px; background:#191a30; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Journal of Physics: Conference Series · 2024</p>
+      <h1>How first- and second-year students study online</h1>
+      <p class="meta">F. Tabilo and L. Velazquez · 2839, 012016</p>
+      <p class="lead">Do study habits change after a year at university? Video logs from two Physics courses taught online during the pandemic show when students studied independently and how much time they spent.</p>
+      <div class="actions" aria-label="Read the study">
+        <a class="btn primary" href="https://doi.org/10.1088/1742-6596/2839/1/012016" target="_blank" rel="noopener noreferrer">Read the journal article <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.researchgate.net/publication/390947559_Quantitative_analysis_of_student_learning_progress_in_online_curses_during_the_COVID-19_Pandemic" target="_blank" rel="noopener noreferrer">Preprint on ResearchGate <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="feature" aria-labelledby="hallazgo">
+      <h2 id="hallazgo">More advanced students study longer and more regularly</h2>
+      <div class="metrics">
+        <div class="metric"><span class="metric-name">Video hours per student, first year</span><strong class="metric-value">9.7 h</strong><div class="track" aria-hidden="true" style="--share:38.8%;--series:var(--c-pc)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Video hours per student, second year</span><strong class="metric-value">25 h</strong><div class="track" aria-hidden="true" style="--share:100%;--series:var(--c-ex)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Share of days accounting for half of all study time, first year</span><strong class="metric-value">11.5%</strong><div class="track" aria-hidden="true" style="--share:11.5%;--series:var(--c-pc)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Share of days accounting for half of all study time, second year</span><strong class="metric-value">16.6%</strong><div class="track" aria-hidden="true" style="--share:16.6%;--series:var(--c-ex)"><i></i></div></div>
+      </div>
+      <p>Introduction to Physics (39 students) and Newtonian Mechanics (8 students), first semester of 2021, tracked over 127 days.</p>
+    </aside>
+  </header>
+
+  <figure class="study-cover"><img src="imagenes/JPCS_2024_portada.webp" alt="A recorded Physics lesson on a laptop. Two rows of lights suggest concentrated and more regular study patterns." width="1400" height="700"></figure>
+
+  <section class="context" aria-label="Executive summary">
+    <div><h2>What the study examined</h2><p>Two consecutive Physics courses taught online, with live classes on Zoom, course materials on Moodle and recorded lessons on YouTube. Daily viewing logs show when students study outside class and how much time they spend.</p></div>
+    <div><h2>What the study contributes</h2><p>An economic perspective on independent study. Students respond to incentives by studying when assessments approach. Some reconsider whether to continue after receiving their first grades. Digital logs reveal both patterns.</p></div>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="ritmo">
+    <h2 id="ritmo">Assessments shape the rhythm of study</h2>
+    <figure aria-labelledby="ritmo">
+      <div class="seg" id="curso" role="group" aria-label="Course"><button type="button" data-c="a" aria-pressed="true">First year · Introduction to Physics</button><button type="button" data-c="b" aria-pressed="false">Second year · Newtonian Mechanics</button></div>
+      <ul class="legend" aria-label="Series">
+        <li><span class="sw square" id="sw-bar" style="--series:var(--c-pc)" aria-hidden="true"></span>Daily video hours</li>
+        <li><span class="sw diamond" style="--series:var(--c-pl)" aria-hidden="true"></span>Assessment</li>
+        <li><span class="sw line" id="sw-line" style="--series:var(--c-pc)" aria-hidden="true"></span>Cumulative viewing</li>
+        <li><span class="sw reference" aria-hidden="true"></span>Pace in the first five weeks</li>
+      </ul>
+      <div class="chart" id="fig1"></div>
+      <figcaption>Activity peaks in the days around assessments, reflecting their role as an incentive. After week five, cumulative viewing falls below the initial pace. The study links this change to students who stop following the course after receiving their first grades.</figcaption>
+      <details><summary>View weekly data</summary><div class="table-wrap"><table id="t1"><thead><tr><th scope="col">Week</th><th scope="col">First year (h)</th><th scope="col">Second year (h)</th></tr></thead><tbody></tbody></table></div></details>
+      <p class="source">Daily viewing time for recorded classes (YouTube Studio), 22 March to 26 July 2021. PC marks a quiz, EX an exam and PL a lab session. Assessment dates are approximate, based on Figure 1 of the article.</p>
+    </figure>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="pareja">
+    <h2 id="pareja">Second-year students spread study time more evenly</h2>
+    <figure aria-labelledby="pareja">
+      <ul class="legend" aria-label="Series">
+        <li><span class="sw line" style="--series:var(--c-pc)" aria-hidden="true"></span>First year · Gini 0.68</li>
+        <li><span class="sw line" style="--series:var(--c-ex)" aria-hidden="true"></span>Second year · Gini 0.57</li>
+        <li><span class="sw reference" aria-hidden="true"></span>Even distribution</li>
+      </ul>
+      <div class="chart" id="fig2"></div>
+      <figcaption>The Lorenz curves rank days from least to most active. A greater departure from the diagonal means that more study time is concentrated in fewer days. Half of all viewing took place on 11.5% of days in the first year and 16.6% in the second, as reported in the article.</figcaption>
+      <p class="source">Gini coefficients calculated from daily logs are 0.681 and 0.568. The article reports 0.676 and 0.564 over 128 days.</p>
+    </figure>
+  </section>
+
+  <section class="application" aria-labelledby="aplicacion">
+    <h2 id="aplicacion">Application</h2>
+    <p>Students with a year of university experience spend more time studying independently and spread that time more regularly. Platform logs measure viewing activity directly and can help instructors space assessments, support steady study between them and spot early signs of disengagement.</p>
+  </section>
+
+  <section class="citation" aria-labelledby="citar">
+    <h2 id="citar">How to cite</h2>
+    <p>Tabilo, F. &amp; Velazquez, L. (2024). <span lang="en">Quantitative analysis of student learning progress in online courses during the COVID-19 Pandemic.</span> <i>Journal of Physics: Conference Series</i>, 2839, 012016. <a href="https://doi.org/10.1088/1742-6596/2839/1/012016" target="_blank" rel="noopener noreferrer">doi:10.1088/1742-6596/2839/1/012016</a></p>
+    <p>Preprint: <a href="https://www.researchgate.net/publication/390947559_Quantitative_analysis_of_student_learning_progress_in_online_curses_during_the_COVID-19_Pandemic" target="_blank" rel="noopener noreferrer">ResearchGate</a></p>
+  </section>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent && parent.appendChild(e);
+  return e;
+}
+const fmt = (v, d = 2) => v.toFixed(d);
+function frame(host, W, H, m, xl, yl, x0, xmax, ymax, xt, yt, xd = 1, yd = 1) {
+  host.querySelector('svg')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' versus ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (xmax - x0) * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, fmt(t, yd)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + (m.b > 50 ? 26 : 18), 'text-anchor': 'middle' }, g, fmt(t, xd));
+  el('line', { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+function tooltip(host) { const t = document.createElement('div'); t.className = 'tip'; host.appendChild(t); return t; }
+function place(tip, host, x, y, html) {
+  tip.innerHTML = html; tip.classList.add('on');
+  const r = host.getBoundingClientRect(), s = host.querySelector('svg').viewBox.baseVal, k = r.width / s.width;
+  let left = x * k + 12, top = y * k - 40;
+  if (left + tip.offsetWidth > r.width) left = x * k - tip.offsetWidth - 12;
+  tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
+}
+
+const DATA={"a":[0.011,1.786,1.894,6.404,0.695,1.152,2.531,0.976,3.18,2.16,2.391,10.742,9.491,16.885,6.921,1.33,0.312,0.365,0.38,1.883,4.002,0.884,3.92,2.113,2.432,3.234,2.019,0.926,3.283,4.32,6.679,3.228,2.846,10.174,9.613,11.982,10.895,8.759,0.0,0.0,0.0,0.0,0.007,0.0,0.104,0.584,0.649,0.001,0.0,0.79,0.301,0.02,0.0,2.207,9.78,6.389,12.74,10.76,6.861,0.0,0.387,0.081,0.0,0.745,0.61,1.654,1.819,0.602,1.318,8.796,11.579,7.713,7.306,0.0,0.0,0.075,0.0,0.0,0.0,0.899,0.0,0.003,0.014,0.584,1.664,1.856,0.001,0.515,2.086,4.308,4.548,11.436,24.2,19.087,0.0,0.043,0.0,0.0,0.788,0.0,0.423,0.897,0.276,0.253,0.684,0.231,0.325,0.905,1.861,0.126,0.545,0.598,1.373,2.215,0.796,10.903,9.613,0.026,0.001,2.461,1.07,2.978,1.218,0.372,0.027,0.5,3.143],"b":[0.77,2.892,2.991,0.476,1.846,2.594,2.616,0.793,1.836,2.383,3.873,0.0,1.338,0.845,3.984,3.663,2.824,0.01,0.0,1.35,3.187,5.386,6.86,4.474,1.911,1.133,1.893,1.536,4.222,2.402,1.012,0.827,0.81,2.062,5.258,7.096,3.413,1.383,3.381,0.003,0.683,0.0,0.188,0.447,0.46,0.078,0.822,0.088,2.56,1.805,0.051,0.216,0.0,0.0,0.0,0.0,0.0,0.875,1.355,1.465,2.109,3.457,3.089,3.197,6.814,5.3,0.0,0.83,0.769,1.925,2.631,1.156,0.91,0.025,0.454,0.268,2.493,0.002,0.771,0.137,0.0,0.569,0.237,0.612,1.885,0.636,2.788,0.275,0.425,0.603,1.882,2.56,5.264,4.91,1.26,1.67,0.273,0.528,0.452,0.425,0.0,0.059,0.824,0.792,2.615,0.491,1.398,2.678,0.935,1.618,0.833,2.25,1.696,0.7,0.356,7.651,5.452,0.068,0.0,0.0,0.0,0.0,0.0,0.0,0.069,0.02,0.0]};
+
+const START = new Date(2021, 2, 22);
+const fecha = d => { const t = new Date(START); t.setDate(t.getDate() + d - 1); return t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+const COURSE = {
+  a: { name: 'First year · Introduction to Physics', col: () => css('--c-pc'), ev: [['PC1', 15], ['EX1', 36], ['PC2', 58], ['EX2', 72], ['EX3', 95], ['EX4', 118]] },
+  b: { name: 'Second year · Newtonian Mechanics', col: () => css('--c-ex'), ev: [['PC1', 15], ['PL1', 30], ['EX1', 35], ['PL2', 49], ['EX2', 64], ['PL3', 69], ['PL4', 85], ['EX3', 92], ['EX4', 118]] }
+};
+
+// Tabla semanal
+(() => {
+  const tb = document.querySelector('#t1 tbody'), n = Math.ceil(DATA.a.length / 7);
+  for (let w = 0; w < n; w++) {
+    const s = k => DATA[k].slice(w * 7, w * 7 + 7).reduce((p, q) => p + q, 0);
+    tb.insertAdjacentHTML('beforeend', `<tr><td>${w + 1}</td><td>${fmt(s('a'), 1)}</td><td>${fmt(s('b'), 1)}</td></tr>`);
+  }
+})();
+
+// Figura 1: ritmo diario y avance acumulado
+(() => {
+  const host = document.getElementById('fig1');
+  let cur = 'a';
+  function draw() {
+    host.querySelector('svg')?.remove(); host.querySelector('.tip')?.remove();
+    const C = COURSE[cur], v = DATA[cur], n = v.length, col = C.col(), EVC = css('--c-pl');
+    document.getElementById('sw-bar').style.setProperty('--series', col);
+    document.getElementById('sw-line').style.setProperty('--series', col);
+    const S = host.clientWidth < 600, W = S ? 620 : 900, H = S ? 640 : 520;
+    const m = { l: S ? 64 : 58, r: 16, t: S ? 90 : 58 };
+    const top0 = m.t, top1 = S ? 350 : 270, bot0 = top1 + 46, bot1 = H - 62;
+    const xmax = 18.3, sx = d => m.l + (d / 7) / xmax * (W - m.l - m.r);
+    const vm = Math.max(...v), ymax = vm > 12 ? Math.ceil(vm / 5) * 5 : Math.ceil(vm / 2) * 2, sy = h => top1 - h / ymax * (top1 - top0);
+    const sc = p => bot1 - p / 100 * (bot1 - bot0);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${C.name}: daily and cumulative video viewing, with assessments marked` }, host);
+    const g = el('g', { class: 'axis' }, svg);
+    const yt = ymax > 12 ? [0, 5, 10, 15, 20, 25].filter(t => t <= ymax) : [0, 2, 4, 6, 8].filter(t => t <= ymax);
+    for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, t); }
+    for (const t of [0, 50, 100]) { el('line', { x1: m.l, x2: W - m.r, y1: sc(t), y2: sc(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sc(t) + 5, 'text-anchor': 'end' }, g, t + '%'); }
+    for (let w = 0; w <= 18; w += S ? 3 : 2) el('text', { x: sx(w * 7), y: bot1 + 24, 'text-anchor': 'middle' }, g, w);
+    el('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, g, 'Week of semester');
+    el('text', { x: m.l, y: top0 - (S ? 56 : 30), class: 'lbl-strong' }, svg, 'Daily video hours');
+    el('text', { x: m.l, y: bot0 - 14, class: 'lbl-strong' }, svg, 'Cumulative viewing (% of total)');
+    el('line', { x1: m.l, x2: W - m.r, y1: top1, y2: top1, stroke: '#c3cbd5' }, g);
+    el('line', { x1: m.l, x2: W - m.r, y1: bot1, y2: bot1, stroke: '#c3cbd5' }, g);
+    // evaluaciones: líneas guía
+    C.ev.forEach(([lab, d], i) => {
+      el('line', { x1: sx(d), x2: sx(d), y1: top0 - 6, y2: bot1, stroke: EVC, 'stroke-opacity': .35, 'stroke-dasharray': '2 4' }, svg);
+    });
+    // barras
+    const bw = (W - m.l - m.r) / (xmax * 7) - 1;
+    v.forEach((h, i) => { if (h > 0) { const x = sx(i + 1) - bw / 2, y = sy(h); el('path', { d: `M${x} ${top1}V${Math.min(y + 2, top1)}q0 -2 2 -2h${Math.max(bw - 4, 0)}q2 0 2 2V${top1}Z`, fill: col }, svg); } });
+    // marcadores de evaluación
+    C.ev.forEach(([lab, d]) => {
+      const row = lab.startsWith('PL') ? 1 : 0, y = top0 - 16 + row * 0;
+      const x = sx(d), yy = row ? top0 - 4 : top0 - 20;
+      el('path', { d: `M${x} ${yy - 6}l6 6l-6 6l-6 -6Z`, fill: EVC, stroke: '#fff', 'stroke-width': 2 }, svg);
+      el('text', { x: x + 9, y: yy + 5, class: 'lbl', 'font-size': 12 }, svg, lab);
+    });
+    // acumulado
+    const tot = v.reduce((p, q) => p + q, 0); let acc = 0; const cum = v.map(h => (acc += h) / tot * 100);
+    const rate = cum[34] / 35, dash = [];
+    el('path', { d: `M${sx(0)} ${sc(0)}L${sx(Math.min(n, 100 / rate))} ${sc(Math.min(100, rate * n))}`, stroke: '#8190a0', 'stroke-width': 2, 'stroke-dasharray': '6 6', fill: 'none' }, svg);
+    el('path', { d: `M${sx(0)} ${sc(0)}` + cum.map((c, i) => `L${sx(i + 1).toFixed(1)} ${sc(c).toFixed(1)}`).join(''), stroke: col, 'stroke-width': 2.5, fill: 'none', 'stroke-linejoin': 'round' }, svg);
+    C.ev.forEach(([lab, d]) => el('circle', { cx: sx(d), cy: sc(cum[d - 1]), r: 5, fill: EVC, stroke: '#fff', 'stroke-width': 2 }, svg));
+    const r10 = Math.min(100, rate * 70), c10 = cum[69], xb = sx(70);
+    el('line', { x1: xb, x2: xb, y1: sc(r10), y2: sc(c10), stroke: '#14233a', 'stroke-width': 1.5 }, svg);
+    el('circle', { cx: xb, cy: sc(r10), r: 3.5, fill: '#8190a0' }, svg);
+    el('text', { x: W - m.r, y: sc(30), 'text-anchor': 'end', class: 'lbl' }, svg, `Week 10: ${fmt(c10, 0)} % of total viewing,`);
+    el('text', { x: W - m.r, y: sc(30) + (S ? 24 : 19), 'text-anchor': 'end', class: 'lbl' }, svg, `versus ${fmt(r10, 0)}% at the initial pace`);
+    // interacción
+    const tip = tooltip(host), cross = el('line', { y1: top0, y2: bot1, stroke: '#14233a', 'stroke-opacity': 0, 'stroke-width': 1 }, svg);
+    const hit = el('rect', { x: m.l, y: top0 - 30, width: W - m.l - m.r, height: bot1 - top0 + 30, fill: 'transparent', tabindex: 0, 'aria-label': 'Explore days of the semester with the pointer or arrow keys' }, svg);
+    let k = 0;
+    const show = i => {
+      k = Math.max(0, Math.min(n - 1, i)); const x = sx(k + 1);
+      cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('stroke-opacity', .35);
+      const ev = C.ev.filter(e => Math.abs(e[1] - (k + 1)) <= 0).map(e => e[0]);
+      place(tip, host, x, sy(v[k]), `<b>${fecha(k + 1)} · week ${Math.floor(k / 7) + 1}</b><br>${fmt(v[k], 1)} h of video<br>Cumulative ${fmt(cum[k], 0)}%${ev.length ? '<br>Assessment ' + ev.join(', ') : ''}`);
+    };
+    const hide = () => { tip.classList.remove('on'); cross.setAttribute('stroke-opacity', 0); };
+    hit.addEventListener('mousemove', e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); show(Math.round((q.x - m.l) / (W - m.l - m.r) * xmax * 7) - 1); });
+    hit.addEventListener('mouseleave', hide); hit.addEventListener('blur', hide);
+    hit.addEventListener('focus', () => show(k));
+    hit.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { show(k + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { show(k - 1); e.preventDefault(); } });
+  }
+  document.querySelectorAll('#curso button').forEach(b => b.addEventListener('click', () => {
+    cur = b.dataset.c; document.querySelectorAll('#curso button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw();
+  }));
+  draw();
+  let wd = host.clientWidth; addEventListener('resize', () => { if (Math.abs(host.clientWidth - wd) > 40) { wd = host.clientWidth; draw(); } });
+})();
+
+// Figura 2: curvas de Lorenz
+(() => {
+  const host = document.getElementById('fig2');
+  function lorenz(v) {
+    const s = [...v].sort((a, b) => a - b), n = s.length, t = s.reduce((p, q) => p + q, 0);
+    const pts = [[0, 0]]; let a = 0; s.forEach((x, i) => { a += x; pts.push([(i + 1) / n, a / t]); });
+    let h = 0; for (let i = 1; i < pts.length; i++) { if (pts[i][1] >= .5) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; h = x0 + (.5 - y0) / (y1 - y0) * (x1 - x0); break; } }
+    return { pts, half: 1 - h };
+  }
+  function draw() {
+    host.querySelector('svg')?.remove(); host.querySelector('.tip')?.remove();
+    const S = host.clientWidth < 600, W = S ? 620 : 760, H = S ? 600 : 470, m = { l: S ? 74 : 66, r: S ? 24 : 190, t: 16, b: 66 };
+    const { svg, sx, sy } = frame(host, W, H, m, 'Share of days, from least to most active', 'Share of viewing hours', 0, 1, 1, [0, .25, .5, .75, 1], [0, .25, .5, .75, 1], 2, 2);
+    el('line', { x1: sx(0), y1: sy(0), x2: sx(1), y2: sy(1), stroke: '#8190a0', 'stroke-width': 1.5, 'stroke-dasharray': '6 6' }, svg);
+    el('line', { x1: sx(0), x2: sx(1), y1: sy(.5), y2: sy(.5), stroke: '#c3cbd5', 'stroke-dasharray': '2 4' }, svg);
+    const L = { a: lorenz(DATA.a), b: lorenz(DATA.b) };
+    ['b', 'a'].forEach(k => {
+      const col = COURSE[k].col(), Lk = L[k];
+      el('path', { d: 'M' + Lk.pts.map(p => sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1)).join('L'), stroke: col, 'stroke-width': 2.5, fill: 'none' }, svg);
+      const x = sx(1 - Lk.half), y = sy(.5);
+      el('line', { x1: x, x2: x, y1: y, y2: sy(0), stroke: col, 'stroke-opacity': .5, 'stroke-dasharray': '3 4' }, svg);
+      el('circle', { cx: x, cy: y, r: 6, fill: col, stroke: '#fff', 'stroke-width': 2 }, svg);
+    });
+    const lab = (k, yy) => { const Lk = L[k], x = sx(1 - Lk.half), col = COURSE[k].col(), y = sy(yy);
+      el('path', { d: `M${x} ${y - 6}v6H${sx(1)}v-6`, stroke: col, 'stroke-width': 2, fill: 'none' }, svg);
+      el('text', { x: (x + sx(1)) / 2, y: y - 12, 'text-anchor': 'middle', class: 'lbl-strong' }, svg, `${fmt(Lk.half * 100, 1)}%`); };
+    lab('b', .2); lab('a', .07);
+    el('text', { x: sx(.03), y: sy(.5) - 10, class: 'lbl' }, svg, 'half of all hours');
+    if (!S) {
+      el('text', { x: sx(1) + 14, y: sy(.1), class: 'lbl-strong', fill: COURSE.a.col() }, svg, 'First year');
+      el('text', { x: sx(1) + 14, y: sy(.1) + 18, class: 'lbl' }, svg, 'Gini 0.68');
+      el('text', { x: sx(1) + 14, y: sy(.32), class: 'lbl-strong', fill: COURSE.b.col() }, svg, 'Second year');
+      el('text', { x: sx(1) + 14, y: sy(.32) + 18, class: 'lbl' }, svg, 'Gini 0.57');
+      el('text', { x: sx(.56), y: sy(.68), class: 'lbl note', transform: `rotate(${-Math.atan((sy(0) - sy(1)) / (sx(1) - sx(0))) * 180 / Math.PI} ${sx(.56)} ${sy(.68)})` }, svg, 'even distribution');
+    }
+    const tip = tooltip(host), cross = el('line', { y1: sy(1), y2: sy(0), stroke: '#14233a', 'stroke-opacity': 0 }, svg);
+    const hit = el('rect', { x: sx(0), y: sy(1), width: sx(1) - sx(0), height: sy(0) - sy(1), fill: 'transparent', tabindex: 0, 'aria-label': 'Explore the Lorenz curves' }, svg);
+    const at = (Lk, f) => { const i = Math.min(Lk.pts.length - 1, Math.round(f * (Lk.pts.length - 1))); return Lk.pts[i][1]; };
+    let f = .5;
+    const show = q => {
+      f = Math.max(0, Math.min(1, q)); const x = sx(f);
+      cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('stroke-opacity', .3);
+      place(tip, host, x, sy(at(L.a, f)), `<b>Least active ${fmt(f * 100, 0)}% of days</b><br>First year: ${fmt(at(L.a, f) * 100, 0)} % of viewing hours<br>Second year: ${fmt(at(L.b, f) * 100, 0)} % of viewing hours`);
+    };
+    const hide = () => { tip.classList.remove('on'); cross.setAttribute('stroke-opacity', 0); };
+    hit.addEventListener('mousemove', e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); show((q.x - sx(0)) / (sx(1) - sx(0))); });
+    hit.addEventListener('mouseleave', hide); hit.addEventListener('blur', hide); hit.addEventListener('focus', () => show(f));
+    hit.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { show(f + .05); e.preventDefault(); } if (e.key === 'ArrowLeft') { show(f - .05); e.preventDefault(); } });
+  }
+  draw();
+  let wd = host.clientWidth; addEventListener('resize', () => { if (Math.abs(host.clientWidth - wd) > 40) { wd = host.clientWidth; draw(); } });
+})();
+</script>
+</body>
+</html>

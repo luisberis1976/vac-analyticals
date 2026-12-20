@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnosing grade inflation · SHE 2026</title>
+<meta name="description" content="Research brief on diagnosing grade inflation from final grade distributions and its implications for quality assurance.">
+<style>
+:root { color-scheme: light; --ink:#14233a; --muted:#516077; --line:#dce2e9; --paper:#f8f7f3; --teal:#005b50; --c-ex:#00846f; --c-pl:#9d571e; --c-pc:#275f91; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Aptos,"Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:1050px; margin:auto; padding:clamp(12px,3vw,34px); }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.12; margin:0; }
+h1 { font-size:clamp(2rem,5.1vw,3.68rem); letter-spacing:-.035em; }
+h2 { font-size:clamp(1.48rem,3vw,2.1rem); }
+p { margin:.65em 0 0; }
+a { color:var(--teal); text-underline-offset:.2em; }
+a:focus-visible,summary:focus-visible { outline:3px solid #ba642c; outline-offset:4px; }
+.hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr); gap:clamp(18px,4vw,45px); align-items:center; padding:clamp(20px,4.3vw,48px); background:#10253a; color:white; border-radius:20px; box-shadow:0 14px 33px #14233a20; }
+.kicker { margin:0 0 11px; color:#b2dfce; font-size:.82rem; font-weight:750; letter-spacing:.04em; }
+.meta { color:#d1e0e7; font-size:.9rem; margin-top:13px; }
+.lead { max-width:52ch; color:#f1f7fa; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:21px; }
+.btn { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; font-weight:700; font-size:.89rem; text-decoration:none; border:1px solid #b7d9d0; border-radius:8px; color:#e4f5f0; }
+.btn.primary { color:#123c33; background:#cceadd; }
+.btn:hover { text-decoration:underline; }
+.feature { padding:clamp(16px,3vw,26px); color:var(--ink); background:#fffcf5; border-radius:14px; }
+.feature h2 { font-size:clamp(1.32rem,2.6vw,1.85rem); }
+.metrics { margin:12px 0 0; }
+.metric { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 9px; margin-top:8px; }
+.metric .metric-name { align-self:end; font-size:.9rem; }
+.metric .metric-value { font:1.48rem/1.2 Georgia,serif; margin:0; }
+.track { grid-column:1/-1; height:8px; border-radius:4px; background:#e1e5e5; }
+.track i { display:block; width:var(--share); height:100%; border-radius:inherit; background:var(--series); }
+.feature p { font-size:.79rem; color:var(--muted); }
+.context { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:17px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.context > div { background:white; padding:clamp(14px,2.8vw,25px); }
+.context h2 { font-size:1.24rem; }
+.context p { color:var(--muted); font-size:.93rem; }
+.figure-panel, .application, .citation { border:1px solid var(--line); border-radius:15px; margin-top:19px; background:white; padding:clamp(14px,3.2vw,32px); }
+figure { margin:0; }
+.chart { position:relative; margin-top:12px; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+figcaption, .source { color:var(--muted); font-size:.9rem; max-width:74ch; }
+.source { font-size:.8rem; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 15px; font-size:.83rem; margin:13px 0 0; padding:0; list-style:none; }
+.legend li { display:flex; align-items:center; gap:6px; }
+.sw { width:11px; height:11px; border-radius:50%; background:var(--series); }
+.sw.square { border-radius:2px; }
+.sw.diamond { border-radius:1px; transform:rotate(45deg); }
+.sw.line { width:19px; height:3px; border-radius:0; }
+.sw.reference { width:19px; height:0; border-top:2px dashed #8190a0; border-radius:0; }
+.tip { position:absolute; pointer-events:none; background:white; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px #0b172a22; padding:7px 10px; font-size:.81rem; line-height:1.3; opacity:0; max-width:100%; z-index:1; }
+.tip.on { opacity:1; }
+.axis text,.lbl { fill:var(--muted); font-size:14px; }
+.lbl-strong { fill:var(--ink); font-size:14px; font-weight:650; }
+.chart g[tabindex]:focus-visible { outline:2px solid #ba642c; outline-offset:2px; }
+details { margin-top:10px; font-size:.9rem; }
+summary { width:fit-content; cursor:pointer; color:var(--teal); font-weight:700; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; margin-top:8px; }
+th,td { padding:4px 9px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child,td:first-child { text-align:left; }
+.application { background:#eef5f1; }
+.application p,.citation p { max-width:72ch; }
+.citation h2 { font-size:1.35rem; }
+.citation p { font-size:.91rem; }
+@media(max-width:700px) {
+  .hero,.context { grid-template-columns:minmax(0,1fr); }
+  .chart svg text { font-size:19px; }
+  .chart svg .note { display:none; }
+}
+.seg { display:inline-flex; margin-top:12px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:white; }
+.seg button { min-height:34px; padding:4px 14px; border:0; border-left:1px solid var(--line); background:white; color:var(--ink); font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; }
+.seg button:first-child { border-left:0; }
+.seg button[aria-pressed="true"] { background:var(--teal); color:white; }
+@keyframes fluir { to { stroke-dashoffset:-44; } }
+.flowline { animation:fluir 2.4s linear infinite; }
+@media (prefers-reduced-motion:reduce) { .flowline { animation:none; } }
+</style>
+<link rel="alternate" hreflang="es" href="pub_she2026b.html"><link rel="alternate" hreflang="en" href="pub_she2026b.en.html"><style>.study-cover { margin:16px 0 0; }
+.study-cover img { display:block; width:100%; height:auto; border-radius:15px; }</style></head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Studies in Higher Education · 2026</p>
+      <h1>Diagnosing grade inflation</h1>
+      <p class="meta">L. Velazquez, B. Atenas, N. Cruz Hernández, J. C. Castro Palacio and J. A. Monsoriu · 51(11), 2720–2749</p>
+      <p class="lead">Can final grades help detect grade inflation? The shape of the distributions that institutions already record can reveal patterns in how courses are assessed and how assessment practices affect quality indicators.</p>
+      <div class="actions" aria-label="Read the study">
+        <a class="btn primary" href="https://doi.org/10.1080/03075079.2025.2572513" target="_blank" rel="noopener noreferrer">Read the journal article <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.researchgate.net/publication/396269448_Diagnosing_Grade_Inflation_A_Curriculum_Analytics_Approach_to_Quality_Assurance_in_Higher_Education" target="_blank" rel="noopener noreferrer">Preprint on ResearchGate <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="feature" aria-labelledby="hallazgo">
+      <h2 id="hallazgo">More top grades can reflect how students are assessed</h2>
+      <div class="metrics">
+        <div class="metric"><span class="metric-name">Credits assessed with standard methods, Chemistry</span><strong class="metric-value">80%</strong><div class="track" aria-hidden="true" style="--share:80%;--series:var(--c-ex)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Credits assessed with standard methods, Biochemistry</span><strong class="metric-value">25%</strong><div class="track" aria-hidden="true" style="--share:25%;--series:var(--c-pl)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Completion rate, Chemistry and Biochemistry</span><strong class="metric-value">32% · 84%</strong><div class="track" aria-hidden="true" style="--share:84%;--series:var(--c-pc)"><i></i></div></div>
+      </div>
+      <p>Two science degrees at Universidad de Sevilla, 2015–2020. The Chemistry programme uses standard assessment more widely and has a longer observed average time to graduation than Biochemistry.</p>
+    </aside>
+  </header>
+
+  <figure class="study-cover"><img src="imagenes/SHE_2026b_portada.webp" alt="Two grade archives, with top grades taking up more space in the second." width="1100" height="550"></figure><section class="context" aria-label="Executive summary">
+    <div><h2>What the study examined</h2><p>The study examined the distribution of final grades at universities in Chile and Spain, focusing on 19 science and engineering degrees at Universidad de Sevilla, and related these distributions to credit allocation and quality indicators.</p></div>
+    <div><h2>What the study contributes</h2><p>The shape of the grade distribution offers a low-cost, replicable way to distinguish patterns associated with multiple assessments and rubrics from patterns associated with greater reliance on instructor judgement. The study also connects these patterns to credit allocation.</p></div>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="formas">
+    <h2 id="formas">Three assessment patterns</h2>
+    <figure aria-labelledby="formas">
+      <ul class="legend" aria-label="Assessment types">
+        <li><span class="sw square" style="--series:var(--c-ex)" aria-hidden="true"></span>Standard</li>
+        <li><span class="sw square" style="--series:#c79a2e" aria-hidden="true"></span>Non-standard type I</li>
+        <li><span class="sw square" style="--series:var(--c-pl)" aria-hidden="true"></span>Non-standard type II</li>
+      </ul>
+      <div class="chart" id="fig1"></div>
+      <figcaption>Passing grades are grouped into three bands: pass (5–7), good (7–9) and outstanding (9–10). Bar heights account for band width so the narrower top band can be compared on the same basis. Labels give the share of passing students in each band. Grades tend to cluster in the middle under multiple independent assessments with rubrics and at the top when grading relies on instructor judgement.</figcaption>
+      <p class="source">Courses at Universidad de Sevilla, 2015–2020, based on public enrolment and pass reports. Classification uses the full shape of the grade distribution.</p>
+    </figure>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="rigor">
+    <h2 id="rigor">Standard assessment becomes less common in later years</h2>
+    <figure aria-labelledby="rigor">
+      <ul class="legend" aria-label="Series">
+        <li><span class="sw line" style="--series:#c79a2e" aria-hidden="true"></span>Science degrees</li>
+        <li><span class="sw line" style="--series:#8fa9c4" aria-hidden="true"></span>Engineering degrees</li>
+        <li><span class="sw line" style="--series:#14233a" aria-hidden="true"></span>Mean across 19 degrees</li>
+      </ul>
+      <div class="chart" id="fig2"></div>
+      <figcaption>Credits assessed using standard methods, out of the 60 declared per year. Foundational and compulsory courses with tests predominate in years one and two. By year four, electives and the final-year project account for a larger share, with smaller groups and higher grades. Average credits assessed using standard methods fall from 53 to 19.</figcaption>
+      <p class="source">ECTS credits by year of study, 2015–2020. See Figure 9 of the article.</p>
+    </figure>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="duelo">
+    <h2 id="duelo">Completion rates only tell part of the story</h2>
+    <figure aria-labelledby="duelo">
+      <ul class="legend" aria-label="Degrees">
+        <li><span class="sw square" style="--series:var(--c-ex)" aria-hidden="true"></span>Chemistry</li>
+        <li><span class="sw square" style="--series:var(--c-pl)" aria-hidden="true"></span>Biochemistry</li>
+      </ul>
+      <div class="chart" id="fig3"></div>
+      <figcaption>Chemistry records a lower completion rate, uses more rigorous assessment and allocates credits across seven different course values. Biochemistry has a higher completion rate alongside signs of grade inflation and credits that overestimate the study demands. Its estimated minimum duration is under three years.</figcaption>
+      <p class="source">Minimum duration is estimated from observed student progression. Completion is measured within the nominal duration plus one year. Source: public data from Universidad de Sevilla.</p>
+    </figure>
+  </section>
+
+  <section class="application" aria-labelledby="aplicacion">
+    <h2 id="aplicacion">Implications for quality assurance</h2>
+    <p>Identifying courses prone to grade inflation helps target measures such as a minimum number of independent assessments, detailed rubrics, staff rotation and external moderation. Accreditation can assess completion rates and study duration alongside how students are assessed and whether credits reflect the study demands. Grade inflation also reduces the incentive to correct credit allocations, making accreditation agencies important to reform.</p>
+  </section>
+
+  <section class="citation" aria-labelledby="citar">
+    <h2 id="citar">How to cite</h2>
+    <p>Velazquez, L., Atenas, B., Cruz Hernández, N., Castro Palacio, J. C., &amp; Monsoriu, J. A. (2026). <span lang="en">Diagnosing grade inflation: a curriculum analytics approach to quality assurance in higher education.</span> <i>Studies in Higher Education</i>, 51(11), 2720–2749. <a href="https://doi.org/10.1080/03075079.2025.2572513" target="_blank" rel="noopener noreferrer">doi:10.1080/03075079.2025.2572513</a></p>
+    <p>Preprint: <a href="https://www.researchgate.net/publication/396269448_Diagnosing_Grade_Inflation_A_Curriculum_Analytics_Approach_to_Quality_Assurance_in_Higher_Education" target="_blank" rel="noopener noreferrer">ResearchGate</a></p>
+  </section>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent && parent.appendChild(e);
+  return e;
+}
+const fmt = (v, d = 2) => v.toFixed(d);
+function frame(host, W, H, m, xl, yl, x0, xmax, ymax, xt, yt, xd = 1, yd = 1) {
+  host.querySelector('svg')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' versus ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (xmax - x0) * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, fmt(t, yd)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + (m.b > 50 ? 26 : 18), 'text-anchor': 'middle' }, g, fmt(t, xd));
+  el('line', { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+function tooltip(host) { const t = document.createElement('div'); t.className = 'tip'; host.appendChild(t); return t; }
+function place(tip, host, x, y, html) {
+  tip.innerHTML = html; tip.classList.add('on');
+  const r = host.getBoundingClientRect(), s = host.querySelector('svg').viewBox.baseVal, k = r.width / s.width;
+  let left = x * k + 12, top = y * k - 40;
+  if (left + tip.offsetWidth > r.width) left = x * k - tip.offsetWidth - 12;
+  tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
+}
+
+function axes(host, W, H, m, x0, x1, y0, y1, xt, yt, xl, yl, xf, yf) {
+  host.querySelector('svg')?.remove(); host.querySelector('.tip')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' versus ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), sy = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, yf(t)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + 24, 'text-anchor': 'middle' }, g, xf(t));
+  el('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+const NAMES={"153": "Biology", "162": "Physics", "171": "Mathematics", "177": "Chemistry", "196": "Statistics", "224": "Biochemistry", "197": "Aerospace Engineering", "199": "Telecommunications Engineering", "200": "Electrical Engineering", "201": "Industrial Electronics Engineering", "202": "Industrial Design and Product Development Engineering", "203": "Industrial Technologies Engineering", "207": "Mechanical Engineering", "208": "Chemical Engineering", "209": "Industrial Chemical Engineering", "221": "Energy Engineering", "225": "Civil Engineering", "227": "Industrial Organisation Engineering", "228": "Electronics, Robotics and Mechatronics Engineering"};
+const EX=[[59.3, 33.3, 7.4, 601], [41.5, 38.5, 19.9, 590], [1.2, 21.3, 77.5, 242]];
+const WSTD={"153": [54.0, 48.0, 18.0, 0.0], "162": [54.0, 60.0, 30.0, 6.0], "171": [60.0, 60.0, 48.0, 0.0], "177": [60.0, 60.0, 60.0, 12.0], "196": [60.0, 60.0, 42.0, 18.0], "224": [30.0, 30.0, 0.0, 0.0], "197": [42.0, 49.5, 4.5, 0.0], "199": [54.0, 48.0, 36.0, 6.0], "200": [54.0, 60.0, 54.0, 27.0], "201": [54.0, 60.0, 54.0, 24.0], "202": [54.0, 45.0, 54.0, 30.0], "203": [60.0, 60.0, 60.0, 48.0], "207": [54.0, 60.0, 43.3, 16.7], "208": [60.0, 55.5, 60.0, 48.0], "209": [48.0, 60.0, 48.0, 30.0], "221": [60.0, 60.0, 51.0, 0.0], "225": [60.0, 60.0, 55.5, 48.0], "227": [48.0, 55.5, 51.0, 48.0], "228": [36.0, 42.0, 39.0, 0.0]};
+
+function redraw(host, draw) { draw(); let wd = host.clientWidth; addEventListener('resize', () => { if (Math.abs(host.clientWidth - wd) > 40) { wd = host.clientWidth; draw(); } }); }
+function hov(g, tip, host, x, y, html) {
+  const show = () => place(tip, host, x, y, html);
+  g.addEventListener('mouseenter', show); g.addEventListener('focus', show);
+  g.addEventListener('mouseleave', () => tip.classList.remove('on')); g.addEventListener('blur', () => tip.classList.remove('on'));
+}
+
+// Figura 1: tres formas de calificar
+(() => {
+  const host = document.getElementById('fig1');
+  const T = [
+    ['Standard', 'Year 1 foundational course', 'Physics · 12 ECTS', 'Several independent tests with rubrics', 'No contribution to grade inflation', css('--c-ex')],
+    ['Non-standard type I', 'Year 3 elective', 'Mathematics · 12 ECTS', 'Few assessments and loosely defined rubrics', 'Moderate contribution to grade inflation', '#c79a2e'],
+    ['Non-standard type II', 'Final-year project', 'Biochemistry · 12 ECTS', 'Grade based on instructor judgement', 'Strong contribution to grade inflation', css('--c-pl')]
+  ];
+  const B = [[5, 7, 'Pass'], [7, 9, 'Good'], [9, 10, 'Outstanding']];
+  function draw() {
+    host.querySelector('svg')?.remove(); host.querySelector('.tip')?.remove();
+    const S = host.clientWidth < 600, W = S ? 620 : 900, pw = S ? W : W / 3, ph = S ? 360 : 380, H = S ? ph * 3 : ph;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Distribution of passing grades in three courses with different assessment practices' }, host);
+    const tip = tooltip(host), ymax = 80;
+    T.forEach((t, k) => {
+      const ox = S ? 0 : k * pw, oy = S ? k * ph : 0, m = { l: 46, r: 18, t: 92, b: 54 };
+      const sx = v => ox + m.l + (v - 5) / 5 * (pw - m.l - m.r), sy = v => oy + ph - m.b - v / ymax * (ph - m.t - m.b);
+      el('text', { x: ox + m.l - 30, y: oy + 22, class: 'lbl-strong', fill: t[5] }, svg, t[0]);
+      el('text', { x: ox + m.l - 30, y: oy + 44, class: 'lbl' }, svg, t[1]);
+      el('text', { x: ox + m.l - 30, y: oy + 64, class: 'lbl' }, svg, t[4]);
+      for (const v of [20, 40, 60, 80]) el('line', { x1: sx(5), x2: sx(10), y1: sy(v), y2: sy(v), stroke: '#edf0f4' }, svg);
+      el('line', { x1: sx(5), x2: sx(10), y1: sy(0), y2: sy(0), stroke: '#c3cbd5' }, svg);
+      [5, 7, 9, 10].forEach(v => el('text', { x: sx(v), y: sy(0) + 20, 'text-anchor': 'middle', class: 'lbl' }, svg, v));
+      el('text', { x: (sx(5) + sx(10)) / 2, y: oy + ph - 10, 'text-anchor': 'middle', class: 'lbl' }, svg, S ? 'Final grade (0–10)' : 'Final grade');
+      B.forEach(([a, b, lab], i) => {
+        const share = EX[k][i], dens = share / (b - a), x0 = sx(a) + 1.5, x1 = sx(b) - 1.5, y = sy(dens);
+        const g = el('g', { tabindex: 0, 'aria-label': `${t[0]}: ${lab}, ${fmt(share, 1)}% of passing students` }, svg);
+        el('path', { d: `M${x0} ${sy(0)}V${y + 4}q0 -4 4 -4H${x1 - 4}q4 0 4 4V${sy(0)}Z`, fill: t[5], 'fill-opacity': i === 2 ? 1 : .75 }, g);
+        el('text', { x: (x0 + x1) / 2, y: y - 8, 'text-anchor': 'middle', class: 'lbl-strong' }, g, fmt(share, 0) + '%');
+        hov(g, tip, host, (x0 + x1) / 2, y, `<b>${t[1]}</b> · ${t[2]}<br>${lab} (${a}–${b}): ${fmt(share, 1)}% of passing students<br>${t[4]}`);
+      });
+    });
+  }
+  redraw(host, draw);
+})();
+
+// Figura 2: créditos con evaluación estándar por curso
+(() => {
+  const host = document.getElementById('fig2');
+  function draw() {
+    const S = host.clientWidth < 600, W = S ? 620 : 900, H = S ? 520 : 440, m = { l: S ? 120 : 110, r: S ? 30 : 60, t: 20, b: 60 };
+    const { svg, sx, sy } = axes(host, W, H, m, 1, 4, 0, 60, [1, 2, 3, 4], [0, 15, 30, 45, 60], 'Year of study', 'Credits with standard assessment', t => t, t => t + ' ECTS');
+    const tip = tooltip(host);
+    const ids = Object.keys(WSTD), sci = id => +id < 197;
+    const line = v => 'M' + v.map((w, i) => sx(i + 1).toFixed(1) + ' ' + sy(w).toFixed(1)).join('L');
+    ids.forEach(id => {
+      const v = WSTD[id], col = sci(id) ? '#c79a2e' : '#8fa9c4';
+      const g = el('g', { tabindex: 0, 'aria-label': `${NAMES[id]}: ${v.map(w => fmt(w, 0)).join(', ')} ECTS with standard assessment, years 1–4` }, svg);
+      el('path', { d: line(v), stroke: 'transparent', 'stroke-width': 12, fill: 'none' }, g);
+      const p = el('path', { d: line(v), stroke: col, 'stroke-width': 1.6, 'stroke-opacity': .85, fill: 'none' }, g);
+      v.forEach((w, i) => el('circle', { cx: sx(i + 1), cy: sy(w), r: 3, fill: col }, g));
+      g.addEventListener('mouseenter', () => p.setAttribute('stroke-width', 3.5)); g.addEventListener('mouseleave', () => p.setAttribute('stroke-width', 1.6));
+      hov(g, tip, host, sx(4), sy(v[3]), `<b>${NAMES[id]}</b><br>${v.map((w, i) => 'Year ' + (i + 1) + ': ' + fmt(w, 0)).join(' · ')} ECTS`);
+    });
+    const avg = [0, 1, 2, 3].map(i => ids.reduce((s, id) => s + WSTD[id][i], 0) / ids.length);
+    el('path', { d: line(avg), stroke: '#fff', 'stroke-width': 7, fill: 'none' }, svg);
+    el('path', { d: line(avg), stroke: '#14233a', 'stroke-width': 3, fill: 'none' }, svg);
+    avg.forEach((w, i) => { el('circle', { cx: sx(i + 1), cy: sy(w), r: 6, fill: '#14233a', stroke: '#fff', 'stroke-width': 2 }, svg); });
+    el('text', { x: sx(1) + 10, y: sy(avg[0]) + 26, class: 'lbl-strong', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, svg, fmt(avg[0], 0) + ' ECTS');
+    el('text', { x: sx(4) - 10, y: sy(avg[3]) + 26, 'text-anchor': 'end', class: 'lbl-strong', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, svg, fmt(avg[3], 0) + ' ECTS');
+  }
+  redraw(host, draw);
+})();
+
+// Figura 3: Chemistry frente a Biochemistry
+(() => {
+  const host = document.getElementById('fig3');
+  const R = [
+    ['Credits with standard assessment', 80, 25, 100, v => fmt(v, 0) + '%'],
+    ['Distinct course credit values', 7, 2, 8, v => fmt(v, 0)],
+    ['Minimum duration (nominal: 4 years)', 4.32, 2.87, 5, v => fmt(v, 2) + ' years'],
+    ['Mean time to graduation', 5.83, 4.56, 7, v => fmt(v, 2) + ' years'],
+    ['Completion rate', 31.9, 83.6, 100, v => fmt(v, 0) + '%']
+  ];
+  function draw() {
+    host.querySelector('svg')?.remove(); host.querySelector('.tip')?.remove();
+    const S = host.clientWidth < 600, W = S ? 620 : 900, lw = S ? 0 : 300, rowH = S ? 104 : 74, H = R.length * rowH + 6;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Comparison of Chemistry and Biochemistry' }, host);
+    const tip = tooltip(host), x0 = lw + 4, x1 = W - (S ? 130 : 120), C = [css('--c-ex'), css('--c-pl')], G = ['Chemistry', 'Biochemistry'];
+    R.forEach((r, i) => {
+      const y = i * rowH + (S ? 30 : 10);
+      el('text', { x: S ? 0 : lw - 14, y: S ? y - 8 : y + 24, 'text-anchor': S ? 'start' : 'end', class: 'lbl-strong' }, svg, r[0]);
+      [r[1], r[2]].forEach((v, j) => {
+        const yy = y + j * (S ? 34 : 28), w = v / r[3] * (x1 - x0);
+        const g = el('g', { tabindex: 0, 'aria-label': `${G[j]}: ${r[0]}, ${r[4](v)}` }, svg);
+        el('rect', { x: x0, y: yy, width: x1 - x0, height: S ? 26 : 22, rx: 4, fill: '#f0f2f5' }, g);
+        el('rect', { x: x0, y: yy, width: w, height: S ? 26 : 22, rx: 4, fill: C[j] }, g);
+        el('text', { x: x0 + w + 8, y: yy + (S ? 19 : 16), class: 'lbl' }, g, r[4](v));
+        hov(g, tip, host, x0 + w, yy, `<b>${G[j]}</b><br>${r[0]}: ${r[4](v)}`);
+      });
+    });
+  }
+  redraw(host, draw);
+})();
+</script>
+</body>
+</html>

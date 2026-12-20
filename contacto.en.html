@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Contact the VAC Analyticals team with questions, ideas for case studies or contributions to the blog.">
+<meta name="description" content="Contact the team about curriculum analytics, research collaborations or ideas for the blog.">
 <title>Contact | VAC Analyticals</title>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
 <link rel="stylesheet" href="blog.css">
@@ -30,28 +30,32 @@
 </style>
 <link rel="alternate" hreflang="es" href="contacto.html">
 <link rel="alternate" hreflang="en" href="contacto.en.html">
-<script src="idioma.js" defer></script></head>
+<script src="idioma.js" defer></script><style>
+.site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
+</style>
+</head>
 <body id="inicio">
 <a class="skip" href="#contenido">Skip to content</a>
 <header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="index.en.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.en.html#que-es-vac">What is VAC?</a>
+      <a href="index.en.html#inicio">Home</a>
       <a href="index.en.html#metodologia">Analytics</a>
-      <a href="index.en.html#caso">Case studies</a>
-      <a href="index.en.html#publicaciones">Publications</a>
+      <a href="index.en.html#publicaciones">Research stories</a>
       <a href="sobre-nosotros.en.html">About us</a>
+      <a href="experiencias.en.html">Experiences</a>
       <a href="historia.en.html">Blog</a>
       <a href="contacto.en.html" aria-current="page">Contact</a>
-    <span class="site-language" role="group" aria-label="Language"><a class="language-button" href="contacto.html" hreflang="es" aria-label="Change language to Spanish"><span lang="es">ES</span><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></a></span></nav>
+      <span class="site-language" role="group" aria-label="Language"><a class="language-button" href="contacto.html" hreflang="es" aria-label="Change language to Spanish"><span lang="es">ES</span><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></a></span>
+    </nav>
   </div>
 </header>
 <main id="contenido">
   <div class="hero">
     <div class="wrap">
       <h1>Contact</h1>
-      <p>Get in touch if you have a question about educational analytics, would like to collaborate with the team or have an experience to share on the blog.</p>
+      <p>Get in touch with a question about curriculum analytics, a proposal for research collaboration or a teaching experience you would like to share on the blog.</p>
     </div>
   </div>
   <div class="wrap contact-layout">
@@ -79,8 +83,8 @@
         <label for="topic">Topic</label>
         <select id="topic" name="topic" required>
           <option value="">Select a topic</option>
-          <option value="metodologia">Question about educational analytics</option>
-          <option value="caso">Propose a collaboration</option>
+          <option value="metodologia">Question about curriculum analytics</option>
+          <option value="caso">Propose a research collaboration</option>
           <option value="blog">Blog contribution</option>
           <option value="otro">Other topic</option>
         </select>
@@ -106,6 +110,13 @@
 </main>
 <footer><div class="wrap"><a href="index.en.html">Back to the VAC Analyticals home page</a></div></footer>
 <script>
+  const siteHeader = document.querySelector('.site-header');
+  function updateHeaderHeight() {
+    document.documentElement.style.setProperty('--header-height', Math.ceil(siteHeader.getBoundingClientRect().height) + 'px');
+  }
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+
   const form = document.querySelector('.contact-form');
   const address = document.getElementById('contact-address').textContent.trim();
   const topic = form.elements.topic;

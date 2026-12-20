@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Conoce al equipo de VAC Analyticals y sus líneas de investigación en analítica curricular.">
+<meta name="description" content="Conoce al equipo y su investigación interdisciplinaria sobre la enseñanza, el aprendizaje y el diseño curricular.">
 <title>Sobre nosotros | VAC Analyticals</title>
 <style>
 :root {
@@ -36,10 +36,7 @@ a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
 
 
 
-.hero { background: radial-gradient(ellipse at 98% 5%, #20495a, transparent 62%), var(--navy); color: white; }
-.hero .wrap { padding-block: clamp(43px, 7vw, 86px); }
-.hero p { margin-top: 16px; max-width: 58ch; color: #dce8ee; font-size: 1.1rem; }
-.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .32em; }
+.site-nav a[aria-current="page"] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); }
 .team-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-block: 22px 0; }
 .team-filter[hidden], .team-card[hidden] { display: none; }
 .team-filter label { font-weight: 680; }
@@ -169,19 +166,60 @@ a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
 }
 .about { display: grid; gap: 44px; padding-block: 44px 64px; }
 .about section > p { max-width: 74ch; margin-top: 12px; }
-.about #equipo { scroll-margin-top: 74px; }
 footer { background: var(--navy); padding-block: 20px; color: white; }
 footer a { color: var(--mint); }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 32px); }
 }
 @media (max-width: 600px) {
-  .about #equipo { scroll-margin-top: 120px; }
   .team-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 @media (max-width: 410px) {
   .team-photos { grid-template-columns: minmax(0, 1fr); }
 }
+
+.team-hero {
+  --team-image: url("imagenes/nosotros-banda.webp");
+  display: grid;
+  align-items: center;
+  min-height: clamp(345px, 32vw, 515px);
+  padding-block: clamp(48px, 6vw, 86px);
+  color: #fff;
+  background-color: #0c2031;
+  background-image:
+    linear-gradient(90deg, #0c2031f6 0%, #0c2031ed 34%, #0c2031b8 52%, #0c203126 73%, transparent 100%),
+    var(--team-image);
+  background-position: center, right center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.team-hero-copy { width: min(49%, 55ch); }
+.team-hero h1 { font-size: clamp(2.65rem, 5.5vw, 4.9rem); }
+.team-hero p { margin-top: 16px; color: #eef5f6; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.65; }
+.team-hero a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 16px;
+  color: #b6f0d4;
+  font-weight: 700;
+}
+.team-hero a:hover { color: #fff; }
+@media (max-width: 760px) {
+  .team-hero { min-height: 0; padding-block: 44px 0; background: #0c2031; }
+  .team-hero-copy { width: 100%; max-width: 57ch; }
+  .team-hero::after {
+    content: "";
+    display: block;
+    min-height: clamp(170px, 36vw, 260px);
+    background:
+      linear-gradient(180deg, #0c2031 0%, #0c20314d 28%, transparent 60%),
+      var(--team-image) right center / max(100%, 680px) auto no-repeat;
+    pointer-events: none;
+  }
+}
+
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
 <link rel="stylesheet" href="banner.css?v=language-button-1">
@@ -195,11 +233,11 @@ footer a { color: var(--mint); }
   <div class="site-header-inner">
     <a class="site-brand" href="index.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
     <nav class="site-nav" aria-label="Navegación principal">
-      <a href="index.html#que-es-vac">¿Qué es VAC?</a>
+      <a href="index.html#inicio">Home</a>
       <a href="index.html#metodologia">Analíticas</a>
-      <a href="index.html#caso">Experiencias</a>
       <a href="index.html#publicaciones">Publicaciones</a>
-      <a href="sobre-nosotros.html" aria-current="page">Sobre nosotros</a>
+      <a href="sobre-nosotros.html" aria-current="page">Nosotros</a>
+      <a href="experiencias.html">Experiencias</a>
       <a href="historia.html">Blog</a>
       <a href="contacto.html">Contacto</a>
       <span class="site-language" role="group" aria-label="Idioma"><a class="language-button" href="sobre-nosotros.en.html" hreflang="en" aria-label="Cambiar idioma a inglés"><span lang="es" aria-current="true">ES</span><span aria-hidden="true"> | </span><span lang="en">EN</span></a></span>
@@ -207,15 +245,19 @@ footer a { color: var(--mint); }
   </div>
 </header>
 <main id="contenido">
-  <div class="hero">
+  <section class="team-hero" aria-labelledby="titulo-nosotros">
     <div class="wrap">
-      <h1>¿Quiénes somos?</h1>
+      <div class="team-hero-copy">
+        <h1 id="titulo-nosotros">Nosotros</h1>
+        <p>Investigamos los procesos de enseñanza y aprendizaje desde distintas disciplinas y desarrollamos analíticas curriculares para apoyar decisiones basadas en evidencia sobre el diseño y la mejora de los planes de estudio.</p>
+        <a href="#equipo">Conocer al equipo <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
-  </div>
+  </section>
   <div class="wrap about">
     <section id="equipo" aria-labelledby="equipo-titulo">
       <h2 id="equipo-titulo">Equipo</h2>
-      <p>Somos un equipo interdisciplinario de Chile y España que estudia cómo funcionan los programas universitarios, qué explica sus resultados y cómo podrían mejorar. En nuestros estudios de caso analizamos cómo el diseño curricular se relaciona con la experiencia formativa, la progresión estudiantil, la titulación y los costos de matrícula. Con ese trabajo buscamos aportar evidencia a la gestión universitaria y a las políticas públicas de educación superior.</p>
+      <p>Somos un equipo de investigación con colaboradores de Chile y España. Nuestros estudios examinan la evaluación, la carga académica, la progresión estudiantil y los costos de estudiar. Aportamos evidencia a la gestión universitaria y a las políticas públicas de educación superior.</p>
       <div class="team-filter" hidden>
         <label for="team-institution">Filtrar por institución</label>
         <select id="team-institution">
@@ -242,7 +284,7 @@ footer a { color: var(--mint); }
             <p>Profesor asistente de la Facultad de Ciencias de la Universidad de Tarapacá (UTA), en Arica.</p>
             <p>Es doctor en Física por la Universidad Católica del Norte (2021) y profesor de Física por la Universidad de Tarapacá. Antes de incorporarse a la UTA fue académico e investigador postdoctoral en la Universidad Católica del Norte.</p>
             <p>Su investigación se sitúa en la mecánica estadística, los sistemas complejos y la física no lineal, con trabajos sobre la dinámica y la termodinámica de sistemas con interacciones de largo alcance.</p>
-            <p>En VAC Analyticals participa en el desarrollo de la metodología desde sus primeras etapas: es coautor de los estudios sobre rediseño curricular adaptativo basado en indicadores de progresión estudiantil, sobre la relación entre indicadores de aseguramiento de la calidad y diseño curricular, y sobre métodos cuantitativos para estimar la carga de trabajo de los estudiantes.</p>
+            <p>Participa en esta línea de investigación desde sus primeras etapas y es coautor de los estudios sobre rediseño curricular adaptativo basado en indicadores de progresión estudiantil, sobre la relación entre indicadores de aseguramiento de la calidad y diseño curricular, y sobre métodos cuantitativos para estimar la carga de trabajo de los estudiantes.</p>
           </template>
         </div>
         <div class="team-card">
@@ -344,7 +386,7 @@ footer a { color: var(--mint); }
           <template>
             <p>Ingeniero informático y doctorando del Departamento de Física Aplicada I de la Universidad de Sevilla, adscrito a la Escuela Politécnica Superior.</p>
             <p>Desarrolla su tesis doctoral, «Herramientas de analítica curricular para el estudio de grados en el Espacio Europeo de Educación Superior», en el programa de doctorado Instalaciones y Sistemas para la Industria, bajo la dirección de Luisberis Velázquez Abad (UCN) y Norge Cruz Hernández (US).</p>
-            <p>Se incorporó a VAC Analyticals en 2024 para contribuir al desarrollo del servicio de información académica, una plataforma en construcción que permite comparar propuestas de rediseño curricular. Su trabajo consiste en convertir los modelos de la metodología VAC en algoritmos y herramientas interactivas que estiman el efecto de cambios en los créditos y en la secuencia de asignaturas sobre la progresión estudiantil y los costos de matrícula.</p>
+            <p>Se incorporó a VAC Analyticals en 2024 para contribuir al desarrollo del servicio de información académica, una plataforma en construcción que permite comparar propuestas de rediseño curricular. Su trabajo consiste en convertir los modelos de analítica curricular en algoritmos y herramientas interactivas que estiman el efecto de cambios en los créditos y en la secuencia de asignaturas sobre la progresión estudiantil y los costos de matrícula.</p>
           </template>
         </div>
         <div class="team-card">
@@ -359,7 +401,7 @@ footer a { color: var(--mint); }
             <p>Profesor asociado del Departamento de Física de la Universidad Católica del Norte (UCN), en Antofagasta.</p>
             <p>Es licenciado y magíster en Física Nuclear y doctor en Ciencias Físicas (2007) por el Instituto Superior de Tecnologías y Ciencias Aplicadas (InSTEC) de La Habana. Ha sido investigador principal de proyectos FONDECYT y de innovación docente en la UCN, y participa en el Núcleo de Modelación y Simulación Científica y en el Grupo de Investigación e Innovación Docente de esa universidad.</p>
             <p>Ha sido editor invitado de números especiales en las revistas <em>Chaos</em> (AIP) y <em>Entropy</em> (MDPI).</p>
-            <p>Su investigación abarca la mecánica estadística, la estadística matemática, la física computacional y las aplicaciones interdisciplinarias de la física estadística. En los últimos años ha llevado estas herramientas a la educación superior, donde desarrolla modelos estocásticos de la progresión estudiantil y la metodología de analítica curricular VAC para el rediseño de planes de estudio.</p>
+            <p>Su investigación abarca la mecánica estadística, la estadística matemática, la física computacional y las aplicaciones interdisciplinarias de la física estadística. En los últimos años ha llevado estas herramientas a la educación superior, donde desarrolla modelos estocásticos de la progresión estudiantil y analíticas curriculares para orientar el rediseño de planes de estudio.</p>
           </template>
         </div>
       </div>
@@ -381,6 +423,13 @@ footer a { color: var(--mint); }
 </main>
 <footer><div class="wrap"><a href="index.html">Volver a la portada de VAC Analyticals</a></div></footer>
 <script>
+  const siteHeader = document.querySelector('.site-header');
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty('--header-height', Math.ceil(siteHeader.getBoundingClientRect().height) + 'px');
+  };
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+
   const teamFilter = document.querySelector('.team-filter');
   const institution = document.getElementById('team-institution');
   const cards = [...document.querySelectorAll('.team-card')].map(card => ({

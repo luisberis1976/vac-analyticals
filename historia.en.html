@@ -3,35 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="First-hand accounts of teaching, curriculum management and research in higher education.">
+<meta name="description" content="Stories from teaching and research on learning and curriculum design in higher education.">
 <title>Blog | VAC Analyticals</title>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
 <link rel="stylesheet" href="blog.css">
 <link rel="stylesheet" href="banner.css?v=language-button-1">
 <link rel="alternate" hreflang="es" href="historia.html">
 <link rel="alternate" hreflang="en" href="historia.en.html">
-<script src="idioma.js" defer></script></head>
+<script src="idioma.js" defer></script><style>
+.site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
+</style>
+</head>
 <body id="inicio">
 <a class="skip" href="#contenido">Skip to content</a>
 <header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="index.en.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.en.html#que-es-vac">What is VAC?</a>
+      <a href="index.en.html#inicio">Home</a>
       <a href="index.en.html#metodologia">Analytics</a>
-      <a href="index.en.html#caso">Case studies</a>
-      <a href="index.en.html#publicaciones">Publications</a>
+      <a href="index.en.html#publicaciones">Research stories</a>
       <a href="sobre-nosotros.en.html">About us</a>
+      <a href="experiencias.en.html">Experiences</a>
       <a href="historia.en.html" aria-current="page">Blog</a>
       <a href="contacto.en.html">Contact</a>
-    <span class="site-language" role="group" aria-label="Language"><a class="language-button" href="historia.html" hreflang="es" aria-label="Change language to Spanish"><span lang="es">ES</span><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></a></span></nav>
+      <span class="site-language" role="group" aria-label="Language"><a class="language-button" href="historia.html" hreflang="es" aria-label="Change language to Spanish"><span lang="es">ES</span><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></a></span>
+    </nav>
   </div>
 </header>
 <main id="contenido">
   <div class="hero">
     <div class="wrap">
       <h1>Blog</h1>
-      <p>First-hand accounts of teaching, curriculum management and research that show how questions arise, what the data reveal and how evidence informs decisions in higher education. Sometimes with a touch of humour.</p>
+      <p>Experiences from teaching, curriculum management and research in higher education. We share where the questions come from and what the data reveal about teaching, learning and curriculum decisions.</p>
     </div>
   </div>
   <section class="wrap story-list" aria-labelledby="historias">
@@ -95,6 +99,13 @@
 </main>
 <footer><div class="wrap"><a href="index.en.html">Back to the VAC Analyticals home page</a></div></footer>
 <script>
+  const siteHeader = document.querySelector('.site-header');
+  function updateHeaderHeight() {
+    document.documentElement.style.setProperty('--header-height', Math.ceil(siteHeader.getBoundingClientRect().height) + 'px');
+  }
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+
   const legacyLinks = {
     gestion: "origen-de-vac.en.html",
     estudio: "como-estudian-los-alumnos.en.html",

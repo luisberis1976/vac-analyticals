@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Meet the VAC Analyticals team and explore its research in curriculum analytics.">
+<meta name="description" content="Meet the team and explore our interdisciplinary research on teaching, learning and curriculum design.">
 <title>About us | VAC Analyticals</title>
 <style>
 :root {
@@ -36,10 +36,7 @@ a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
 
 
 
-.hero { background: radial-gradient(ellipse at 98% 5%, #20495a, transparent 62%), var(--navy); color: white; }
-.hero .wrap { padding-block: clamp(43px, 7vw, 86px); }
-.hero p { margin-top: 16px; max-width: 58ch; color: #dce8ee; font-size: 1.1rem; }
-.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .32em; }
+.site-nav a[aria-current="page"] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); }
 .team-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-block: 22px 0; }
 .team-filter[hidden], .team-card[hidden] { display: none; }
 .team-filter label { font-weight: 680; }
@@ -169,19 +166,60 @@ a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
 }
 .about { display: grid; gap: 44px; padding-block: 44px 64px; }
 .about section > p { max-width: 74ch; margin-top: 12px; }
-.about #equipo { scroll-margin-top: 74px; }
 footer { background: var(--navy); padding-block: 20px; color: white; }
 footer a { color: var(--mint); }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 32px); }
 }
 @media (max-width: 600px) {
-  .about #equipo { scroll-margin-top: 120px; }
   .team-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 @media (max-width: 410px) {
   .team-photos { grid-template-columns: minmax(0, 1fr); }
 }
+
+.team-hero {
+  --team-image: url("imagenes/nosotros-banda.webp");
+  display: grid;
+  align-items: center;
+  min-height: clamp(345px, 32vw, 515px);
+  padding-block: clamp(48px, 6vw, 86px);
+  color: #fff;
+  background-color: #0c2031;
+  background-image:
+    linear-gradient(90deg, #0c2031f6 0%, #0c2031ed 34%, #0c2031b8 52%, #0c203126 73%, transparent 100%),
+    var(--team-image);
+  background-position: center, right center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.team-hero-copy { width: min(49%, 55ch); }
+.team-hero h1 { font-size: clamp(2.65rem, 5.5vw, 4.9rem); }
+.team-hero p { margin-top: 16px; color: #eef5f6; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.65; }
+.team-hero a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 16px;
+  color: #b6f0d4;
+  font-weight: 700;
+}
+.team-hero a:hover { color: #fff; }
+@media (max-width: 760px) {
+  .team-hero { min-height: 0; padding-block: 44px 0; background: #0c2031; }
+  .team-hero-copy { width: 100%; max-width: 57ch; }
+  .team-hero::after {
+    content: "";
+    display: block;
+    min-height: clamp(170px, 36vw, 260px);
+    background:
+      linear-gradient(180deg, #0c2031 0%, #0c20314d 28%, transparent 60%),
+      var(--team-image) right center / max(100%, 680px) auto no-repeat;
+    pointer-events: none;
+  }
+}
+
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
 <link rel="stylesheet" href="banner.css?v=language-button-1">
@@ -194,26 +232,31 @@ footer a { color: var(--mint); }
   <div class="site-header-inner">
     <a class="site-brand" href="index.en.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.en.html#que-es-vac">What is VAC?</a>
+      <a href="index.en.html#inicio">Home</a>
       <a href="index.en.html#metodologia">Analytics</a>
-      <a href="index.en.html#caso">Case studies</a>
-      <a href="index.en.html#publicaciones">Publications</a>
+      <a href="index.en.html#publicaciones">Research stories</a>
       <a href="sobre-nosotros.en.html" aria-current="page">About us</a>
+      <a href="experiencias.en.html">Experiences</a>
       <a href="historia.en.html">Blog</a>
       <a href="contacto.en.html">Contact</a>
-    <span class="site-language" role="group" aria-label="Language"><a class="language-button" href="sobre-nosotros.html" hreflang="es" aria-label="Change language to Spanish"><span lang="es">ES</span><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></a></span></nav>
+      <span class="site-language" role="group" aria-label="Language"><a class="language-button" href="sobre-nosotros.html" hreflang="es" aria-label="Change language to Spanish"><span lang="es">ES</span><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></a></span>
+    </nav>
   </div>
 </header>
 <main id="contenido">
-  <div class="hero">
+  <section class="team-hero" aria-labelledby="titulo-nosotros">
     <div class="wrap">
-      <h1>Who are we?</h1>
+      <div class="team-hero-copy">
+        <h1 id="titulo-nosotros">About us</h1>
+        <p>We study teaching and learning across disciplines and develop curriculum analytics to support evidence-informed decisions about curriculum design and improvement.</p>
+        <a href="#equipo">Meet the team <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
-  </div>
+  </section>
   <div class="wrap about">
     <section id="equipo" aria-labelledby="equipo-titulo">
       <h2 id="equipo-titulo">Team</h2>
-      <p>We are an interdisciplinary team from Chile and Spain. We study how university programmes work, what explains their outcomes and how they might improve. Our case studies examine how curriculum design relates to the learning experience, student progression, graduation and tuition costs. Through this work, we aim to inform university management and public policy in higher education.</p>
+      <p>We are a research team with collaborators from Chile and Spain. Our studies examine assessment, academic workload, student progression and the costs of studying. We contribute evidence to university management and public policy in higher education.</p>
       <div class="team-filter" hidden>
         <label for="team-institution">Filter by institution</label>
         <select id="team-institution">
@@ -240,7 +283,7 @@ footer a { color: var(--mint); }
             <p>Assistant professor in the Faculty of Sciences at Universidad de Tarapacá (UTA), in Arica.</p>
             <p>He holds a PhD in Physics from Universidad Católica del Norte (2021) and a physics teaching degree from Universidad de Tarapacá. Before joining UTA, he was a faculty member and postdoctoral researcher at Universidad Católica del Norte.</p>
             <p>His research focuses on statistical mechanics, complex systems and nonlinear physics, including the dynamics and thermodynamics of systems with long-range interactions.</p>
-            <p>He has helped develop the methodology at VAC Analyticals since its early stages. He co-authored studies on adaptive curriculum redesign using progression indicators, on the relationship between quality assurance indicators and curriculum design, and on quantitative methods for estimating student workload.</p>
+            <p>He has contributed to this line of research since its early stages and co-authored studies on adaptive curriculum redesign using progression indicators, on the relationship between quality assurance indicators and curriculum design, and on quantitative methods for estimating student workload.</p>
           </template>
         </div>
         <div class="team-card">
@@ -342,7 +385,7 @@ footer a { color: var(--mint); }
           <template>
             <p>Computer engineer and doctoral researcher in the Department of Applied Physics I at Universidad de Sevilla, based at the Higher Polytechnic School.</p>
             <p>His doctoral thesis, “Curriculum analytics tools for the study of degrees in the European Higher Education Area”, is part of the doctoral programme in Facilities and Systems for Industry. It is supervised by Luisberis Velázquez Abad (UCN) and Norge Cruz Hernández (US).</p>
-            <p>He joined VAC Analyticals in 2024 to help develop an academic information service for comparing curriculum redesign proposals. His work translates VAC models into algorithms and interactive tools that estimate how changes in credit allocations and course sequencing could affect student progression and tuition costs.</p>
+            <p>He joined VAC Analyticals in 2024 to help develop an academic information service for comparing curriculum redesign proposals. His work translates curriculum analytics models into algorithms and interactive tools that estimate how changes in credit allocations and course sequencing could affect student progression and tuition costs.</p>
           </template>
         </div>
         <div class="team-card">
@@ -357,7 +400,7 @@ footer a { color: var(--mint); }
             <p>Associate professor in the Department of Physics at Universidad Católica del Norte (UCN), in Antofagasta.</p>
             <p>He holds undergraduate and master's degrees in Nuclear Physics and a PhD in Physical Sciences (2007) from the Higher Institute of Technologies and Applied Sciences (InSTEC) in Havana. He has been principal investigator on FONDECYT and teaching innovation projects at UCN and participates in its Scientific Modelling and Simulation Centre and Teaching Research and Innovation Group.</p>
             <p>He has served as guest editor for special issues of <em>Chaos</em> (AIP) and <em>Entropy</em> (MDPI).</p>
-            <p>His research spans statistical mechanics, mathematical statistics, computational physics and interdisciplinary applications of statistical physics. In higher education, he develops stochastic models of student progression and the VAC curriculum analytics methodology for curriculum redesign.</p>
+            <p>His research spans statistical mechanics, mathematical statistics, computational physics and interdisciplinary applications of statistical physics. In higher education, he develops stochastic models of student progression and curriculum analytics to guide curriculum redesign.</p>
           </template>
         </div>
       </div>
@@ -379,6 +422,13 @@ footer a { color: var(--mint); }
 </main>
 <footer><div class="wrap"><a href="index.en.html">Back to the VAC Analyticals home page</a></div></footer>
 <script>
+  const siteHeader = document.querySelector('.site-header');
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty('--header-height', Math.ceil(siteHeader.getBoundingClientRect().height) + 'px');
+  };
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+
   const teamFilter = document.querySelector('.team-filter');
   const institution = document.getElementById('team-institution');
   const cards = [...document.querySelectorAll('.team-card')].map(card => ({

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño curricular e indicadores de calidad · INTED 2025</title>
+<meta name="description" content="Ficha de INTED 2025 sobre la relación entre la asignación de créditos, la evaluación y los indicadores de calidad en 19 grados STEM.">
+<link rel="alternate" hreflang="es" href="pub_inted2025.html">
+<link rel="alternate" hreflang="en" href="pub_inted2025.en.html">
+<style>
+:root { color-scheme: light; --ink:#14233a; --muted:#516077; --line:#dce2e9; --paper:#f8f7f3; --teal:#005b50; --c-ex:#00846f; --c-pl:#9d571e; --c-pc:#275f91; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Aptos,"Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:1050px; margin:auto; padding:clamp(12px,3vw,34px); }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.12; margin:0; }
+h1 { font-size:clamp(2rem,5.1vw,3.68rem); letter-spacing:-.035em; }
+h2 { font-size:clamp(1.48rem,3vw,2.1rem); }
+p { margin:.65em 0 0; }
+a { color:var(--teal); text-underline-offset:.2em; }
+a:focus-visible,summary:focus-visible { outline:3px solid #ba642c; outline-offset:4px; }
+.hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr); gap:clamp(18px,4vw,45px); align-items:center; padding:clamp(20px,4.3vw,48px); background:#10253a; color:white; border-radius:20px; box-shadow:0 14px 33px #14233a20; }
+.kicker { margin:0 0 11px; color:#b2dfce; font-size:.82rem; font-weight:750; letter-spacing:.04em; }
+.meta { color:#d1e0e7; font-size:.9rem; margin-top:13px; }
+.lead { max-width:52ch; color:#f1f7fa; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:21px; }
+.btn { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; font-weight:700; font-size:.89rem; text-decoration:none; border:1px solid #b7d9d0; border-radius:8px; color:#e4f5f0; }
+.btn.primary { color:#123c33; background:#cceadd; }
+.btn:hover { text-decoration:underline; }
+.feature { padding:clamp(16px,3vw,26px); color:var(--ink); background:#fffcf5; border-radius:14px; }
+.feature h2 { font-size:clamp(1.32rem,2.6vw,1.85rem); }
+.metrics { margin:12px 0 0; }
+.metric { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 9px; margin-top:8px; }
+.metric .metric-name { align-self:end; font-size:.9rem; }
+.metric .metric-value { font:1.48rem/1.2 Georgia,serif; margin:0; }
+.track { grid-column:1/-1; height:8px; border-radius:4px; background:#e1e5e5; }
+.track i { display:block; width:var(--share); height:100%; border-radius:inherit; background:var(--series); }
+.feature p { font-size:.79rem; color:var(--muted); }
+.context { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:17px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.context > div { background:white; padding:clamp(14px,2.8vw,25px); }
+.context h2 { font-size:1.24rem; }
+.context p { color:var(--muted); font-size:.93rem; }
+.figure-panel, .application, .citation { border:1px solid var(--line); border-radius:15px; margin-top:19px; background:white; padding:clamp(14px,3.2vw,32px); }
+figure { margin:0; }
+.chart { position:relative; margin-top:12px; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+figcaption, .source { color:var(--muted); font-size:.9rem; max-width:74ch; }
+.source { font-size:.8rem; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 15px; font-size:.83rem; margin:13px 0 0; padding:0; list-style:none; }
+.legend li { display:flex; align-items:center; gap:6px; }
+.sw { width:11px; height:11px; border-radius:50%; background:var(--series); }
+.sw.square { border-radius:2px; }
+.sw.diamond { border-radius:1px; transform:rotate(45deg); }
+.sw.line { width:19px; height:3px; border-radius:0; }
+.sw.reference { width:19px; height:0; border-top:2px dashed #8190a0; border-radius:0; }
+.tip { position:absolute; pointer-events:none; background:white; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px #0b172a22; padding:7px 10px; font-size:.81rem; line-height:1.3; opacity:0; max-width:100%; z-index:1; }
+.tip.on { opacity:1; }
+.axis text,.lbl { fill:var(--muted); font-size:14px; }
+.lbl-strong { fill:var(--ink); font-size:14px; font-weight:650; }
+.chart g[tabindex]:focus-visible { outline:2px solid #ba642c; outline-offset:2px; }
+details { margin-top:10px; font-size:.9rem; }
+summary { width:fit-content; cursor:pointer; color:var(--teal); font-weight:700; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; margin-top:8px; }
+th,td { padding:4px 9px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child,td:first-child { text-align:left; }
+.application { background:#eef5f1; }
+.application p,.citation p { max-width:72ch; }
+.citation h2 { font-size:1.35rem; }
+.citation p { font-size:.91rem; }
+@media(max-width:700px) {
+  .hero,.context { grid-template-columns:minmax(0,1fr); }
+  .chart svg text { font-size:19px; }
+  .chart svg .note { display:none; }
+}
+.seg { display:inline-flex; margin-top:12px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:white; }
+.seg button { min-height:34px; padding:4px 14px; border:0; border-left:1px solid var(--line); background:white; color:var(--ink); font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; }
+.seg button:first-child { border-left:0; }
+.seg button[aria-pressed="true"] { background:var(--teal); color:white; }
+.study-cover { margin:16px 0 0; }
+.study-cover img { display:block; width:100%; height:auto; border-radius:15px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">INTED 2025 · Actas del congreso</p>
+      <h1>Diseño curricular e indicadores de calidad</h1>
+      <p class="meta">L. Velázquez, B. Atenas, N. Cruz Hernández, J. C. Castro Palacio y J. A. Monsoriu · pp. 2210–2217</p>
+      <p class="lead">En el marco de Bolonia, los 19 grados de ciencias e ingeniería estudiados en la Universidad de Sevilla declaran 240 ECTS. La asignación de créditos, la secuencia de las asignaturas y las prácticas de evaluación ayudan a explicar por qué difieren la duración de los estudios y los indicadores de titulación.</p>
+      <div class="actions" aria-label="Acceso al estudio">
+        <a class="btn primary" href="https://doi.org/10.21125/inted.2025.0626" target="_blank" rel="noopener noreferrer">Leer en las actas <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="feature" aria-labelledby="hallazgo">
+      <h2 id="hallazgo">Mismos 240 ECTS, duraciones mínimas estimadas de 2,9 a 5,7 años</h2>
+      <div class="metrics">
+        <div class="metric"><span class="metric-name">Duración mínima, Bioquímica</span><strong class="metric-value">2,9 años</strong><div class="track" aria-hidden="true" style="--share:50%;--series:var(--c-pl)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Duración mínima, Ing. Química Industrial</span><strong class="metric-value">5,7 años</strong><div class="track" aria-hidden="true" style="--share:100%;--series:var(--c-pc)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Tasa de titulación, Bioquímica</span><strong class="metric-value">84 %</strong><div class="track" aria-hidden="true" style="--share:83.6%;--series:var(--c-pl)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Tasa de titulación, Ing. Civil</span><strong class="metric-value">17 %</strong><div class="track" aria-hidden="true" style="--share:16.7%;--series:var(--c-pc)"><i></i></div></div>
+      </div>
+      <p>Seis grados de ciencias y trece de ingeniería, 2015–2020. La duración mínima es la que exige el avance real de los estudiantes. Avance del estudio publicado en <i>Studies in Higher Education</i> (2026).</p>
+    </aside>
+  </header>
+
+  <figure class="study-cover"><img src="imagenes/INTED_2025_portada.webp" alt="Bolonia y 240 ECTS como punto de partida de dos recorridos con distintas evaluaciones y tiempos hasta la titulación." width="1400" height="700"></figure>
+
+  <section class="context" aria-label="Resumen ejecutivo">
+    <div><h2>Qué se estudió</h2><p>Diecinueve grados STEM con 240 ECTS y una duración teórica de cuatro años, en los que cerca del 80 % de las asignaturas vale 6 ECTS. Con datos públicos de matrícula y aprobación, se comparó lo que declara cada plan con lo que exige en la práctica.</p></div>
+    <div><h2>Qué aporta</h2><p>La dispersión de los indicadores de calidad tiene dos causas medibles: créditos mal asignados, sobre todo en los cursos de formación básica, y prácticas de evaluación distintas. Uniformar créditos no uniforma las condiciones reales de los grados.</p></div>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="brecha">
+    <h2 id="brecha">La brecha de créditos explica la titulación</h2>
+    <figure aria-labelledby="brecha">
+      <div class="seg" id="vista" role="group" aria-label="Indicador"><button type="button" data-v="comp" aria-pressed="true">Tasa de titulación</button><button type="button" data-v="dave" aria-pressed="false">Duración media</button></div>
+      <ul class="legend" aria-label="Series">
+        <li><span class="sw" style="--series:var(--c-pl)" aria-hidden="true"></span>Ciencias</li>
+        <li><span class="sw square" style="--series:var(--c-pc)" aria-hidden="true"></span>Ingenierías</li>
+        <li><span class="sw square" style="--series:transparent;border:2px solid var(--c-pc)" aria-hidden="true"></span>Caso atípico</li>
+        <li><span class="sw line" style="--series:#14233a" aria-hidden="true"></span>Tendencia</li>
+      </ul>
+      <div class="chart" id="fig1"></div>
+      <figcaption>A la izquierda, grados que declaran menos créditos de los que exige el avance real; a la derecha, grados que declaran más. Cuanto mayor el déficit, menor la titulación y más larga la permanencia. Los grados 200, 201 y 209 titulan más de lo esperado porque reciben estudiantes de grados afines que ingresan directo a los cursos terminales.</figcaption>
+      <details><summary>Ver los datos de los 19 grados</summary><div class="table-wrap"><table id="t1"><thead><tr><th scope="col">Grado</th><th scope="col">Créditos exigidos</th><th scope="col">Brecha</th><th scope="col">Duración mínima</th><th scope="col">Duración media</th><th scope="col">Titulación</th></tr></thead><tbody></tbody></table></div></details>
+      <p class="source">Brecha = 240 ECTS declarados menos los créditos que exige el avance observado. Titulación: egreso en la duración teórica más un año. Datos del Portal de Transparencia de la Universidad de Sevilla, 2015–2020; figura 2 del artículo.</p>
+    </figure>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="rigor">
+    <h2 id="rigor">Evaluar con rigor alarga el camino</h2>
+    <figure aria-labelledby="rigor">
+      <ul class="legend" aria-label="Series">
+        <li><span class="sw" style="--series:var(--c-pl)" aria-hidden="true"></span>Ciencias</li>
+        <li><span class="sw square" style="--series:var(--c-pc)" aria-hidden="true"></span>Ingenierías</li>
+        <li><span class="sw reference" aria-hidden="true"></span>Duración teórica, 4 años</li>
+      </ul>
+      <div class="chart" id="fig2"></div>
+      <figcaption>Una evaluación estándar combina varias pruebas independientes con rúbricas, y sus notas se reparten de forma normal. Las demás, como trabajos finales, seminarios o asignaturas con pocas pruebas, tienden a inflar las notas. La mayoría de las ingenierías evalúa así entre el 70 % y el 90 % de sus créditos y supera los cuatro años. Bioquímica, con solo el 25 %, obtiene la duración más corta y la titulación más alta.</figcaption>
+      <p class="source">Porcentaje de los 240 ECTS declarados que corresponde a asignaturas con evaluación estándar, según la forma de la distribución de notas. Figura 2 del artículo.</p>
+    </figure>
+  </section>
+
+  <section class="application" aria-labelledby="aplicacion">
+    <h2 id="aplicacion">Aplicación a la política universitaria</h2>
+    <p>El Real Decreto 822/2021 fija 240 ECTS para la mayoría de los grados y promueve asignaturas de 6 ECTS. Esa uniformidad afecta de forma desigual: algunos grados sobreestiman su duración y facilitan el rendimiento, mientras otros la subestiman y lo castigan. En sistemas de financiamiento público, los primeros reciben recursos que necesitan los segundos. Una tasa de titulación alta no basta como criterio de calidad: hace falta considerar también la naturaleza y el equilibrio de las evaluaciones.</p>
+  </section>
+
+  <section class="citation" aria-labelledby="citar">
+    <h2 id="citar">Cómo citar</h2>
+    <p>Velázquez, L., Atenas, B., Cruz Hernández, N., Castro Palacio, J. C. y Monsoriu, J. A. (2025). <span lang="en">Relationship between quality assurance performance indicators and curriculum design.</span> <i>INTED2025 Proceedings</i>, 2210–2217. <a href="https://doi.org/10.21125/inted.2025.0626" target="_blank" rel="noopener noreferrer">doi:10.21125/inted.2025.0626</a></p>
+  </section>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent && parent.appendChild(e);
+  return e;
+}
+const fmt = (v, d = 2) => v.toFixed(d).replace('.', ',');
+function frame(host, W, H, m, xl, yl, x0, xmax, ymax, xt, yt, xd = 1, yd = 1) {
+  host.querySelector('svg')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' frente a ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (xmax - x0) * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, fmt(t, yd)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + (m.b > 50 ? 26 : 18), 'text-anchor': 'middle' }, g, fmt(t, xd));
+  el('line', { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+function tooltip(host) { const t = document.createElement('div'); t.className = 'tip'; host.appendChild(t); return t; }
+function place(tip, host, x, y, html) {
+  tip.innerHTML = html; tip.classList.add('on');
+  const r = host.getBoundingClientRect(), s = host.querySelector('svg').viewBox.baseVal, k = r.width / s.width;
+  let left = x * k + 12, top = y * k - 40;
+  if (left + tip.offsetWidth > r.width) left = x * k - tip.offsetWidth - 12;
+  tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
+}
+
+const G = [
+ [153,'Biología','c',211.5,126.0,3.53,5.09,59.10],
+ [162,'Física','c',240.9,150.0,4.02,5.56,39.03],
+ [171,'Matemáticas','c',243.7,150.0,4.06,5.72,40.42],
+ [177,'Química','c',259.4,192.0,4.32,5.83,31.86],
+ [196,'Estadística','c',233.9,180.0,3.90,5.40,40.18],
+ [224,'Bioquímica','c',172.4,60.0,2.87,4.56,83.57],
+ [197,'Ing. Aeroespacial','i',239.7,141.5,4.00,5.85,40.34],
+ [199,'Ing. de Tecnologías de Telecomunicación','i',286.9,170.6,4.78,6.65,19.55],
+ [200,'Ing. Eléctrica','i',310.2,195.0,5.17,6.40,34.85],
+ [201,'Ing. Electrónica Industrial','i',328.6,198.0,5.48,6.85,24.50],
+ [202,'Ing. en Diseño Industrial y Desarrollo del Producto','i',271.1,183.0,4.52,5.90,21.71],
+ [203,'Ing. en Tecnologías Industriales','i',250.5,186.8,4.18,5.85,40.25],
+ [207,'Ing. Mecánica','i',252.5,198.0,4.94,6.23,32.76],
+ [208,'Ing. Química','i',292.5,205.5,4.87,6.29,19.20],
+ [209,'Ing. Química Industrial','i',343.9,180.0,5.73,6.94,34.79],
+ [221,'Ing. de la Energía','i',265.6,201.0,4.43,6.17,27.05],
+ [225,'Ing. Civil','i',301.3,210.5,5.02,6.57,16.69],
+ [227,'Ing. de Organización Industrial','i',233.0,174.8,3.88,5.41,38.02],
+ [228,'Ing. Electrónica, Robótica y Mecatrónica','i',220.3,122.3,3.67,5.41,34.45]
+].map(r => ({ id: r[0], name: r[1], t: r[2], min: r[3], std: r[4], dmin: r[5], dave: r[6], comp: r[7], gap: 240 - r[3], pstd: r[4] / 240 * 100, odd: [200, 201, 209].includes(r[0]) }));
+
+function axes(host, W, H, m, x0, x1, y0, y1, xt, yt, xl, yl, xf, yf) {
+  host.querySelector('svg')?.remove(); host.querySelector('.tip')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' frente a ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), sy = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, yf(t)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + 24, 'text-anchor': 'middle' }, g, xf(t));
+  el('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+function fitLin(pts) {
+  const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+  let sxy = 0, sxx = 0, syy = 0; pts.forEach(([x, y]) => { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2; syy += (y - my) ** 2; });
+  const b = sxy / sxx; return { a: my - b * mx, b, r: sxy / Math.sqrt(sxx * syy) };
+}
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v), 1);
+function marks(svg, sx, sy, data, X, Y, host, info, labels, hollow = true) {
+  const tip = tooltip(host), CI = css('--c-pc'), CC = css('--c-pl');
+  data.forEach(d => {
+    const x = sx(X(d)), y = sy(Y(d)), col = d.t === 'c' ? CC : CI;
+    const g = el('g', { tabindex: 0, 'aria-label': `${d.name} (${d.id}): ${info(d).replace(/<[^>]+>/g, ' ')}` }, svg);
+    el('circle', { cx: x, cy: y, r: 16, fill: 'transparent' }, g);
+    if (d.t === 'c') el('circle', { cx: x, cy: y, r: 7, fill: col, stroke: '#fff', 'stroke-width': 2 }, g);
+    else el('rect', { x: x - 6.5, y: y - 6.5, width: 13, height: 13, rx: 2, fill: d.odd && hollow ? '#fff' : col, stroke: d.odd && hollow ? col : '#fff', 'stroke-width': 2 }, g);
+    const show = () => place(tip, host, x, y, `<b>${d.name}</b> · ${d.id}<br>${info(d)}`);
+    g.addEventListener('mouseenter', show); g.addEventListener('focus', show);
+    g.addEventListener('mouseleave', () => tip.classList.remove('on')); g.addEventListener('blur', () => tip.classList.remove('on'));
+    const L = labels[d.id];
+    if (L) el('text', { x: x + L[0], y: y + L[1], 'text-anchor': L[2] || 'start', class: 'lbl' }, svg, L[3] || String(d.id));
+  });
+}
+
+// Tabla
+(() => {
+  const tb = document.querySelector('#t1 tbody');
+  G.forEach(d => tb.insertAdjacentHTML('beforeend', `<tr><td>${d.id} · ${d.name}</td><td>${fmt(d.min, 1)}</td><td>${sgn(d.gap)}</td><td>${fmt(d.dmin, 2)}</td><td>${fmt(d.dave, 2)}</td><td>${fmt(d.comp, 1)} %</td></tr>`));
+})();
+
+// Figura 1
+(() => {
+  const host = document.getElementById('fig1');
+  let v = 'comp';
+  function draw() {
+    const S = host.clientWidth < 600, W = S ? 620 : 900, H = S ? 560 : 470, m = { l: S ? 78 : 70, r: 24, t: 20, b: 64 };
+    const comp = v === 'comp';
+    const y0 = comp ? 0 : 4, y1 = comp ? 100 : 7.5;
+    const { svg, sx, sy } = axes(host, W, H, m, -110, 80, y0, y1, S ? [-100, -50, 0, 50] : [-100, -75, -50, -25, 0, 25, 50, 75], comp ? [0, 20, 40, 60, 80, 100] : [4, 5, 6, 7],
+      'Brecha de créditos (declarados − exigidos, ECTS)', comp ? 'Tasa de titulación' : 'Duración media de los estudios', t => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t), t => comp ? t + ' %' : t + ' años');
+    el('line', { x1: sx(0), x2: sx(0), y1: sy(y1), y2: sy(y0), stroke: '#8190a0', 'stroke-dasharray': '4 5' }, svg);
+    el('text', { x: sx(0) - 8, y: sy(y1) + 16, 'text-anchor': 'end', class: 'lbl' }, svg, '← faltan créditos');
+    el('text', { x: sx(0) + 8, y: sy(y1) + 16, class: 'lbl' }, svg, 'sobran créditos →');
+    const base = G.filter(d => !d.odd), xs = [];
+    for (let x = -80; x <= 70; x += 2) xs.push(x);
+    let f, path;
+    if (comp) { f = fitLin(base.map(d => [d.gap, Math.log(d.comp)])); path = xs.map(x => [x, Math.exp(f.a + f.b * x)]); }
+    else { f = fitLin(base.map(d => [d.gap, d.dave])); path = xs.map(x => [x, f.a + f.b * x]); }
+    el('path', { d: 'M' + path.map(p => sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1)).join('L'), stroke: '#14233a', 'stroke-opacity': .7, 'stroke-width': 2, fill: 'none' }, svg);
+    const labels = comp
+      ? { 224: [-12, -8, 'end', 'Bioquímica'], 153: [-12, 5, 'end', 'Biología'], 225: [0, 24, 'middle', 'Ing. Civil'], 209: [0, -14, 'middle', '209'], 200: [0, -14, 'middle', '200'], 201: [0, -14, 'middle', '201'] }
+      : { 224: [-12, 5, 'end', 'Bioquímica'], 209: [12, 5, 'start', '209'], 201: [12, 5, 'start', '201'], 225: [0, -14, 'middle', 'Ing. Civil'] };
+    marks(svg, sx, sy, G, d => d.gap, d => comp ? d.comp : d.dave, host,
+      d => `Brecha ${sgn(d.gap)} ECTS<br>Titulación ${fmt(d.comp, 1)} % · duración media ${fmt(d.dave, 1)} años${d.odd ? '<br>Caso atípico: ingreso de estudiantes externos' : ''}`, labels);
+  }
+  document.querySelectorAll('#vista button').forEach(b => b.addEventListener('click', () => {
+    v = b.dataset.v; document.querySelectorAll('#vista button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw();
+  }));
+  draw();
+  let wd = host.clientWidth; addEventListener('resize', () => { if (Math.abs(host.clientWidth - wd) > 40) { wd = host.clientWidth; draw(); } });
+})();
+
+// Figura 2
+(() => {
+  const host = document.getElementById('fig2');
+  function draw() {
+    const S = host.clientWidth < 600, W = S ? 620 : 900, H = S ? 560 : 470, m = { l: S ? 120 : 100, r: 24, t: 20, b: 64 };
+    const { svg, sx, sy } = axes(host, W, H, m, 20, 90, 2.5, 6, [20, 30, 40, 50, 60, 70, 80, 90], [2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6],
+      'Créditos con evaluación estándar (% del total)', 'Duración mínima', t => t + ' %', t => fmt(t, 1) + ' años');
+    el('line', { x1: sx(20), x2: sx(90), y1: sy(4), y2: sy(4), stroke: '#8190a0', 'stroke-width': 1.5, 'stroke-dasharray': '6 6' }, svg);
+    el('text', { x: sx(21), y: sy(4) - 8, class: 'lbl' }, svg, 'duración teórica');
+    el('rect', { x: sx(70), y: sy(6), width: sx(90) - sx(70), height: sy(2.5) - sy(6), fill: css('--c-pc'), 'fill-opacity': .06 }, svg);
+    el('text', { x: sx(80), y: sy(2.5) - 12, 'text-anchor': 'middle', class: 'lbl note' }, svg, 'mayoría de las ingenierías');
+    const f = fitLin(G.map(d => [d.pstd, Math.log(d.dmin)])), xs = [];
+    for (let x = 22; x <= 90; x += 1) xs.push(x);
+    el('path', { d: 'M' + xs.map(x => sx(x).toFixed(1) + ' ' + sy(Math.exp(f.a + f.b * x)).toFixed(1)).join('L'), stroke: '#14233a', 'stroke-opacity': .7, 'stroke-width': 2, fill: 'none' }, svg);
+    marks(svg, sx, sy, G, d => d.pstd, d => d.dmin, host,
+      d => `Evaluación estándar ${fmt(d.pstd, 0)} % de los créditos<br>Duración mínima ${fmt(d.dmin, 2)} años · titulación ${fmt(d.comp, 0)} %`,
+      { 224: [12, 18, 'start', 'Bioquímica'], 153: [0, 26, 'middle', 'Biología'], 228: [-12, 5, 'end', 'Ing. Electrónica y Robótica'], 209: [-12, 5, 'end', 'Ing. Química Industrial'] }, false);
+  }
+  draw();
+  let wd = host.clientWidth; addEventListener('resize', () => { if (Math.abs(host.clientWidth - wd) > 40) { wd = host.clientWidth; draw(); } });
+})();
+</script>
+</body>
+</html>

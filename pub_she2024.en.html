@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive curriculum redesign · SHE 2024</title>
+<meta name="description" content="Research brief on an adaptive approach to curriculum redesign based on student progression, published in Studies in Higher Education in 2024.">
+<link rel="alternate" hreflang="es" href="pub_she2024.html">
+<link rel="alternate" hreflang="en" href="pub_she2024.en.html">
+<style>
+:root { color-scheme: light; --ink:#14233a; --muted:#516077; --line:#dce2e9; --paper:#f8f7f3; --teal:#005b50; --c-ex:#00846f; --c-pl:#9d571e; --c-pc:#275f91; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Aptos,"Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:1050px; margin:auto; padding:clamp(12px,3vw,34px); }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.12; margin:0; }
+h1 { font-size:clamp(2rem,5.1vw,3.68rem); letter-spacing:-.035em; }
+h2 { font-size:clamp(1.48rem,3vw,2.1rem); }
+p { margin:.65em 0 0; }
+a { color:var(--teal); text-underline-offset:.2em; }
+a:focus-visible,summary:focus-visible { outline:3px solid #ba642c; outline-offset:4px; }
+.hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr); gap:clamp(18px,4vw,45px); align-items:center; padding:clamp(20px,4.3vw,48px); background:#10253a; color:white; border-radius:20px; box-shadow:0 14px 33px #14233a20; }
+.kicker { margin:0 0 11px; color:#b2dfce; font-size:.82rem; font-weight:750; letter-spacing:.04em; }
+.meta { color:#d1e0e7; font-size:.9rem; margin-top:13px; }
+.lead { max-width:52ch; color:#f1f7fa; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:21px; }
+.btn { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; font-weight:700; font-size:.89rem; text-decoration:none; border:1px solid #b7d9d0; border-radius:8px; color:#e4f5f0; }
+.btn.primary { color:#123c33; background:#cceadd; }
+.btn:hover { text-decoration:underline; }
+.feature { padding:clamp(16px,3vw,26px); color:var(--ink); background:#fffcf5; border-radius:14px; }
+.feature h2 { font-size:clamp(1.32rem,2.6vw,1.85rem); }
+.metrics { margin:12px 0 0; }
+.metric { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 9px; margin-top:8px; }
+.metric .metric-name { align-self:end; font-size:.9rem; }
+.metric .metric-value { font:1.48rem/1.2 Georgia,serif; margin:0; }
+.track { grid-column:1/-1; height:8px; border-radius:4px; background:#e1e5e5; }
+.track i { display:block; width:var(--share); height:100%; border-radius:inherit; background:var(--series); }
+.feature p { font-size:.79rem; color:var(--muted); }
+.context { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:17px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.context > div { background:white; padding:clamp(14px,2.8vw,25px); }
+.context h2 { font-size:1.24rem; }
+.context p { color:var(--muted); font-size:.93rem; }
+.figure-panel, .application, .citation { border:1px solid var(--line); border-radius:15px; margin-top:19px; background:white; padding:clamp(14px,3.2vw,32px); }
+figure { margin:0; }
+.chart { position:relative; margin-top:12px; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+figcaption, .source { color:var(--muted); font-size:.9rem; max-width:74ch; }
+.source { font-size:.8rem; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 15px; font-size:.83rem; margin:13px 0 0; padding:0; list-style:none; }
+.legend li { display:flex; align-items:center; gap:6px; }
+.sw { width:11px; height:11px; border-radius:50%; background:var(--series); }
+.sw.square { border-radius:2px; }
+.sw.diamond { border-radius:1px; transform:rotate(45deg); }
+.sw.line { width:19px; height:3px; border-radius:0; }
+.sw.reference { width:19px; height:0; border-top:2px dashed #8190a0; border-radius:0; }
+.tip { position:absolute; pointer-events:none; background:white; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px #0b172a22; padding:7px 10px; font-size:.81rem; line-height:1.3; opacity:0; max-width:100%; z-index:1; }
+.tip.on { opacity:1; }
+.axis text,.lbl { fill:var(--muted); font-size:14px; }
+.lbl-strong { fill:var(--ink); font-size:14px; font-weight:650; }
+.chart g[tabindex]:focus-visible { outline:2px solid #ba642c; outline-offset:2px; }
+details { margin-top:10px; font-size:.9rem; }
+summary { width:fit-content; cursor:pointer; color:var(--teal); font-weight:700; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; margin-top:8px; }
+th,td { padding:4px 9px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child,td:first-child { text-align:left; }
+.application { background:#eef5f1; }
+.application p,.citation p { max-width:72ch; }
+.citation h2 { font-size:1.35rem; }
+.citation p { font-size:.91rem; }
+@media(max-width:700px) {
+  .hero,.context { grid-template-columns:minmax(0,1fr); }
+  .chart svg text { font-size:19px; }
+  .chart svg .note { display:none; }
+}
+.seg { display:inline-flex; margin-top:12px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:white; }
+.seg button { min-height:34px; padding:4px 14px; border:0; border-left:1px solid var(--line); background:white; color:var(--ink); font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; }
+.seg button:first-child { border-left:0; }
+.seg button[aria-pressed="true"] { background:var(--teal); color:white; }
+@keyframes fluir { to { stroke-dashoffset:-44; } }
+.flowline { animation:fluir 2.4s linear infinite; }
+@media (prefers-reduced-motion:reduce) { .flowline { animation:none; } }
+.curriculum-figure { display:block; margin:12px 0; font-size:.88rem; font-weight:700; }
+.curriculum-figure img { display:block; width:100%; height:auto; border-radius:12px; margin-bottom:6px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Studies in Higher Education · 2024</p>
+      <h1>An adaptive approach to curriculum redesign</h1>
+      <p class="meta">L. Velazquez, B. Atenas and J. C. Castro-Palacio · 49(3), 410–440</p>
+      <p class="lead">How can a curriculum be redesigned around how students actually progress? Five years of data from a Physics degree show where bottlenecks form and how the evidence can guide redesign.</p>
+      <div class="actions" aria-label="Read the study">
+        <a class="btn primary" href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">Read the journal article <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.researchgate.net/publication/372570355_An_adaptive_methodology_for_curriculum_redesign_based_on_performance_indicators_of_the_student_progression" target="_blank" rel="noopener noreferrer">Preprint on ResearchGate <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="feature" aria-labelledby="hallazgo">
+      <h2 id="hallazgo">Bottlenecks form in the early semesters</h2>
+      <div class="metrics">
+        <div class="metric"><span class="metric-name">Still enrolled at the end of year two</span><strong class="metric-value">43.9%</strong><div class="track" aria-hidden="true" style="--share:43.9%;--series:var(--c-pc)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Additional credits required in the basic cycle</span><strong class="metric-value">+18%</strong><div class="track" aria-hidden="true" style="--share:18%;--series:var(--c-pl)"><i></i></div></div>
+      </div>
+      <p>Physics degree at Universidad Católica del Norte, 2015–2019. The basic cycle takes about five semesters in practice, compared with the four scheduled in the curriculum.</p>
+    </aside>
+  </header>
+
+  <section class="context" aria-label="Executive summary">
+    <div><h2>What the study examined</h2><p>Five years of final grade records across the full curriculum show how many students reach each course, how many pass, and how long they take.</p></div>
+    <div><h2>What the study contributes</h2><p>An approach to curriculum redesign that can be refined as new evidence becomes available. It can be integrated into institutional databases and is compatible with credit systems such as ECTS.</p></div>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="original-curriculum">
+    <h2 id="original-curriculum">The original curriculum and its prerequisites</h2>
+    <figure>
+      <a class="curriculum-figure" href="imagenes/SHE_2024_Figure_1_curriculum_flow_and_prerequisites.png" target="_blank" rel="noopener noreferrer">
+        <img src="imagenes/SHE_2024_Figure_1_curriculum_flow_and_prerequisites.png" width="2625" height="1400" alt="Nine semesters of the original UCN Physics curriculum, showing prerequisites and course-level progression indicators." loading="lazy">
+        <span>Enlarge figure <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption>The arrows show which courses students must pass before taking others. Each card summarises credits, student arrivals, passes, the learning rate and enrolment attempts. Adapted from Figure 1 of the article.</figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="ciclo">
+    <h2 id="ciclo">Curriculum redesign as a cycle</h2>
+    <figure aria-labelledby="ciclo">
+      <div class="chart" id="fig1"></div>
+      <figcaption>Once the curriculum is in place, the institution records student outcomes and uses them to guide the redesign. It then measures outcomes again in the next follow-up period.</figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="deficit">
+    <h2 id="deficit">Credit shortfalls early on and surpluses later</h2>
+    <figure aria-labelledby="deficit">
+      <div class="seg" id="vista" role="group" aria-label="Chart view"><button type="button" data-v="cauce" aria-pressed="true">Channel</button><button type="button" data-v="barras" aria-pressed="false">Bars</button></div>
+      <ul class="legend" aria-label="Series">
+        <li><span class="sw square" style="--series:var(--c-pl)" aria-hidden="true"></span>Credit shortfall</li>
+        <li><span class="sw square" style="--series:var(--c-ex)" aria-hidden="true"></span>Credit surplus</li>
+      </ul>
+      <div class="chart" id="fig2"></div>
+      <figcaption>Semester credits set the capacity of the channel through which students progress. The channel narrows where students need more credits than the curriculum allocates. Semesters II and IV show the largest shortfalls, at about seven credits each. In the final semesters the surplus widens the channel. The bar chart shows the difference in credits.</figcaption>
+      <details><summary>View the data by semester</summary><div class="table-wrap"><table id="t2"><thead><tr><th scope="col">Semester</th><th scope="col">Allocated</th><th scope="col">Required</th><th scope="col">Difference</th></tr></thead><tbody></tbody></table></div></details>
+      <p class="source">SCT-Chile credits per semester, including general education courses. Changes in channel width are shown at twice their scale for readability. Adapted from Figure 6 of the article.</p>
+    </figure>
+  </section>
+
+  <section class="application" aria-labelledby="aplicacion">
+    <h2 id="aplicacion">Applying the findings to redesign</h2>
+    <p>The redesign shifts credits towards semesters where progression slows and away from semesters with spare capacity. In two comparison degrees, almost every course carries 3, 6 or 9 ECTS. Those allocations do not reflect the improvement in student performance as students advance through the degree.</p>
+  </section>
+
+  <section class="citation" aria-labelledby="citar">
+    <h2 id="citar">How to cite</h2>
+    <p>Velazquez, L., Atenas, B., &amp; Castro-Palacio, J. C. (2024). <span lang="en">An adaptive methodology for curriculum redesign based on performance indicators of the student progression.</span> <i>Studies in Higher Education</i>, 49(3), 410–440. <a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">doi:10.1080/03075079.2023.2238751</a></p>
+    <p>Preprint: <a href="https://www.researchgate.net/publication/372570355_An_adaptive_methodology_for_curriculum_redesign_based_on_performance_indicators_of_the_student_progression" target="_blank" rel="noopener noreferrer">ResearchGate</a></p>
+  </section>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent && parent.appendChild(e);
+  return e;
+}
+const fmt = (v, d = 2) => v.toFixed(d);
+function frame(host, W, H, m, xl, yl, x0, xmax, ymax, xt, yt, xd = 1, yd = 1) {
+  host.querySelector('svg')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' versus ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (xmax - x0) * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, fmt(t, yd)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + (m.b > 50 ? 26 : 18), 'text-anchor': 'middle' }, g, fmt(t, xd));
+  el('line', { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+function tooltip(host) { const t = document.createElement('div'); t.className = 'tip'; host.appendChild(t); return t; }
+function place(tip, host, x, y, html) {
+  tip.innerHTML = html; tip.classList.add('on');
+  const r = host.getBoundingClientRect(), s = host.querySelector('svg').viewBox.baseVal, k = r.width / s.width;
+  let left = x * k + 12, top = y * k - 40;
+  if (left + tip.offsetWidth > r.width) left = x * k - tip.offsetWidth - 12;
+  tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
+}
+
+// Adaptive redesign cycle
+(() => {
+  const host = document.getElementById('fig1');
+  const S = host.clientWidth < 600, W = S ? 620 : 760, H = S ? 620 : 360;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Cycle of initial design, implementation, outcome recording, redesign and reimplementation' }, host);
+  const defs = el('defs', {}, svg);
+  const mk = el('marker', { id: 'arr', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+  el('path', { d: 'M0 0L10 5L0 10Z', fill: '#516077' }, mk);
+  const steps = [
+    ['1', 'Initial design', 'Starting hypothesis', css('--c-pc')],
+    ['2', 'Implementation', 'Curriculum delivered', css('--c-ex')],
+    ['3', 'Records', 'Grades and progression', css('--c-pl')],
+    ['4', 'Redesign', 'Evidence guides changes', '#14233a']
+  ];
+  const bw = S ? 250 : 190, bh = S ? 92 : 84;
+  const pos = S ? [[W / 2, 70], [W / 2 - 150, 250], [W / 2, 430], [W / 2 + 150, 250]] : [[120, H / 2], [360, 80], [600, H / 2], [360, H - 80]];
+  const box = (p, s) => {
+    const g = el('g', {}, svg), x = p[0] - bw / 2, y = p[1] - bh / 2;
+    el('rect', { x, y, width: bw, height: bh, rx: 12, fill: '#fff', stroke: s[3], 'stroke-width': 2 }, g);
+    el('circle', { cx: x + 22, cy: y + 24, r: 13, fill: s[3] }, g);
+    el('text', { x: x + 22, y: y + 29, 'text-anchor': 'middle', fill: '#fff', 'font-weight': 700, 'font-size': 14 }, g, s[0]);
+    el('text', { x: x + 44, y: y + 30, class: 'lbl-strong' }, g, s[1]);
+    el('text', { x: x + 16, y: y + 62, class: 'lbl' }, g, s[2]);
+  };
+  const arrow = d => el('path', { d, fill: 'none', stroke: '#516077', 'stroke-width': 2, 'marker-end': 'url(#arr)' }, svg);
+  if (S) {
+    arrow(`M${W / 2 - 60} ${70 + bh / 2} Q ${W / 2 - 150} 150 ${W / 2 - 150} ${250 - bh / 2 - 4}`);
+    arrow(`M${W / 2 - 150} ${250 + bh / 2} Q ${W / 2 - 150} 380 ${W / 2 - bw / 2 - 4} 430`);
+    arrow(`M${W / 2 + bw / 2} 430 Q ${W / 2 + 150} 380 ${W / 2 + 150} ${250 + bh / 2 + 4}`);
+    arrow(`M${W / 2 + 150 - 40} ${250 - bh / 2} Q ${W / 2} 170 ${W / 2 - 150 + 40} ${250 - bh / 2 - 4}`);
+    el('text', { x: W / 2, y: 185, 'text-anchor': 'middle', class: 'lbl' }, svg, 'repeat');
+  } else {
+    arrow(`M${120 + bw / 2} ${H / 2 - 10} Q 260 ${H / 2 - 40} ${360 - bw / 2 - 4} 100`);
+    arrow(`M${360 + bw / 2} 100 Q 520 110 ${600 - 20} ${H / 2 - bh / 2 - 4}`);
+    arrow(`M${600 - 20} ${H / 2 + bh / 2} Q 520 ${H - 110} ${360 + bw / 2 + 4} ${H - 100}`);
+    arrow(`M360 ${H - 80 - bh / 2} L 360 ${80 + bh / 2 + 4}`);
+    el('text', { x: 372, y: H / 2 + 5, class: 'lbl' }, svg, 'repeat');
+    el('text', { x: 520, y: 92, class: 'lbl' }, svg, 'follow-up period');
+    el('text', { x: 520, y: 110, class: 'lbl' }, svg, '(e.g. five years)');
+  }
+  steps.forEach((s, i) => box(pos[i], s));
+})();
+
+// Channel and bar charts
+(() => {
+  const D = { s: ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'], dec: [29, 30, 31, 31, 30, 31, 29, 29, 30], req: [32.5, 37.5, 35.8, 37.2, 31.5, 29.5, 25.9, 21.3, 23.5] };
+  const host = document.getElementById('fig2');
+  const tb = document.querySelector('#t2 tbody');
+  D.s.forEach((s, i) => { const d = D.req[i] - D.dec[i]; tb.insertAdjacentHTML('beforeend', `<tr><td>${s}</td><td>${D.dec[i]}</td><td>${fmt(D.req[i], 1)}</td><td>${(d > 0 ? '+' : '−') + fmt(Math.abs(d), 1)}</td></tr>`); });
+  const RED = css('--c-pl'), GRN = css('--c-ex');
+  let view = 'cauce';
+  function hover(g, tip, x, y, i) {
+    const show = () => place(tip, host, x, y, `<b>Semester ${D.s[i]}</b><br>Allocated ${D.dec[i]} · Required ${fmt(D.req[i], 1)}`);
+    g.addEventListener('mouseenter', show); g.addEventListener('focus', show);
+    g.addEventListener('mouseleave', () => tip.classList.remove('on')); g.addEventListener('blur', () => tip.classList.remove('on'));
+  }
+  function cauce() {
+    const S = host.clientWidth < 600, W = S ? 620 : 900, H = S ? 420 : 340, m = { l: 20, r: 20, t: 40, b: 70 };
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Progression channel narrows where credits fall short and widens where credits are in surplus' }, host);
+    const n = D.s.length, band = (W - m.l - m.r) / n, cx = i => m.l + band * (i + .5), cy = m.t + (H - m.t - m.b) / 2;
+    const H0 = (H - m.t - m.b) / 2 * 0.52, r = D.s.map((_, i) => 1 + 2 * (D.dec[i] / D.req[i] - 1));
+    const hAt = x => {
+      const t = (x - cx(0)) / band; if (t <= 0) return r[0]; if (t >= n - 1) return r[n - 1];
+      const i = Math.floor(t), u = t - i, p0 = r[Math.max(0, i - 1)], p1 = r[i], p2 = r[i + 1], p3 = r[Math.min(n - 1, i + 2)];
+      return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u);
+    };
+    const defs = el('defs', {}, svg), gr = el('linearGradient', { id: 'gcauce', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    D.s.forEach((_, i) => { const d = D.req[i] - D.dec[i], k = Math.min(1, Math.abs(d) / 7.7); el('stop', { offset: ((i + .5) / n).toFixed(3), 'stop-color': d > 0 ? RED : GRN, 'stop-opacity': (0.35 + 0.65 * k).toFixed(2) }, gr); });
+    const xs = []; for (let x = m.l; x <= W - m.r + .1; x += 4) xs.push(x);
+    const top = xs.map(x => [x, cy - H0 * hAt(x)]), bot = xs.map(x => [x, cy + H0 * hAt(x)]).reverse();
+    const d = 'M' + top.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'L' + bot.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
+    el('line', { x1: m.l, x2: W - m.r, y1: cy - H0, y2: cy - H0, stroke: '#8190a0', 'stroke-dasharray': '4 5' }, svg);
+    el('line', { x1: m.l, x2: W - m.r, y1: cy + H0, y2: cy + H0, stroke: '#8190a0', 'stroke-dasharray': '4 5' }, svg);
+    el('path', { d, fill: 'url(#gcauce)' }, svg);
+    el('path', { d: 'M' + top.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), fill: 'none', stroke: '#14233a', 'stroke-opacity': .55, 'stroke-width': 1.5 }, svg);
+    el('path', { d: 'M' + bot.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), fill: 'none', stroke: '#14233a', 'stroke-opacity': .55, 'stroke-width': 1.5 }, svg);
+    for (let k = 0; k < 3; k++) { const yy = cy + (k - 1) * H0 * 0.33; el('path', { d: `M${m.l + 30} ${yy}h${W - m.l - m.r - 60}`, stroke: '#fff', 'stroke-opacity': .55, 'stroke-width': 1.5, 'stroke-dasharray': '18 26', fill: 'none', class: 'flowline' }, svg); }
+    el('text', { x: m.l, y: cy - H0 - 10, class: 'lbl note' }, svg, 'planned channel width');
+    el('text', { x: m.l, y: 22, class: 'lbl-strong' }, svg, 'Entry →');
+    el('text', { x: W - m.r, y: 22, 'text-anchor': 'end', class: 'lbl-strong' }, svg, '→ Completion');
+    const tip = tooltip(host);
+    D.s.forEach((s, i) => {
+      const dd = D.req[i] - D.dec[i], x = cx(i);
+      const g = el('g', { tabindex: 0, 'aria-label': `Semester ${s}: allocated ${D.dec[i]}, required ${fmt(D.req[i], 1)}` }, svg);
+      el('rect', { x: x - band / 2, y: m.t - 10, width: band, height: H - m.t - m.b + 20, fill: 'transparent' }, g);
+      el('text', { x, y: H - m.b + 30, 'text-anchor': 'middle', class: 'lbl-strong' }, g, s);
+      el('text', { x, y: H - m.b + 50, 'text-anchor': 'middle', class: 'lbl', fill: dd > 0 ? RED : GRN }, g, (dd > 0 ? '+' : '−') + fmt(Math.abs(dd), 1));
+      hover(g, tip, x, cy - H0 * r[i], i);
+    });
+  }
+  function barras() {
+    const S = host.clientWidth < 600, W = S ? 620 : 900, H = S ? 520 : 400, m = S ? { l: 72, r: 20, t: 20, b: 66 } : { l: 58, r: 24, t: 16, b: 50 };
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Required credits minus allocated credits by semester' }, host);
+    const ymin = -9, ymax = 9, sy = v => m.t + (ymax - v) / (ymax - ymin) * (H - m.t - m.b);
+    const n = D.s.length, band = (W - m.l - m.r) / n, sx = i => m.l + band * i;
+    const g = el('g', { class: 'axis' }, svg);
+    for (const t of [-8, -4, 0, 4, 8]) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: t ? '#edf0f4' : '#8190a0' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, (t > 0 ? '+' : '') + t); }
+    el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, 'Required − allocated credits');
+    el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, g, 'Curriculum semester');
+    const tip = tooltip(host);
+    D.s.forEach((s, i) => {
+      const d = +(D.req[i] - D.dec[i]).toFixed(1), x = sx(i) + band * 0.2, w = band * 0.6;
+      const y0 = sy(0), y1 = sy(d), up = d > 0, h = Math.abs(y1 - y0), rr = Math.min(4, h);
+      const path = up ? `M${x} ${y0}V${y1 + rr}q0 ${-rr} ${rr} ${-rr}h${w - 2 * rr}q${rr} 0 ${rr} ${rr}V${y0}Z` : `M${x} ${y0}V${y1 - rr}q0 ${rr} ${rr} ${rr}h${w - 2 * rr}q${rr} 0 ${rr} ${-rr}V${y0}Z`;
+      const gg = el('g', { tabindex: 0, 'aria-label': `Semester ${s}: allocated ${D.dec[i]}, required ${fmt(D.req[i], 1)}` }, svg);
+      el('path', { d: path, fill: up ? RED : GRN }, gg);
+      el('rect', { x: sx(i), y: m.t, width: band, height: H - m.t - m.b, fill: 'transparent' }, gg);
+      el('text', { x: x + w / 2, y: up ? y1 - 8 : y1 + 18, 'text-anchor': 'middle', class: 'lbl-strong' }, gg, (up ? '+' : '−') + fmt(Math.abs(d), 1));
+      el('text', { x: x + w / 2, y: H - m.b + (S ? 26 : 20), 'text-anchor': 'middle', class: 'lbl' }, gg, s);
+      hover(gg, tip, x + w / 2, Math.min(y0, y1), i);
+    });
+  }
+  function draw() { host.replaceChildren(); (view === 'cauce' ? cauce : barras)(); }
+  document.querySelectorAll('#vista button').forEach(b => b.addEventListener('click', () => {
+    view = b.dataset.v; document.querySelectorAll('#vista button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw();
+  }));
+  draw();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>

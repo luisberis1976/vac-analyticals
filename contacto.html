@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Contacta al equipo de VAC Analyticals para consultas, estudios de caso o contribuciones al Blog.">
+<meta name="description" content="Contacto para consultas sobre analítica curricular, colaboraciones de investigación y propuestas para el blog.">
 <title>Contacto | VAC Analyticals</title>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
 <link rel="stylesheet" href="blog.css">
@@ -31,6 +31,9 @@
 <link rel="alternate" hreflang="es" href="contacto.html">
 <link rel="alternate" hreflang="en" href="contacto.en.html">
 <script src="idioma.js" defer></script>
+<style>
+.site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
+</style>
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -38,11 +41,11 @@
   <div class="site-header-inner">
     <a class="site-brand" href="index.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
     <nav class="site-nav" aria-label="Navegación principal">
-      <a href="index.html#que-es-vac">¿Qué es VAC?</a>
+      <a href="index.html#inicio">Home</a>
       <a href="index.html#metodologia">Analíticas</a>
-      <a href="index.html#caso">Experiencias</a>
       <a href="index.html#publicaciones">Publicaciones</a>
-      <a href="sobre-nosotros.html">Sobre nosotros</a>
+      <a href="sobre-nosotros.html">Nosotros</a>
+      <a href="experiencias.html">Experiencias</a>
       <a href="historia.html">Blog</a>
       <a href="contacto.html" aria-current="page">Contacto</a>
       <span class="site-language" role="group" aria-label="Idioma"><a class="language-button" href="contacto.en.html" hreflang="en" aria-label="Cambiar idioma a inglés"><span lang="es" aria-current="true">ES</span><span aria-hidden="true"> | </span><span lang="en">EN</span></a></span>
@@ -53,7 +56,7 @@
   <div class="hero">
     <div class="wrap">
       <h1>Contacto</h1>
-      <p>Escríbanos si tiene una consulta sobre analítica educativa, le interesa colaborar con el equipo o quiere compartir una experiencia en el Blog.</p>
+      <p>Escríbenos si tienes una consulta sobre analítica curricular, quieres proponer una colaboración de investigación o tienes una experiencia de docencia que compartir en el blog.</p>
     </div>
   </div>
   <div class="wrap contact-layout">
@@ -81,8 +84,8 @@
         <label for="topic">Tema</label>
         <select id="topic" name="topic" required>
           <option value="">Selecciona un tema</option>
-          <option value="metodologia">Consulta sobre analítica educativa</option>
-          <option value="caso">Proponer una colaboración</option>
+          <option value="metodologia">Consulta sobre analítica curricular</option>
+          <option value="caso">Proponer una colaboración de investigación</option>
           <option value="blog">Contribución al Blog</option>
           <option value="otro">Otro tema</option>
         </select>
@@ -108,15 +111,22 @@
 </main>
 <footer><div class="wrap"><a href="index.html">Volver a la portada de VAC Analyticals</a></div></footer>
 <script>
+  const siteHeader = document.querySelector('.site-header');
+  function updateHeaderHeight() {
+    document.documentElement.style.setProperty('--header-height', Math.ceil(siteHeader.getBoundingClientRect().height) + 'px');
+  }
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+
   const form = document.querySelector('.contact-form');
   const address = document.getElementById('contact-address').textContent.trim();
   const topic = form.elements.topic;
   const requestedTopic = new URLSearchParams(location.search).get('tema');
   const messageHint = document.getElementById('message-hint');
   const topicHints = {
-    metodologia: 'Indique el concepto, indicador o publicación que motiva su consulta.',
-    caso: 'Cuéntenos qué le gustaría explorar con el equipo y, si corresponde, desde qué institución o programa.',
-    blog: 'Comparta la idea central de su historia. Puede enviar un borrador más adelante.'
+    metodologia: 'Indica el concepto, indicador o publicación que motiva tu consulta.',
+    caso: 'Cuéntanos qué te gustaría explorar con el equipo y desde qué institución o programa, si corresponde.',
+    blog: 'Comparte la idea central de tu historia. Puedes enviar un borrador más adelante.'
   };
 
   function updateMessageHint() {
