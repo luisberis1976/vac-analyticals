@@ -3,18 +3,400 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="La docencia en línea permitió observar cómo se distribuye el tiempo de estudio y abrió una vía para estimar créditos.">
+<meta name="description" content="Una crónica sobre cómo estudiantes y profesores reparten las mismas horas entre aulas, pantallas y evaluaciones.">
 <title>¿Cómo estudian los alumnos? | VAC Analyticals</title>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
-<link rel="stylesheet" href="blog.css">
-<link rel="stylesheet" href="banner.css?v=language-button-1">
-<link rel="alternate" hreflang="es" href="como-estudian-los-alumnos.html">
+<style>:root {
+  color-scheme: light;
+  --paper: #f8f7f3;
+  --ink: #14233a;
+  --navy: #101f37;
+  --muted: #516077;
+  --teal: #005b50;
+  --mint: #b6f0d4;
+  --line: #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; line-height: 1.62; color: var(--ink); background: var(--paper); }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.08; letter-spacing: -.045em; }
+h1 { font-size: clamp(3rem, 7vw, 6.3rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+a { color: var(--teal); text-underline-offset: .23em; }
+a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip { position: fixed; inset: 8px auto auto 8px; transform: translateY(-160%); z-index: 3; padding: .6rem; background: white; }
+.skip:focus { transform: none; }
+
+.hero { background: radial-gradient(ellipse at 98% 5%, #20495a, transparent 62%), var(--navy); color: white; }
+.hero .wrap { padding-block: clamp(43px, 7vw, 86px); }
+.hero p { margin-top: 16px; max-width: 58ch; color: #dce8ee; font-size: 1.1rem; }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(25px, 6vw, 80px); padding-block: 44px 70px; }
+.contents {
+  position: sticky;
+  top: calc(var(--header-height, 78px) + 16px);
+  z-index: 1;
+  align-self: start;
+}
+.history-menu { position: relative; }
+.history-menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  background: var(--teal);
+  color: white;
+  font-weight: 730;
+  font-size: .9rem;
+  cursor: pointer;
+  list-style: none;
+}
+.history-menu summary::-webkit-details-marker { display: none; }
+.history-menu summary::after {
+  content: "";
+  width: .5em;
+  height: .5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-20%) rotate(45deg);
+}
+.history-menu[open] summary::after { transform: translateY(20%) rotate(225deg); }
+.history-menu summary:focus-visible { outline: 3px solid #ce6a31; outline-offset: 3px; }
+.history-menu nav {
+  position: absolute;
+  inset: calc(100% + 6px) auto auto 0;
+  width: 100%;
+  max-block-size: max(6rem, calc(100dvh - var(--header-height, 78px) - var(--contents-height, 44px) - 38px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d4e4df;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 10px 22px #12352a24;
+}
+.history-menu ul { list-style: none; margin: 0; padding: 5px; font-size: .88rem; }
+.history-menu a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+.history-menu a:hover, .history-menu a:focus-visible { background: #edf4f2; text-decoration: underline; }
+.history-menu a:focus-visible { outline-offset: -2px; }
+.chapter > p { margin-top: .9em; }
+.sources { font-size: .87rem; color: var(--muted); }
+.figure { margin-top: 21px; padding: 17px; background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+figcaption { margin-top: 11px; font-size: .8rem; color: var(--muted); }
+.control-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.control-comparison img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.control-comparison span { display: block; margin-top: 7px; color: var(--teal); font-size: .9rem; font-weight: 700; }
+@media (max-width: 540px) { .control-comparison { grid-template-columns: 1fr; } }
+
+.shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
+.shape { display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; padding: 9px; border-radius: 7px; font-size: .79rem; font-weight: 690; }
+.shape { background: #eef5f1; --bar: #296c57; }
+.shape:nth-child(2) { background: #fbf2dc; --bar: #90642a; }
+.shape:nth-child(3) { background: #f9edeb; --bar: #a23c31; }
+.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 3px; width: min(100%, 118px); height: 49px; border-bottom: 1px solid #798596; }
+.bars i { display: block; height: calc(var(--height) * 1%); background: var(--bar); border-radius: 2px 2px 0 0; }
+footer { background: var(--navy); padding-block: 20px; color: white; }
+footer a { color: var(--mint); }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 22px; }
+  .contents {
+    top: var(--header-height, 78px);
+    padding-block: 7px;
+    background: var(--paper);
+  }
+  .history-menu { width: min(100%, 18rem); }
+  .chapter { scroll-margin-top: var(--contents-height, 58px); }
+}
+@media (max-width: 400px) {
+  .shape { padding: 5px; }
+  .shapes { gap: 5px; }
+}
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .32em; }
+.story-list { padding-block: 36px 64px; }
+.story-list h2 { margin-bottom: 18px; }
+.story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 28px); }
+.story-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #14233a0c;
+}
+.story-cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #005b50; }
+.story-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: clamp(16px, 2.4vw, 26px);
+}
+.story-topic { color: var(--teal); font-weight: 700; font-size: .88rem; }
+.story-card h3 { margin: 0; font: 500 1.55rem/1.13 Georgia, "Times New Roman", serif; }
+.story-card h3 a { color: var(--ink); }
+.story-card-copy > p:not(.story-topic) { color: var(--muted); }
+.story-read { margin-top: auto; padding-top: 8px; font-size: .9rem; font-weight: 700; }
+.blog-contribute { margin-top: 36px; padding: clamp(20px, 3vw, 32px); border-radius: 12px; background: #edf4f2; }
+.blog-contribute h2 { margin-bottom: 10px; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.blog-contribute p { max-width: 72ch; }
+@media (max-width: 880px) {
+  .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .story-list { padding-top: 24px; }
+  .story-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.story-hero h1 { max-width: 28ch; font-size: clamp(2.25rem, 5.1vw, 4.4rem); }
+.story-hero .story-topic { margin: 0 0 9px; color: var(--mint); }
+.story-hero a { display: inline-block; color: var(--mint); margin-bottom: 16px; }
+.chapter > p:first-child { margin-top: 0; }
+.chapter { max-width: 74ch; }
+.history-menu a[aria-current="page"] { background: #edf4f2; font-weight: 700; }
+.story-next { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+.blog-notes { display: grid; gap: 10px; margin-top: 24px; }
+.story-illustration { margin: 24px 0 28px; }
+.chapter > .story-illustration:first-child { margin-top: 0; }
+.story-illustration img { display: block; width: 100%; height: auto; border-radius: 7px; }
+
+.credit-math { margin: 24px 0 28px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+.credit-math h3 { margin: 0 0 14px; font: 1.15rem/1.3 Georgia, serif; color: var(--ink); }
+.cm-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.cm-step { position: relative; padding: 14px 12px; border-radius: 9px; background: #eef5f2; text-align: center; }
+.cm-step:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; }
+.cm-op { display: block; color: var(--muted); font-size: .82rem; }
+.cm-val { display: block; margin: 4px 0 2px; color: var(--teal); font: 700 1.55rem/1.1 Georgia, serif; }
+.cm-unit { display: block; color: var(--ink); font-size: .86rem; }
+.cm-step.last { background: var(--teal); }
+.cm-step.last .cm-op, .cm-step.last .cm-unit { color: #dce8ee; }
+.cm-step.last .cm-val { color: #fff; }
+.cm-day { margin-top: 22px; }
+.cm-day p { margin: 0 0 8px; color: var(--muted); font-size: .88rem; }
+.cm-bar { display: flex; height: 44px; border-radius: 8px; overflow: hidden; gap: 2px; background: #fff; }
+.cm-bar span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: .8rem; font-weight: 650; white-space: nowrap; overflow: hidden; }
+.cm-sleep { flex: 8; background: #8a94a3; }
+.cm-study { flex: 10; background: var(--teal); }
+.cm-rest { flex: 6; background: #b6c1cc; color: var(--ink) !important; }
+
+.cm-axis { display: flex; justify-content: space-between; margin-top: 4px; color: var(--muted); font-size: .75rem; }
+.credit-math figcaption { margin-top: 14px; }
+.cm-legend { display: none; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--ink); font-size: .8rem; }
+.cm-legend i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
+@media (max-width: 700px) {
+  .cm-steps { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cm-step:not(:last-child)::after { display: none; }
+  .cm-bar span { font-size: 0; }
+  .cm-legend { display: flex; }
+}
+.story-hero-illustrated {
+  position: relative;
+  isolation: isolate;
+  background: var(--navy);
+}
+.story-hero-illustrated::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(66%, 1160px);
+  background-image:
+    linear-gradient(90deg, #101f37 0%, #101f37e8 16%, #101f3766 43%, #101f370d 76%),
+    url("imagenes/blog-como-estudian-hora-marginal.webp");
+  background-position: center, 55% 18%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.story-hero-illustrated .wrap { padding-block: clamp(3rem, 5vw, 5.2rem); }
+.story-hero-illustrated h1 { max-width: min(13ch, 54%); }
+.story-hero-illustrated .story-deck { max-width: 48%; }
+@media (max-width: 820px) {
+  .story-hero-illustrated::before {
+    inset: auto 0 0;
+    width: 100%;
+    height: clamp(10.75rem, 49vw, 18rem);
+    background-image:
+      linear-gradient(180deg, #101f37 0%, #101f3755 21%, #101f3705 60%),
+      url("imagenes/blog-como-estudian-hora-marginal.webp");
+    background-position: center, 50% 54%;
+  }
+  .story-hero-illustrated .wrap {
+    padding-top: 2rem;
+    padding-bottom: calc(clamp(10.75rem, 49vw, 18rem) + .9rem);
+  }
+  .story-hero-illustrated h1 { max-width: 24ch; }
+  .story-hero-illustrated .story-deck { max-width: 44ch; }
+}
+
+
+.cm-day .cm-pending { margin: .65rem 0 0; color: #8b4624; font-weight: 700; }
+</style><style>html {
+  scroll-padding-top: calc(var(--header-height, 78px) + 16px);
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f8f7f3;
+  color: #14233a;
+  box-shadow: 0 1px 0 #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+}
+.site-header-inner {
+  width: min(1180px, calc(100% - 64px));
+  min-height: 78px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-block: 12px;
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.12rem;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.site-mark {
+  inline-size: 36px;
+  block-size: 36px;
+  flex: none;
+  border-radius: 8px;
+  background-color: #005b50;
+  background-image: url("data:image/webp;base64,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");
+  background-position: center;
+  background-size: cover;
+}
+.site-mark i { display: none; }
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 25px;
+  font-size: .91rem;
+  font-weight: 650;
+}
+.site-header a { color: inherit; text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus-visible { text-decoration: underline; }
+@media (max-width: 680px) {
+  .site-header-inner {
+    width: calc(100% - 32px);
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .site-nav { gap: 8px 18px; font-size: .87rem; }
+}
+
+.site-language {
+  display: inline-flex;
+  flex: none;
+}
+.site-language .language-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 86px;
+  padding: 3px 8px;
+  border: 1px solid var(--language-border, #36665d);
+  border-radius: 8px;
+  background: #fff;
+  color: #004e45;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-language .language-button:hover,
+.site-language .language-button:focus-visible {
+  background: #e2eee9;
+  text-decoration: none;
+}
+.site-language .language-button:focus-visible {
+  outline: 2px solid #005b50;
+  outline-offset: 2px;
+}
+.site-language .language-button [aria-current] {
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: #005b50;
+  color: #fff;
+}
+</style><link rel="alternate" hreflang="es" href="como-estudian-los-alumnos.html">
 <link rel="alternate" hreflang="en" href="como-estudian-los-alumnos.en.html">
-<script src="idioma.js" defer></script>
+<script defer>(() => {
+  const key = 'vac-analyticals-language';
+  const switcher = document.querySelector('.site-language');
+  const alternative = switcher?.querySelector('a[hreflang]');
+  if (!alternative) return;
+
+  const current = new URL(location.href);
+  function alternativeURL() {
+    const target = new URL(alternative.href);
+    target.search = location.search;
+    target.hash = location.hash;
+    return target.href;
+  }
+  try {
+    if (current.pathname.endsWith('/') && localStorage.getItem(key) === 'en') {
+      location.replace(alternativeURL());
+      return;
+    }
+  } catch {
+    // The language links also work when browser storage is blocked.
+  }
+
+  function keepLocation() {
+    alternative.href = alternativeURL();
+  }
+  keepLocation();
+  window.addEventListener('hashchange', keepLocation);
+  alternative.addEventListener('click', () => {
+    keepLocation();
+    try {
+      localStorage.setItem(key, alternative.hreflang);
+    } catch {
+      // The href still opens the requested language.
+    }
+  });
+})();
+</script>
 <style>
 .site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
 </style>
-</head>
+<style>
+.story-hero .story-deck { margin-top: .75rem; font: 1.25rem/1.4 Georgia, serif; }
+.chapter h2 { margin-top: 1.55em; font-size: clamp(1.68rem, 3.2vw, 2.52rem); }
+.chapter h2:first-child { margin-top: 0; }
+.story-evidence .chart-trigger { width: 100%; padding: 0; border: 0; background: transparent; display: block; cursor: zoom-in; }
+.chart-trigger img { display: block; width: 100%; height: auto; }
+.story-cierre { font: 500 1.25rem/1.5 Georgia, serif; color: var(--teal); }
+.story-references { padding-top: 1rem; border-top: 1px solid var(--line); }
+.story-chart-dialog { border: 0; border-radius: 12px; width: min(95vw, 1260px); max-width: none; padding: .8rem; }
+.story-chart-dialog::backdrop { background: #101f37d9; }
+.story-chart-dialog form { text-align: right; margin-bottom: .5rem; }
+.story-chart-dialog button { font: inherit; border: 0; border-radius: 7px; padding: .2rem .75rem; background: var(--teal); color: white; cursor: pointer; }
+.story-chart-dialog .chart-pan { overflow: auto; max-height: 82vh; }
+.story-chart-dialog img { display: block; width: 100%; min-width: 710px; height: auto; }
+</style></head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
@@ -33,12 +415,12 @@
   </div>
 </header>
 <main id="contenido">
-  <div class="hero story-hero">
+  <div class="hero story-hero story-hero-illustrated">
     <div class="wrap">
-      <a href="historia.html">Volver al Blog</a>
-      <p class="story-topic">Aprendizaje y carga académica</p>
+      <a href="historia.html">Volver al blog</a>
+      <p class="story-topic">Aprendizaje y carga académica · <time datetime="2026-12-20">20 de diciembre de 2026</time></p>
       <h1>¿Cómo estudian los alumnos?</h1>
-    </div>
+    <p class="story-deck">El tiempo como moneda de cambio</p></div>
   </div>
   <div class="wrap layout">
     <aside class="contents">
@@ -55,12 +437,40 @@
         </nav>
       </details>
     </aside>
-    <article class="chapter">
-      <p>Para investigar cómo distribuían su tiempo de estudio los estudiantes, se sumaron Boris Atenas, exestudiante de posgrado de la Universidad Católica del Norte (UCN) y académico de la Universidad de Tarapacá (UTA), y Juan Carlos Castro Palacio, profesor titular de la Universitat Politècnica de València (UPV). El trabajo del equipo dio lugar a dos artículos en <cite>Chaos</cite> y al estudio de rediseño de Física UCN.</p>
-        <p>La pandemia de COVID-19 y el paso a la docencia en línea permitieron al equipo observar con más detalle cómo los estudiantes distribuían su tiempo. En el curso estudiado, la dedicación se concentraba en ciertos días y tendía a subir cerca de las evaluaciones. Los registros mostraban patrones del tipo Zipf o Pareto: unos pocos días concentraban mucha actividad y muchos días registraban poca. El equipo interpretó esos patrones a partir de cómo las personas distribuyen su tiempo y responden a incentivos.</p>
-        <p>Hacer el mismo seguimiento en todas las asignaturas de una carrera exigía registros de actividad difíciles de reunir. El equipo volvió a los datos que las universidades guardan habitualmente, como las calificaciones y los intentos de aprobación. Los modelos de agentes reprodujeron regularidades observadas en los datos. Al reunir ambas piezas, el equipo propuso una forma de redistribuir los créditos a partir de la tasa de aprendizaje del grupo.</p>
-        <p class="sources"><a href="https://fisica.ucn.cl/luisberis-velazquez/" target="_blank" rel="noopener noreferrer">Proyecto 040/2021 de la Dirección General de Pregrado (DGPRE) de la UCN</a> · <a href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer"><cite>Chaos</cite> 2022, estudio empírico</a> · <a href="https://doi.org/10.1063/5.0104307" target="_blank" rel="noopener noreferrer"><cite>Chaos</cite> 2022, modelos de agentes</a></p>
-      <nav class="story-next" aria-label="Continuar leyendo">
+    <article class="chapter" data-story-id="2026122002"><figure class="figure story-illustration">
+  <img src="imagenes/blog-como-estudian.webp" width="1536" height="1024" alt="Agenda semanal con cinco asignaturas que ocupan los siete días, de lunes a domingo; un estudiante con una taza cabe apenas en un rincón.">
+  <figcaption>Cinco asignaturas, siete días y un rincón para vivir.</figcaption>
+</figure><h2>La semana que el plan daba por hecha</h2><p>El plan de estudios daba por averiguado un detalle menor. Los estudiantes disponían de la semana. Los créditos, SCT-Chile o ECTS, repartían sus horas entre clases, laboratorios, lecturas, tareas y ese tiempo en que se supone que uno se sienta, abre el cuaderno y entiende por su cuenta lo que en la pizarra parecía tan claro.</p><p>Treinta ECTS, a razón de 25 a 30 horas por crédito y en un semestre de 17 semanas, dan entre 44 y 53 horas semanales. En cinco días, son unas nueve a once horas de estudio al día, contando las clases. Eso es dedicación a tiempo completo. Para vivir, quedaban los huecos del horario. El sábado también acababa en el horario, aunque nadie lo hubiera anotado.</p><figure class="credit-math" aria-labelledby="cm-title">
+  <h3 id="cm-title">La cuenta que el plan da por hecha</h3>
+  <div class="cm-steps">
+    <div class="cm-step"><span class="cm-op">Un semestre</span><span class="cm-val">30</span><span class="cm-unit">ECTS</span></div>
+    <div class="cm-step"><span class="cm-op">× 25 a 30 h por crédito</span><span class="cm-val">750–900</span><span class="cm-unit">horas</span></div>
+    <div class="cm-step"><span class="cm-op">÷ 17 semanas</span><span class="cm-val">44–53</span><span class="cm-unit">horas por semana</span></div>
+    <div class="cm-step last"><span class="cm-op">÷ 5 días hábiles</span><span class="cm-val">9–11</span><span class="cm-unit">horas por día</span></div>
+  </div>
+  <div class="cm-day">
+    <p>Un día hábil de 24 horas, si todo cabe</p>
+    <div class="cm-bar" role="img" aria-label="Día de 24 horas: 8 horas de sueño, 10 de clases y estudio y 6 para comer, viajar y hacer trámites.">
+      <span class="cm-sleep">Dormir · 8 h</span><span class="cm-study">Clases y estudio · 10 h</span><span class="cm-rest">Comer y viajar · 6 h</span></div>
+    <div class="cm-axis"><span>0 h</span><span>12 h</span><span>24 h</span></div>
+    <ul class="cm-legend"><li><i style="background:#8a94a3"></i>Dormir · 8 h</li><li><i style="background:var(--teal)"></i>Clases y estudio · 10 h</li><li><i style="background:#b6c1cc"></i>Comer, viajar, trámites · 6 h</li></ul>
+  <p class="cm-pending">Vivir · pendiente</p></div>
+  <figcaption>El reparto de las 24 horas es ilustrativo.</figcaption>
+</figure><p>Para saber cuánto se estudiaba de verdad, había que preguntar. La encuesta de satisfacción docente podía decir si la clase gustaba. Seguía pendiente averiguar cuánto tiempo había tomado preparar el laboratorio o resolver la guía. Había que preguntar por más de cuarenta asignaturas, procesar las respuestas y volver a hacerlo al año siguiente. <strong>Y a quienes habían abandonado, justo los que podían tener más que contar sobre la carga, ¿quién les mandaba la encuesta?</strong></p><h2>¿Hay alguien ahí?</h2><p>En Chile vino el estallido social de octubre de 2019 y, al semestre siguiente, la pandemia. De un día para otro hubo que rehacer las clases para darlas en línea. Era la época en que «subir un video» parecía una tarea. Primero había que escribir un guion, grabar, editar, descubrir por qué el micrófono había quedado apagado y grabar de nuevo. Todavía no había un asistente de IA al que pedirle el guion. Entre medio estaban las clases de los hijos, los pañales y la extraordinaria posibilidad de salir a dar una vuelta, suspendida hasta nuevo aviso.</p><p>—¿Me escuchan? ¿Hay alguien ahí?</p><figure class="figure story-illustration">
+  <img src="imagenes/blog-como-estudian-videollamada.webp" width="1536" height="1024" loading="lazy" alt="Videollamada con una veintena de cámaras apagadas; solo el profesor, con un café, explica un plano inclinado, rodeado de pañales, un biberón, un micrófono y dibujos infantiles.">
+  <figcaption>Veinte cámaras apagadas, un plano inclinado y la guardería en la misma mesa.</figcaption>
+</figure><p>En la pantalla, las cámaras apagadas dejaban tiempo para considerar ambas preguntas. Las plataformas, en cambio, sí respondían. Después venía el examen. En física, interesa ver cómo se llega a una solución. Se podía redactar otro problema, preparar versiones en paralelo o aceptar que los estudiantes hablarían entre ellos y diseñar una evaluación que hiciera de esa colaboración parte del trabajo. En Mecánica Newtoniana se llegó a evaluar en grupo el último módulo. A esa altura, el profesor ya había sido guionista, editor de video y soporte técnico de Zoom. Ahora volvía a ser profesor de física.</p><h2>La plataforma llevaba la cuenta</h2><figure class="figure story-illustration">
+  <img src="imagenes/blog-como-estudian-registros.webp" width="1536" height="1024" loading="lazy" alt="Un contable con cabeza de pantalla, visera y corbatín anota cada reproducción de video en un libro mayor; por la ventana, casas de noche con estudiantes frente a sus portátiles.">
+  <figcaption>Nadie lo había contratado, pero llevaba la contabilidad de cada reproducción.</figcaption>
+</figure><p>Antes de pensar en instalar un sistema para vigilar el estudio, ocurrió algo más prosaico. Las clases habían pasado a Zoom, los materiales se compartían en Moodle y los videos quedaban en YouTube. Al intentar sostener el semestre, se habían generado registros de asistencia y uso de materiales. De lo que ocurría fuera de la pantalla todavía se sabía poco. Ahora se podía reconstruir con cierto detalle cuándo y dónde se concentraba la actividad observada.</p><p>Así nació el <a href="https://drive.google.com/file/d/1IITrPej6oe8iJMGEfqt4eukW-Glu8AB6/view" target="_blank" rel="noopener noreferrer">proyecto DGPRE. N° 040/2021</a>, «<cite>¿Qué hacen nuestros estudiantes? Reconstruyendo la carga académica en modalidad no-presencial a partir de los registros de actividad en plataformas digitales</cite>». El proyecto abarcó Mecánica Newtoniana y Física II. El artículo empírico publicado en <a href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer">Chaos en 2022</a> reconstruyó el segundo semestre de 2020 de Mecánica Newtoniana a partir de los registros de las plataformas.</p><h2>La hora marginal</h2><p>Las vistas de las videoclases se concentraron en pocos días. <strong>En 22 días se reunió la mitad de las vistas del semestre.</strong> El artículo encontró, además, un patrón aproximado de <a href="https://es.wikipedia.org/wiki/Ley_de_Zipf" target="_blank" rel="noopener noreferrer" aria-label="Ley de Zipf">Zipf</a> o <a href="https://es.wikipedia.org/wiki/Distribuci%C3%B3n_de_Pareto" target="_blank" rel="noopener noreferrer" aria-label="Distribución de Pareto">Pareto</a> en las impresiones diarias, es decir, en las veces que YouTube mostró las miniaturas de los videos. Los días de mayor actividad tendían a aparecer cerca de las evaluaciones.</p><figure class="figure story-evidence">
+  <button type="button" class="chart-trigger" aria-haspopup="dialog" aria-label="Ampliar gráfico de vistas diarias">
+    <img src="imagenes/blog-como-estudian-vistas.png" width="1800" height="760" alt="Vistas diarias de las videoclases. Las barras verdes señalan 22 días que reúnen la mitad de las vistas.">
+  </button>
+  <figcaption>Vistas diarias de las videoclases de Mecánica Newtoniana, segundo semestre de 2020. Datos agregados del curso en YouTube Studio. En verde, los 22 días que reúnen la mitad de las vistas. <a href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer">El artículo presenta el calendario de las evaluaciones junto a la serie de impresiones.</a></figcaption>
+</figure><p>La semana 13 dio una pista. La asistencia a las clases en línea se mantuvo regular, pero bajó la consulta de videos. El equipo sugirió que los estudiantes podían estar preparando una evaluación de otra asignatura. El calendario de Mecánica Newtoniana seguía en pie. La semana de los estudiantes se repartía entre varios cursos.</p><p>Con tres pruebas encima, una hora más rinde distinto en cada asignatura. El estudiante decide dónde le conviene ponerla. El profesor hace su propia cuenta. Puede grabar otra explicación, preparar una versión distinta del examen, corregir o dormir. Ambos responden a los incentivos y pagan con la misma moneda. Y la próxima hora que uno dedica a algo es una hora que ya no puede dedicar a otra cosa.</p><p>Cada profesor decide qué evaluar, cuándo y cuánto vale. Los estudiantes ajustan su dedicación a esas decisiones. Los profesores, a su vez, vuelven a ajustar materiales, plazos o evaluaciones según lo que ven en el curso. En ese ida y vuelta se forma el ritmo de estudio. Nadie había programado los picos del semestre en conjunto. Bastaba con que cada cual organizara su parte y que todos tuvieran la misma semana.</p><p>Ni siquiera el jefe de programa, si encontrara el volante, manejaría sin parar. En un viaje largo, hasta quien tiene prisa para a comer, descansa y vuelve al volante. El semestre también se hace por tramos. La dificultad empieza cuando tres cursos cuentan con que el tramo urgente es el suyo.</p><figure class="figure story-illustration">
+  <img src="imagenes/blog-como-estudian-remate.webp" width="1536" height="1024" loading="lazy" alt="Un estudiante maneja asustado mientras tres profesores, cada uno con su mapa, le señalan rutas distintas; en el tablero, el indicador de combustible es un calendario semanal casi vacío.">
+  <figcaption>Tres mapas, tres rutas urgentes y un tanque que marca la misma semana.</figcaption>
+</figure><p class="story-cierre">Cada profesor tenía su calendario. El estudiante tenía una sola semana.</p><p class="sources story-references"><a href="https://sct-chile.consejoderectores.cl/documentos_WEB/Sistema_de_creditos_transferibles/documentos_generales/1.Guia_Practica_SCT_Chile.pdf#page=12" target="_blank" rel="noopener noreferrer">Sistema de Créditos Transferibles SCT-Chile</a>   ·   <a href="https://op.europa.eu/en/publication-detail/-/publication/da7467e6-8450-11e5-b8b7-01aa75ed71a1" target="_blank" rel="noopener noreferrer">Guía ECTS</a>   ·   <a href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer">Chaos 2022a · Velázquez, Atenas y Castro Palacio</a></p><nav class="story-next" aria-label="Continuar leyendo">
         <a href="historia.html">Todas las historias</a>
         <a href="del-curso-al-plan.html" rel="next">Siguiente historia · Del curso al plan de estudios</a>
       </nav>
@@ -74,5 +484,21 @@
   updateHeader();
   if ('ResizeObserver' in window) new ResizeObserver(updateHeader).observe(header);
 </script>
-</body>
+<dialog class="story-chart-dialog" aria-label="Gráfico de vistas ampliado">
+  <form method="dialog"><button autofocus>Cerrar</button></form>
+  <div class="chart-pan" tabindex="0"><img alt=""></div>
+</dialog><script>
+const chartTrigger = document.querySelector('.chart-trigger');
+const chartDialog = document.querySelector('.story-chart-dialog');
+const enlargedChart = chartDialog.querySelector('img');
+chartTrigger.addEventListener('click', () => {
+  const chart = chartTrigger.querySelector('img');
+  enlargedChart.src = chart.src;
+  enlargedChart.alt = chart.alt;
+  chartDialog.showModal();
+});
+chartDialog.addEventListener('click', event => {
+  if (event.target === chartDialog) chartDialog.close();
+});
+</script></body>
 </html>
