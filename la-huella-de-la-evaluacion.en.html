@@ -163,6 +163,21 @@ footer a { color: var(--mint); }
 .story-hero h1 { max-width: 28ch; font-size: clamp(2.25rem, 5.1vw, 4.4rem); }
 .story-hero .story-topic { margin: 0 0 9px; color: var(--mint); }
 .story-hero a { display: inline-block; color: var(--mint); margin-bottom: 16px; }
+
+.story-hero .story-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.story-hero-visual { margin: 0; min-width: 0; }
+.story-hero-visual .story-graphic-trigger { display: block; margin-bottom: 0; }
+.story-hero-visual .story-graphic-trigger:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+.story-hero .story-hero-visual figcaption { color: #dce8ee; }
+@media (max-width: 700px) {
+  .story-hero .story-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
 .chapter > p:first-child { margin-top: 0; }
 .chapter { max-width: 74ch; }
 .history-menu a[aria-current="page"] { background: #edf4f2; font-weight: 700; }
@@ -319,11 +334,14 @@ footer a { color: var(--mint); }
 </header>
 <main id="contenido">
   <div class="hero story-hero">
-    <div class="wrap">
-      <a href="historia.en.html">Back to the blog</a>
-      <p class="story-topic">Assessment practices · <time datetime="2026-12-22">22 December 2026</time></p>
-      <h1>What grades reveal about assessment</h1>
-    <p class="story-deck">From Antofagasta to Seville, grades preserve a record of how students were assessed.</p>
+    <div class="wrap story-hero-grid">
+      <div>
+        <a href="historia.en.html">Back to the blog</a>
+        <p class="story-topic">Assessment practices · <time datetime="2026-12-22">22 December 2026</time></p>
+        <h1>What grades reveal about assessment</h1>
+        <p class="story-deck">From Antofagasta to Seville, grades preserve a record of how students were assessed.</p>
+      </div>
+      <figure class="story-hero-visual story-illustration story-graphic"><a href="imagenes/blog-la-huella-curva.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the illustration"><img src="imagenes/blog-la-huella-curva.webp" width="1536" height="1024" decoding="async" alt="Boris and Velázquez look at a monitor in Antofagasta. One points to the flat part of the curve."><span class="story-graphic-enlarge">Enlarge the illustration</span></a><figcaption>Boris and Velázquez follow the stretch where the curve goes flat. Illustration of the opening scene.</figcaption></figure>
     </div>
   </div>
   <div class="wrap layout">
@@ -340,7 +358,7 @@ footer a { color: var(--mint); }
       <p>Boris studies the graph. Velázquez traces the pass mark with his finger. On one side, the curve follows part of a normal distribution. On the other, its shape changes. Right at 4.0, the graph keeps moving while the grade stays put.</p>
       <p class="story-dialogue">“That’s a statistical regularity.”</p>
       <p>The strange thing is that the remark applies on both sides of the graph, though the explanation changes once you cross the line.</p>
-      <figure class="figure story-illustration story-graphic"><a href="imagenes/blog-la-huella-curva.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the illustration"><img src="imagenes/blog-la-huella-curva.webp" width="1536" height="1024" decoding="async" alt="Boris and Velázquez look at a monitor in Antofagasta. One points to the flat part of the curve."><span class="story-graphic-enlarge">Enlarge the illustration</span></a><figcaption>Boris and Velázquez follow the stretch where the curve goes flat. Illustration of the opening scene.</figcaption></figure>
+      
       <h2>Twenty and ten</h2>
       <p>It began with Newtonian Mechanics. Twenty students would turn up one semester and ten the next. With so few grades, a histogram looked like a comb with broken teeth. Change the width of the bars and the comb would look different.</p>
       <p>They knew another way to look at the data from earlier work. They ordered the grades from lowest to highest and counted the share of students who had earned each grade or less. In their graphs, the grade went on the vertical axis and the cumulative share on the horizontal. When several students earned the same grade, the curve moved to the right without rising. That was how a plateau appeared.</p>
