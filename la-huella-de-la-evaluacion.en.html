@@ -3,16 +3,302 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Distributions of passing grades offer clues to how students are assessed in a course.">
+<meta name="description" content="From Antofagasta to Seville, grades preserve a record of how students were assessed.">
 <title>What grades reveal about assessment | VAC Analyticals</title>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
-<link rel="stylesheet" href="blog.css">
-<link rel="stylesheet" href="banner.css?v=language-button-1">
-<link rel="alternate" hreflang="es" href="la-huella-de-la-evaluacion.html">
-<link rel="alternate" hreflang="en" href="la-huella-de-la-evaluacion.en.html">
-<script src="idioma.js" defer></script><style>
+<style>:root {
+  color-scheme: light;
+  --paper: #f8f7f3;
+  --ink: #14233a;
+  --navy: #101f37;
+  --muted: #516077;
+  --teal: #005b50;
+  --mint: #b6f0d4;
+  --line: #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; line-height: 1.62; color: var(--ink); background: var(--paper); }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.08; letter-spacing: -.045em; }
+h1 { font-size: clamp(3rem, 7vw, 6.3rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+a { color: var(--teal); text-underline-offset: .23em; }
+a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip { position: fixed; inset: 8px auto auto 8px; transform: translateY(-160%); z-index: 3; padding: .6rem; background: white; }
+.skip:focus { transform: none; }
+
+.hero { background: radial-gradient(ellipse at 98% 5%, #20495a, transparent 62%), var(--navy); color: white; }
+.hero .wrap { padding-block: clamp(43px, 7vw, 86px); }
+.hero p { margin-top: 16px; max-width: 58ch; color: #dce8ee; font-size: 1.1rem; }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(25px, 6vw, 80px); padding-block: 44px 70px; }
+.contents {
+  position: sticky;
+  top: calc(var(--header-height, 78px) + 16px);
+  z-index: 1;
+  align-self: start;
+}
+.history-menu { position: relative; }
+.history-menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  background: var(--teal);
+  color: white;
+  font-weight: 730;
+  font-size: .9rem;
+  cursor: pointer;
+  list-style: none;
+}
+.history-menu summary::-webkit-details-marker { display: none; }
+.history-menu summary::after {
+  content: "";
+  width: .5em;
+  height: .5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-20%) rotate(45deg);
+}
+.history-menu[open] summary::after { transform: translateY(20%) rotate(225deg); }
+.history-menu summary:focus-visible { outline: 3px solid #ce6a31; outline-offset: 3px; }
+.history-menu nav {
+  position: absolute;
+  inset: calc(100% + 6px) auto auto 0;
+  width: 100%;
+  max-block-size: max(6rem, calc(100dvh - var(--header-height, 78px) - var(--contents-height, 44px) - 38px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d4e4df;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 10px 22px #12352a24;
+}
+.history-menu ul { list-style: none; margin: 0; padding: 5px; font-size: .88rem; }
+.history-menu a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+.history-menu a:hover, .history-menu a:focus-visible { background: #edf4f2; text-decoration: underline; }
+.history-menu a:focus-visible { outline-offset: -2px; }
+.chapter > p { margin-top: .9em; }
+.sources { font-size: .87rem; color: var(--muted); }
+.figure { margin-top: 21px; padding: 17px; background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+figcaption { margin-top: 11px; font-size: .8rem; color: var(--muted); }
+.control-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.control-comparison img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.control-comparison span { display: block; margin-top: 7px; color: var(--teal); font-size: .9rem; font-weight: 700; }
+@media (max-width: 540px) { .control-comparison { grid-template-columns: 1fr; } }
+
+.shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
+.shape { display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; padding: 9px; border-radius: 7px; font-size: .79rem; font-weight: 690; }
+.shape { background: #eef5f1; --bar: #296c57; }
+.shape:nth-child(2) { background: #fbf2dc; --bar: #90642a; }
+.shape:nth-child(3) { background: #f9edeb; --bar: #a23c31; }
+.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 3px; width: min(100%, 118px); height: 49px; border-bottom: 1px solid #798596; }
+.bars i { display: block; height: calc(var(--height) * 1%); background: var(--bar); border-radius: 2px 2px 0 0; }
+footer { background: var(--navy); padding-block: 20px; color: white; }
+footer a { color: var(--mint); }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 22px; }
+  .contents {
+    top: var(--header-height, 78px);
+    padding-block: 7px;
+    background: var(--paper);
+  }
+  .history-menu { width: min(100%, 18rem); }
+  .chapter { scroll-margin-top: var(--contents-height, 58px); }
+}
+@media (max-width: 400px) {
+  .shape { padding: 5px; }
+  .shapes { gap: 5px; }
+}
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .32em; }
+.story-list { padding-block: 36px 64px; }
+.story-list h2 { margin-bottom: 18px; }
+.story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 28px); }
+.story-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #14233a0c;
+}
+.story-cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #005b50; }
+.story-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: clamp(16px, 2.4vw, 26px);
+}
+.story-topic { color: var(--teal); font-weight: 700; font-size: .88rem; }
+.story-card h3 { margin: 0; font: 500 1.55rem/1.13 Georgia, "Times New Roman", serif; }
+.story-card h3 a { color: var(--ink); }
+.story-card-copy > p:not(.story-topic) { color: var(--muted); }
+.story-read { margin-top: auto; padding-top: 8px; font-size: .9rem; font-weight: 700; }
+.blog-contribute { margin-top: 36px; padding: clamp(20px, 3vw, 32px); border-radius: 12px; background: #edf4f2; }
+.blog-contribute h2 { margin-bottom: 10px; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.blog-contribute p { max-width: 72ch; }
+@media (max-width: 880px) {
+  .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .story-list { padding-top: 24px; }
+  .story-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.story-hero h1 { max-width: 28ch; font-size: clamp(2.25rem, 5.1vw, 4.4rem); }
+.story-hero .story-topic { margin: 0 0 9px; color: var(--mint); }
+.story-hero a { display: inline-block; color: var(--mint); margin-bottom: 16px; }
+.chapter > p:first-child { margin-top: 0; }
+.chapter { max-width: 74ch; }
+.history-menu a[aria-current="page"] { background: #edf4f2; font-weight: 700; }
+.story-next { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+.blog-notes { display: grid; gap: 10px; margin-top: 24px; }
+</style><style>html {
+  scroll-padding-top: calc(var(--header-height, 78px) + 16px);
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f8f7f3;
+  color: #14233a;
+  box-shadow: 0 1px 0 #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+}
+.site-header-inner {
+  width: min(1180px, calc(100% - 64px));
+  min-height: 78px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-block: 12px;
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.12rem;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.site-mark {
+  inline-size: 36px;
+  block-size: 36px;
+  flex: none;
+  border-radius: 8px;
+  background-color: #005b50;
+  background-image: url("data:image/webp;base64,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");
+  background-position: center;
+  background-size: cover;
+}
+.site-mark i { display: none; }
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 25px;
+  font-size: .91rem;
+  font-weight: 650;
+}
+.site-header a { color: inherit; text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus-visible { text-decoration: underline; }
+@media (max-width: 680px) {
+  .site-header-inner {
+    width: calc(100% - 32px);
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .site-nav { gap: 8px 18px; font-size: .87rem; }
+}
+
+.site-language {
+  display: inline-flex;
+  flex: none;
+}
+.site-language .language-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 86px;
+  padding: 3px 8px;
+  border: 1px solid var(--language-border, #36665d);
+  border-radius: 8px;
+  background: #fff;
+  color: #004e45;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-language .language-button:hover,
+.site-language .language-button:focus-visible {
+  background: #e2eee9;
+  text-decoration: none;
+}
+.site-language .language-button:focus-visible {
+  outline: 2px solid #005b50;
+  outline-offset: 2px;
+}
+.site-language .language-button [aria-current] {
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: #005b50;
+  color: #fff;
+}
+</style><style>
 .site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
 </style>
+<style>
+.chapter h2 { margin: 1.5em 0 .45em; font: 700 clamp(1.55rem, 3vw, 2rem)/1.2 Georgia, serif; }
+.chapter .story-dialogue { padding-left: 1rem; border-left: 3px solid var(--teal); }
+
+.story-illustration img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.story-illustration figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted, #516077); }
+</style><style>
+.story-graphic .story-graphic-trigger { display: inline-block; }
+.story-graphic > a { width: 100%; }
+.story-graphic-enlarge { display: inline-block; margin-top: .4rem; font-size: .875rem; }
+.story-graphic-dialog { box-sizing: border-box; width: min(94vw, 1220px); max-width: none; max-height: 92vh;
+  border: 1px solid var(--line); border-radius: 12px; background: white; padding: 12px; }
+.story-graphic-dialog::backdrop { background: #101f37dc; }
+.story-graphic-dialog form { margin: 0 0 .5rem; }
+.story-graphic-dialog button { font: inherit; }
+.story-graphic-view { max-height: 80vh; overflow: auto; }
+.story-graphic-view img { display: block; width: 100%; min-width: 680px; height: auto; }
+.story-graphic-dialog[data-wide="true"] img { min-width: 900px; }
+.story-deck { margin-top: .8rem; max-width: 44ch; color: #dbe7f1; font: 400 clamp(1.05rem,1.6vw,1.3rem)/1.45 Georgia, "Times New Roman", serif; }
+.story-close { margin-top: 1.6rem; font: 400 1.15rem/1.55 Georgia, "Times New Roman", serif; color: var(--teal, #005b50); }
+.story-sources { margin-top: 1rem; font-size: .9rem; color: var(--muted, #516077); }
+.story-epilogue { margin-top: clamp(2.6rem, 6vw, 4.3rem); padding: clamp(1.35rem, 4vw, 2.35rem); background: #f1eee5; border: 1px solid #e6e0d3; border-inline-start: 4px solid var(--teal); border-radius: 0 12px 12px 0; color: var(--ink); font: clamp(1.09rem, 2.4vw, 1.23rem)/1.64 Georgia, "Times New Roman", serif; }
+.story-epilogue h2 { margin: 0 0 .75rem; color: var(--teal); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.65rem, 3.4vw, 2.15rem); }
+.story-epilogue p + p { margin-top: .7em; }
+.story-epilogue .epilogue-eureka { font-size: 1.16em; font-weight: 700; }
+</style>
+<link rel="alternate" hreflang="es" href="la-huella-de-la-evaluacion.html">
+<link rel="alternate" hreflang="en" href="la-huella-de-la-evaluacion.en.html">
+<script src="idioma.js" defer></script>
+<script src="historias.js" defer></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Skip to content</a>
@@ -28,15 +314,16 @@
       <a href="historia.en.html" aria-current="page">Blog</a>
       <a href="contacto.en.html">Contact</a>
       <span class="site-language" role="group" aria-label="Language"><a class="language-button" href="la-huella-de-la-evaluacion.html" hreflang="es" aria-label="Change language to Spanish"><span lang="es">ES</span><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></a></span>
-    </nav>
+      </nav>
   </div>
 </header>
 <main id="contenido">
   <div class="hero story-hero">
     <div class="wrap">
       <a href="historia.en.html">Back to the blog</a>
-      <p class="story-topic">Assessment practices</p>
+      <p class="story-topic">Assessment practices · <time datetime="2026-12-22">22 December 2026</time></p>
       <h1>What grades reveal about assessment</h1>
+    <p class="story-deck">From Antofagasta to Seville, grades preserve a record of how students were assessed.</p>
     </div>
   </div>
   <div class="wrap layout">
@@ -44,41 +331,106 @@
       <details class="history-menu">
         <summary>Explore stories</summary>
         <nav aria-label="Blog stories">
-          <ul>
-          <li><a href="origen-de-vac.en.html">Driving a Degree Programme Without a Steering Wheel</a></li>
-          <li><a href="como-estudian-los-alumnos.en.html">How Do Students Study?</a></li>
-          <li><a href="del-curso-al-plan.en.html">Everyone’s Here</a></li>
-          <li><a href="datos-publicos-en-sevilla.en.html">It’s All There</a></li>
-          <li><a href="la-huella-de-la-evaluacion.en.html" aria-current="page">What grades reveal about assessment</a></li>
-          </ul>
+          <ul data-story-menu="">
+          <li><a href="historia.en.html">All stories</a></li></ul>
         </nav>
       </details>
     </aside>
-    <article class="chapter">
-      <p>With enough observations, grade distributions began to resemble a <strong>fossil record of teaching</strong>. They preserved traces of how students were assessed and how they responded to institutional rules. The <strong>STD estimator</strong> describes the shape of the passing-grade distribution over a monitoring period. It can then be used to classify patterns associated with the predominant assessment practices in a course.</p>
-        <figure class="figure">
+    <article class="chapter" data-story-id="2026122005">
+      <p>Boris studies the graph. Velázquez traces the pass mark with his finger. On one side, the curve follows part of a normal distribution. On the other, its shape changes. Right at 4.0, the graph keeps moving while the grade stays put.</p>
+      <p class="story-dialogue">“That’s a statistical regularity.”</p>
+      <p>The strange thing is that the remark applies on both sides of the graph, though the explanation changes once you cross the line.</p>
+      <figure class="figure story-illustration story-graphic"><a href="imagenes/blog-la-huella-curva.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the illustration"><img src="imagenes/blog-la-huella-curva.webp" width="1536" height="1024" decoding="async" alt="Boris and Velázquez look at a monitor in Antofagasta. One points to the flat part of the curve."><span class="story-graphic-enlarge">Enlarge the illustration</span></a><figcaption>Boris and Velázquez follow the stretch where the curve goes flat. Illustration of the opening scene.</figcaption></figure>
+      <h2>Twenty and ten</h2>
+      <p>It began with Newtonian Mechanics. Twenty students would turn up one semester and ten the next. With so few grades, a histogram looked like a comb with broken teeth. Change the width of the bars and the comb would look different.</p>
+      <p>They knew another way to look at the data from earlier work. They ordered the grades from lowest to highest and counted the share of students who had earned each grade or less. In their graphs, the grade went on the vertical axis and the cumulative share on the horizontal. When several students earned the same grade, the curve moved to the right without rising. That was how a plateau appeared.</p>
+      <p>With twenty grades, every student made a visible difference. With ten, more so. Even then, looking across several semesters, you could make out a family resemblance. The apple doesn’t fall far from the tree, though with ten grades it is harder to tell where the trunk is.</p>
+      <p>Kahneman and Tversky described the temptation to ask a small sample to speak for an entire class. They called it the “<a href="https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2002.pdf#page=13" target="_blank" rel="noopener noreferrer">law of small numbers</a>.” With ten grades, a familiar shape can be a clue. The temptation is to treat it as though you had a thousand.</p>
+      <p>In introductory Mathematics and Physics courses, the tree tends to last. The students change, sometimes the lecturer changes, and the block keeps sliding down the same inclined plane. Textbooks, problems and marking criteria carry over from semester to semester and often look familiar across universities. If assessment practices stay stable, the curves can fluctuate around a recognisable shape.</p>
+      <p>With few records, a single grade could move a step in the curve. It was hard to tell whether assessment had changed or whether that semester simply brought a different group. The <a href="https://home.uchicago.edu/~amshaikh/webfiles/glivenko-cantelli.pdf" target="_blank" rel="noopener noreferrer">Glivenko–Cantelli theorem</a> explains why the empirical curve approaches the underlying distribution across its full range as more independent observations from that distribution become available.</p>
+      <p>That was where Introduction to Physics came in. Around three thousand students had taken it between 2016 and 2019. Its cumulative curve brought out details that were barely visible in Mechanics.</p>
+
+      <h2>A phase transition</h2>
+      <p>In Introduction to Physics, the lecturers agreed on the tests and marking criteria. The final grade combined the results of several tests. The central limit theorem gave them reason to expect a shape close to normal when enough sufficiently independent assessments contributed and no single one dominated. In Antofagasta, the grades were already on record when the bell curve appeared. The resemblance was visible in the passing range of the <a href="https://doi.org/10.1080/03075079.2025.2572513" target="_blank" rel="noopener noreferrer">cumulative curve for Introduction to Physics</a>, in Figure 1 of the study.</p>
+      <p>A little lower down, economics came into play. After a bad test, the student had a calculation to make. What will another hour of Physics get me?</p>
+      <p>When a comeback in Physics seemed increasingly unlikely, some students stopped sitting tests and spent the time elsewhere. In <a href="como-estudian-los-alumnos.en.html" target="_blank" rel="noopener noreferrer">“How Do Students Study?”</a>, those decisions left traces in the activity logs. Here, they appeared at the end of the semester in the grade curve. <strong>Even the test someone decided to skip left a trace.</strong></p>
+      <p>A plateau appeared right at 4.0. Under <a href="https://www.ucn.cl/content/uploads/2023/06/ucn-reglamento-docencia-pregrado-2015.pdf#page=17" target="_blank" rel="noopener noreferrer">Article 42 of UCN’s undergraduate teaching regulations</a>, students who had sat all the tests and narrowly missed the pass mark could take a recovery exam. If they passed that way, their final lecture-component grade was 4.0. Plateaus also appeared at other grades, including 5.0 on the 1–7 scale. The four had an institutional explanation. The five deserved a question of its own.</p>
+      <p>To two physicists, the change looked like a phase transition. A single curve held clues to three things. How lecturers assessed, how students decided where to spend their time and how university rules came into play.</p>
+
+      <h2>The fossil record</h2>
+      <p>Looking back at grades from other courses and years, they saw that the shape could change with assessment practices. A pile-up around the pass mark offered a clue to what happened to students near the threshold. In their own Physics programme, the dissertation, Introduction to Research, Computing and some laboratory courses showed different profiles from the introductory courses. It looked like another curriculum tucked inside the first.</p>
+      <p>Grades were a fossil record of assessment. The curve could point them towards the exams, the marking criteria or the regulations. A grade sheet held a series of individual cases. Put several years together and a practice came into view.</p>
+      <figure class="figure story-illustration story-graphic"><a href="imagenes/blog-la-huella-registro-fosil.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the illustration"><img src="imagenes/blog-la-huella-registro-fosil.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Two researchers examine a grade curve imprinted on a rock. Tests and marking rubrics appear in the layers behind them."><span class="story-graphic-enlarge">Enlarge the illustration</span></a><figcaption>A grade curve preserves traces of how students were assessed. Illustration of the fossil record.</figcaption></figure>
+      <p>That mattered outside the classroom, too. Chile’s SCT and Europe’s ECTS link credit recognition to learning outcomes. Impeccable on paper. At the committee meeting, someone has to ask how those outcomes were checked. If the report is missing, the committee asks for it. If it comes back with last year’s paragraphs, at least the minutes can say it arrived.</p>
+      <p>A course that fails half the class sets off every alarm. A course that gives everyone a good grade usually brings the meeting to an end.</p>
+      <p class="story-dialogue">“I decide my students’ grades.”</p>
+      <p>Of course. A lecturer’s experience helps them recognise an original solution, a well-founded decision or a mistake hidden behind a correct answer. <strong>The grade belongs to the student and should reflect what they have demonstrated at that point in their education.</strong> Is an A in Physics worth the same as an A in Language? Each discipline asks for something different. A credit defines the expected study time and the curricular value assigned to that work. The comparison holds when both grades attest to learning outcomes assessed to a comparable standard and the courses carry similar credit allocations for the same cohorts of students.</p>
+      <p>Every discipline has its own idea of what counts as knowing. In Mathematics, a proof has to hold up at every step. In an Engineering project, decisions have to be justified under constraints. What counts as evidence of learning, and when students are asked to provide it, affects who moves on.</p>
+      <p>The results divided the audience. At every talk on assessment practices, a glance around the room was enough. Some people leaned in. Others looked distinctly unimpressed.</p>
+      <p class="story-dialogue">“The normal distribution works everywhere in applied statistics. My course grades are the exception.”</p>
+      <p class="story-dialogue">“Sorry, but the numbers tell the story.”</p>
+      <figure class="figure story-illustration story-graphic"><a href="imagenes/blog-la-huella-exposicion.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the illustration"><img src="imagenes/blog-la-huella-exposicion.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Two speakers show a grade curve to an audience. Scales and a dock turn the room into an imaginary courtroom."><span class="story-graphic-enlarge">Enlarge the illustration</span></a><figcaption>Some saw a tool in the curve. Others saw their own course in the dock.</figcaption></figure>
+      <h2>Across the Atlantic</h2>
+      <p>Years later, with Norge, the trail crossed the Atlantic. In Seville, they ran into the same patterns. Across nineteen Science and Engineering degree programmes, they identified three profiles among passing grades. One resembled the standard pattern they had seen in courses with several tests and shared marking criteria. In another, grades were spread fairly evenly across the passing range. In the third, they clustered increasingly towards the top.</p>
+      <figure class="figure">
           <div class="shapes">
             <div class="shape"><div class="bars" aria-label="Concentration around intermediate grades" role="img"><i style="--height:16"></i><i style="--height:38"></i><i style="--height:73"></i><i style="--height:97"></i><i style="--height:72"></i><i style="--height:38"></i><i style="--height:16"></i></div>Standard</div>
             <div class="shape"><div class="bars" aria-label="Approximately uniform frequencies" role="img"><i style="--height:55"></i><i style="--height:55"></i><i style="--height:55"></i><i style="--height:55"></i><i style="--height:55"></i><i style="--height:55"></i><i style="--height:55"></i></div>Non-standard I</div>
             <div class="shape"><div class="bars" aria-label="Increasing concentration towards the highest grades" role="img"><i style="--height:12"></i><i style="--height:18"></i><i style="--height:29"></i><i style="--height:44"></i><i style="--height:62"></i><i style="--height:82"></i><i style="--height:98"></i></div>Non-standard II</div>
           </div>
-          <figcaption>Schematic profiles of passing grades. Each group runs from the lowest to the highest passing grades, from left to right. The bars are illustrative.</figcaption>
+          <figcaption>Schematic profiles within the passing range. Each group runs from the lowest to the highest passing grade, left to right. The bars are illustrative.</figcaption>
         </figure>
-        <p>The early results sparked interest and some unease. When assessment practices change, an increase in pass rates can have several explanations. Cases from Chile and Spain show how to interpret these patterns alongside indicators of performance, progression and time to degree.</p>
-        <p>Juan Antonio Monsoriu joined in 2025. He is a professor at Universitat Politècnica de València (UPV) and former director of its School of Aerospace Engineering and Industrial Design (ETSIADI). During this stage, the team completed a study on grade inflation and its relationship to assessment practices in programmes in Chile and Spain.</p>
-        <p class="sources"><a href="https://doi.org/10.1080/03075079.2025.2572513" target="_blank" rel="noopener noreferrer"><cite>Diagnosing grade inflation</cite>, <cite>Studies in Higher Education</cite>, 2026b</a></p>
-      <nav class="story-next" aria-label="Continue reading">
+      <p>They compared the categories by year of study, course type and assessment method. That last comparison was possible because Seville publishes the teaching plans for each course. Once again, <a href="datos-publicos-en-sevilla.en.html" target="_blank" rel="noopener noreferrer">it was all there</a>.</p>
+      <p>In six of those nineteen programmes, all in Science, they collected around 113,000 grades from about four thousand students over five academic years. Looking at credits year by year, they began to see the same shapes repeat.</p>
+      <figure class="figure story-illustration story-graphic story-graphic-malla"><a href="imagenes/blog-la-huella-sevilla-por-ano-en.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the chart"><img src="imagenes/blog-la-huella-sevilla-por-ano-en.webp" width="2000" height="784" loading="lazy" decoding="async" alt="Credit shares by assessment profile and year in six Seville Science programmes. Standard assessment accounts for 88% in years one and two and 55% in year three. Non-standard II accounts for 78% in year four."><span class="story-graphic-enlarge">Enlarge the chart</span></a><figcaption>Credits by year and grade profile in six Science programmes at the University of Seville, 2015–2020. Standard assessment accounts for 88% of credits in years one and two. Non-standard II predominates in year four, at 78%. Electives are counted as the common block for each degree, excluding specialisation tracks.</figcaption></figure>
+      <p>In years one and two, nearly nine out of ten credits were assessed in the standard way. In year four, nearly eight out of ten were non-standard II. The shift came at a different pace in each discipline. Chemistry and Mathematics held out until year three. Biochemistry started at half and had no standard-assessed credits left by year three.</p>
+      <figure class="figure story-illustration story-graphic story-graphic-malla"><a href="imagenes/blog-la-huella-sevilla-por-tipo-en.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the chart"><img src="imagenes/blog-la-huella-sevilla-por-tipo-en.webp" width="2000" height="784" loading="lazy" decoding="async" alt="Credit shares by assessment profile and course type in six Seville Science programmes. Standard assessment accounts for 88% of foundation credits and 75% of compulsory credits. Final-year projects show the non-standard II profile in all six programmes."><span class="story-graphic-enlarge">Enlarge the chart</span></a><figcaption>Credits by course type and grade profile in six Science programmes at the University of Seville, 2015–2020. Final-year projects show the non-standard II profile in all six programmes.</figcaption></figure>
+      <p>By course type, the order was the same across programmes. Foundation courses were assessed in the standard way, except in Biochemistry, which was split down the middle. The disciplines diverged in their compulsory courses. Electives were almost all non-standard, and the final-year project was non-standard II in all six programmes. The pattern kept turning up across disciplines.</p>
+      <p>Across all nineteen Seville programmes, the average number of credits assessed in the standard way fell from 53 in year one to 19 in year four. Two Science programmes made the contrast visible. In one, standard assessment covered most credits and about a third of students graduated. In the other, it covered about a quarter, four in five students graduated and the estimated workload was equivalent to less than three years of full-time study.</p>
+
+      <p class="story-sources">Study: <a href="https://doi.org/10.1080/03075079.2025.2572513" target="_blank" rel="noopener noreferrer">SHE 2026b</a> · Related reading: <a href="https://doi.org/10.1063/5.0104307" target="_blank" rel="noopener noreferrer"><em>Chaos</em> 2022b</a> · <a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">SHE 2024</a>.</p>
+      <p class="story-sources">Judgement with limited data · <a href="https://us.macmillan.com/books/9780374533557/thinkingfastandslow/" target="_blank" rel="noopener noreferrer"><em>Thinking, Fast and Slow</em></a>.</p>
+
+      <section class="story-epilogue" aria-labelledby="epilogo">
+        <h2 id="epilogo">Epilogue</h2>
+        <p>At graduation, the Engineering line looked short. The lines for the other specialisms barely fitted in the room. One of the students who had made it to the photograph counted the others and looked back.</p>
+        <p class="story-dialogue">“Hang on, what happened? Weren’t there 35 of us?”</p>
+        <p class="epilogue-eureka">The graduation indicator could count the people in the photograph. The shape of the grades held another part of the story.</p>
+      </section>
+      <nav class="story-next" aria-label="Keep reading" data-story-next="">
         <a href="historia.en.html">All stories</a>
       </nav>
     </article>
   </div>
 </main>
-<footer><div class="wrap"><a href="index.en.html">Back to the VAC Analyticals home page</a></div></footer>
+<footer><div class="wrap"><a href="index.en.html">Back to VAC Analyticals</a></div></footer>
 <script>
   const header = document.querySelector('.site-header');
   const updateHeader = () => document.documentElement.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
   updateHeader();
   if ('ResizeObserver' in window) new ResizeObserver(updateHeader).observe(header);
 </script>
-</body>
+<dialog class="story-graphic-dialog" aria-label="Enlarged illustration or chart">
+  <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  <div class="story-graphic-view" tabindex="0"><img alt=""></div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector('.story-graphic-dialog');
+  if (typeof dialog.showModal !== 'function') return;
+  const image = dialog.querySelector('img');
+  for (const link of document.querySelectorAll('.story-graphic-trigger')) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      dialog.dataset.wide = String(!!link.closest(".story-graphic-malla"));
+      image.alt = link.querySelector('img')?.alt || link.dataset.alt;
+      dialog.showModal();
+      dialog.querySelector('.story-graphic-view').scrollTo(0, 0);
+    });
+  }
+  dialog.addEventListener('close', () => image.removeAttribute('src'));
+})();
+</script></body>
 </html>
