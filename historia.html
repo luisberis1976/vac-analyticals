@@ -15,6 +15,15 @@
 .site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
 </style>
 <script src="historias.js?v=areas-1" defer></script>
+<style>
+.blog-hero { position: relative; isolation: isolate; background: #091a31; }
+.blog-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #091a31 0%, #091a31 30%, #091a3100 55%), url("imagenes/blog-banda-examenes.webp") right center / auto 100% no-repeat; }
+.blog-hero .wrap p { max-width: 46ch; }
+@media (max-width: 820px) {
+  .blog-hero::before { background: linear-gradient(180deg, #091a31 0%, #091a31cc 45%, #091a3166 100%), url("imagenes/blog-banda-examenes.webp") 78% center / cover no-repeat; }
+}
+</style>
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -34,10 +43,10 @@
   </div>
 </header>
 <main id="contenido">
-  <div class="hero">
+  <div class="hero blog-hero">
     <div class="wrap">
       <h1>Blog</h1>
-      <p>Experiencias de docencia, gestión curricular e investigación en educación superior. Contamos cómo surgen las preguntas y qué aportan los datos para entender la enseñanza, el aprendizaje y las decisiones curriculares.</p>
+      <p>Crónicas, con algo de humor, sobre lo que pasa entre el plan de estudios y las aulas. Cada historia nace de un caso real y de los datos que lo explican.</p>
     </div>
   </div>
   <section class="wrap story-list" aria-labelledby="historias">
