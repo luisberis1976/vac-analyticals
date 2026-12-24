@@ -349,6 +349,7 @@ footer a { color: var(--mint); }
   .story-hero-illustrated .story-deck { max-width: 44ch; }
 }
 </style>
+<script src="historias.js" defer></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Skip to content</a>
@@ -371,7 +372,7 @@ footer a { color: var(--mint); }
   <div class="hero story-hero story-hero-illustrated">
     <div class="wrap">
       <a href="historia.en.html">Back to the blog</a>
-      <p class="story-topic">Curriculum management · <time datetime="2026-12-20">20 December 2026</time></p>
+      <p class="story-topic">Credit recognition and quality assurance · <time datetime="2026-12-20">20 December 2026</time></p>
       <h1>Driving a Degree Programme Without a Steering Wheel</h1>
     <p class="story-deck">The question that led to VAC</p></div>
   </div>
@@ -380,13 +381,7 @@ footer a { color: var(--mint); }
       <details class="history-menu">
         <summary>Explore stories</summary>
         <nav aria-label="Blog stories">
-          <ul>
-          <li><a href="origen-de-vac.en.html" aria-current="page">Driving a Degree Programme Without a Steering Wheel</a></li>
-          <li><a href="como-estudian-los-alumnos.en.html">How Do Students Study?</a></li>
-          <li><a href="del-curso-al-plan.en.html">Everyone’s Here</a></li>
-          <li><a href="datos-publicos-en-sevilla.en.html">It’s All There</a></li>
-          <li><a href="la-huella-de-la-evaluacion.en.html">What grades reveal about assessment</a></li>
-          </ul>
+          <ul data-story-menu=""><li><a href="historia.en.html">All stories</a></li></ul>
         </nav>
       </details>
     </aside>
@@ -437,10 +432,9 @@ footer a { color: var(--mint); }
 <p>‘Darling, wake up. I’ve got something to tell you… I know how to measure credits!’</p>
 <p>‘Let me sleep. I have work tomorrow!’ she replied with equal enthusiasm.</p>
 </section>
-<nav class="story-next" aria-label="Continue reading">
+<nav class="story-next" aria-label="Continue reading" data-story-next="">
         <a href="historia.en.html">All stories</a>
-        <a href="como-estudian-los-alumnos.en.html" rel="next">Next story · How Do Students Study?</a>
-      </nav>
+        </nav>
     </article>
   </div>
 </main>

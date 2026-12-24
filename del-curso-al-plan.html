@@ -399,7 +399,8 @@ footer a { color: var(--mint); }
 .wk-legend{display:flex;gap:18px;flex-wrap:wrap;padding:12px 22px 0;font:13px/1.3 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--muted)}
 .wk-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 @media (max-width:860px){.story-week-figure .wk-panels{grid-template-columns:1fr;padding:16px}}
-</style></head>
+</style><script src="historias.js" defer></script>
+</head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
@@ -421,7 +422,7 @@ footer a { color: var(--mint); }
   <div class="hero story-hero story-hero-illustrated">
     <div class="wrap">
       <a href="historia.html">Volver al blog</a>
-      <p class="story-topic">Progresión estudiantil · <time datetime="2026-12-21">21 de diciembre de 2026</time></p>
+      <p class="story-topic">Progresión y permanencia · <time datetime="2026-12-21">21 de diciembre de 2026</time></p>
       <h1>Ya están todos</h1>
     <p class="story-deck">Treinta créditos en el papel. En segundo semestre, unas 56 horas de estudio a la semana.</p></div>
   </div>
@@ -430,13 +431,7 @@ footer a { color: var(--mint); }
       <details class="history-menu">
         <summary>Explorar historias</summary>
         <nav aria-label="Historias del Blog">
-          <ul>
-          <li><a href="origen-de-vac.html">Conducir un plan de estudios sin volante</a></li>
-          <li><a href="como-estudian-los-alumnos.html">¿Cómo estudian los alumnos?</a></li>
-          <li><a href="del-curso-al-plan.html" aria-current="page">Ya están todos</a></li>
-          <li><a href="datos-publicos-en-sevilla.html">Está todito ahí</a></li>
-          <li><a href="la-huella-de-la-evaluacion.html">La huella de la evaluación</a></li>
-          </ul>
+          <ul data-story-menu=""><li><a href="historia.html">Todas las historias</a></li></ul>
         </nav>
       </details>
     </aside>
@@ -454,10 +449,9 @@ footer a { color: var(--mint); }
   <img loading="lazy" src="imagenes/blog-del-curso-al-plan-malla.webp" width="2625" height="1320" alt="Malla de Física UCN. Se marcan en rojo cinco asignaturas con al menos 20 % de acumulación y con punto ámbar seis asignaturas con menos de 60 % de aprobación por inscripción." decoding="async">
  </button>
  <figcaption>Toca o haz clic en la malla para ampliarla. Luego sigue las flechas que salen de Cálculo (AMTD00204) y Mecánica Newtoniana (APHD00202) para ver qué cursos las tenían como prerrequisito. En rojo aparecen las asignaturas donde al menos el 20 % de quienes llegaron quedó sin aprobar durante el seguimiento. El punto ámbar indica una aprobación inferior al 60 % por inscripción. <a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">Malla original de SHE 2024</a>.</figcaption>
-</figure><p>El rediseño hizo dos cosas a la vez: cambió el orden y ajustó las horas. Propuso cursar <strong>Cálculo y Álgebra Lineal antes de Mecánica Newtoniana</strong> y dar a cada curso los créditos que el desempeño mostraba, para <strong>bajar la complejidad del segundo semestre</strong> y para que las demandas de los cursos volvieran a caber en la misma semana. Así, los estudiantes podían llegar a Física con herramientas que ya hubieran practicado. <strong>Ecuaciones Diferenciales</strong> pedía más recorrido. Requería integrar conocimientos de matemáticas y física, y la propuesta la desplazó del <strong>tercer al quinto semestre</strong>.</p><figure class="figure story-redesign-figure"><button class="story-figure-trigger" type="button" aria-haspopup="dialog" aria-label="Ampliar ilustración del rediseño"><img loading="lazy" src="imagenes/blog-del-curso-al-plan-grua.webp" alt="Un equipo usa una grúa para cambiar la posición de un escalón mientras los estudiantes observan." width="1440" height="960" decoding="async"></button><figcaption>La grúa cambia el orden. Los créditos dicen cuánto cuesta subir cada peldaño.</figcaption></figure><p>La idea de una base firme toma ahí una forma concreta: <strong>menos asignaturas simultáneas al comienzo y tiempo suficiente para dominar las que abren el paso a las demás</strong>. A medida que se consolida esa base, el plan puede abrir más recorridos.</p><p class="story-close">Durante cinco años se había contado quiénes llegaban a cada curso y cuántos aprobaban. Por fin esos números servían para decidir qué cambiar. No era un volante, pero se le parecía bastante. Con suerte, la próxima foto necesitaría una fila más.</p><p class="story-sources">Estudio: <a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">SHE 2024</a> · Lectura relacionada: <a href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer">Chaos 2022a</a></p><nav class="story-next" aria-label="Continuar leyendo">
+</figure><p>El rediseño hizo dos cosas a la vez: cambió el orden y ajustó las horas. Propuso cursar <strong>Cálculo y Álgebra Lineal antes de Mecánica Newtoniana</strong> y dar a cada curso los créditos que el desempeño mostraba, para <strong>bajar la complejidad del segundo semestre</strong> y para que las demandas de los cursos volvieran a caber en la misma semana. Así, los estudiantes podían llegar a Física con herramientas que ya hubieran practicado. <strong>Ecuaciones Diferenciales</strong> pedía más recorrido. Requería integrar conocimientos de matemáticas y física, y la propuesta la desplazó del <strong>tercer al quinto semestre</strong>.</p><figure class="figure story-redesign-figure"><button class="story-figure-trigger" type="button" aria-haspopup="dialog" aria-label="Ampliar ilustración del rediseño"><img loading="lazy" src="imagenes/blog-del-curso-al-plan-grua.webp" alt="Un equipo usa una grúa para cambiar la posición de un escalón mientras los estudiantes observan." width="1440" height="960" decoding="async"></button><figcaption>La grúa cambia el orden. Los créditos dicen cuánto cuesta subir cada peldaño.</figcaption></figure><p>La idea de una base firme toma ahí una forma concreta: <strong>menos asignaturas simultáneas al comienzo y tiempo suficiente para dominar las que abren el paso a las demás</strong>. A medida que se consolida esa base, el plan puede abrir más recorridos.</p><p class="story-close">Durante cinco años se había contado quiénes llegaban a cada curso y cuántos aprobaban. Por fin esos números servían para decidir qué cambiar. No era un volante, pero se le parecía bastante. Con suerte, la próxima foto necesitaría una fila más.</p><p class="story-sources">Estudio: <a href="https://doi.org/10.1080/03075079.2023.2238751" target="_blank" rel="noopener noreferrer">SHE 2024</a> · Lectura relacionada: <a href="https://doi.org/10.1063/5.0103719" target="_blank" rel="noopener noreferrer">Chaos 2022a</a></p><nav class="story-next" aria-label="Continuar leyendo" data-story-next="">
         <a href="historia.html">Todas las historias</a>
-        <a href="datos-publicos-en-sevilla.html" rel="next">Siguiente historia · Está todito ahí</a>
-      </nav></article>
+        </nav></article>
   </div>
 </main>
 <footer><div class="wrap"><a href="index.html">Volver a la portada de VAC Analyticals</a></div></footer>

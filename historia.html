@@ -6,7 +6,7 @@
 <meta name="description" content="Historias de docencia e investigación sobre enseñanza, aprendizaje y diseño curricular en educación superior.">
 <title>Blog | VAC Analyticals</title>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
-<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="blog.css?v=areas-1">
 <link rel="stylesheet" href="banner.css?v=language-button-1">
 <link rel="alternate" hreflang="es" href="historia.html">
 <link rel="alternate" hreflang="en" href="historia.en.html">
@@ -14,7 +14,7 @@
 <style>
 .site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
 </style>
-<script src="historias.js" defer></script>
+<script src="historias.js?v=areas-1" defer></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -42,53 +42,65 @@
   </div>
   <section class="wrap story-list" aria-labelledby="historias">
     <h2 id="historias">Historias para explorar</h2>
-    <div class="story-grid" data-story-cards="">
-      <article class="story-card" id="gestion" data-story-id="2026122001">
-        <img class="story-cover" src="imagenes/blog-origen-vac.webp" alt="Un profesor busca el volante de un auto hecho de un libro, con tres estudiantes detrás." width="900" height="600" decoding="async">
+    <div class="blog-filters" role="group" aria-label="Filtrar historias por área" data-story-filters hidden></div>
+    <div class="blog-filter-status" role="status" data-story-status></div>
+    <div id="catalogo-historias" class="story-grid" data-story-cards="">
+      <article class="story-card" id="el-tren-de-los-6-creditos" data-story-id="2026122301">
+        <img class="story-cover" src="imagenes/blog-el-tren-de-los-6-creditos.webp" alt="Un estudiante intenta alcanzar un tranvía cargado de libros." width="1536" height="1024" decoding="async">
         <div class="story-card-copy">
-          <p class="story-topic">Gestión curricular</p>
-          <h3><a href="origen-de-vac.html">Conducir un plan de estudios sin volante</a></h3>
-          <p>El plan fijaba la hora de llegada. El volante se daba por supuesto.</p>
-          <a class="story-read" href="origen-de-vac.html" aria-label="Leer historia · Conducir un plan de estudios sin volante">Leer historia</a>
-        </div>
-      </article>
-      <article class="story-card" id="estudio" data-story-id="2026122002">
-        <img class="story-cover" src="imagenes/blog-como-estudian-hora-marginal.webp" alt="Un estudiante con un reloj decide si dedicar una hora a Física, Cálculo o Química." width="900" height="600" loading="lazy" decoding="async">
-        <div class="story-card-copy">
-          <p class="story-topic">Aprendizaje y carga académica</p>
-          <h3><a href="como-estudian-los-alumnos.html">¿Cómo estudian los alumnos?</a></h3>
-          <p>Cada profesor tenía su calendario. El estudiante tenía una sola semana.</p>
-          <a class="story-read" href="como-estudian-los-alumnos.html" aria-label="Leer historia · ¿Cómo estudian los alumnos?">Leer historia</a>
-        </div>
-      </article>
-      <article class="story-card" id="rediseno" data-story-id="2026122101">
-        <img class="story-cover" src="imagenes/blog-del-curso-al-plan.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
-        <div class="story-card-copy">
-          <p class="story-topic">Progresión estudiantil</p>
-          <h3><a href="del-curso-al-plan.html">Ya están todos</a></h3>
-          <p>Treinta créditos en el papel. En segundo semestre, unas 56 horas de estudio a la semana.</p>
-          <a class="story-read" href="del-curso-al-plan.html" aria-label="Leer historia · Ya están todos">Leer historia</a>
-        </div>
-      </article>
-      <article class="story-card" id="sevilla" data-story-id="2026122201">
-        <img class="story-cover" src="imagenes/blog-esta-todito-ahi.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
-        <div class="story-card-copy">
-          <p class="story-topic">Datos académicos</p>
-          <h3><a href="datos-publicos-en-sevilla.html">Está todito ahí</a></h3>
-          <p>La resonancia magnética de un plan de estudios, con datos públicos</p>
-          <a class="story-read" href="datos-publicos-en-sevilla.html" aria-label="Leer historia · Está todito ahí">Leer historia</a>
+          <p class="story-topic">Carga y evaluación</p>
+          <h3><a href="el-tren-de-los-6-creditos.html">El tren de los 6 créditos</a></h3>
+          <p>Sesenta créditos en la matrícula. Unos 120 para aprobar.</p>
+          <a class="story-read" href="el-tren-de-los-6-creditos.html" aria-label="Leer historia · El tren de los 6 créditos">Leer historia</a>
         </div>
       </article>
       <article class="story-card" id="evaluacion" data-story-id="2026122005">
         <img class="story-cover" src="imagenes/blog-la-huella.webp" alt="Boris y Velázquez miran una curva de notas. Uno señala el tramo horizontal." width="900" height="600" loading="lazy" decoding="async">
         <div class="story-card-copy">
-          <p class="story-topic">Prácticas de evaluación</p>
+          <p class="story-topic">Carga y evaluación</p>
           <h3><a href="la-huella-de-la-evaluacion.html">La huella de la evaluación</a></h3>
           <p>De Antofagasta a Sevilla, las notas guardan la memoria de cómo se evaluó.</p>
           <a class="story-read" href="la-huella-de-la-evaluacion.html" aria-label="Leer historia · La huella de la evaluación">Leer historia</a>
         </div>
       </article>
+      <article class="story-card" id="sevilla" data-story-id="2026122201">
+        <img class="story-cover" src="imagenes/blog-esta-todito-ahi.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Reconocimiento y calidad</p>
+          <h3><a href="datos-publicos-en-sevilla.html">Está todito ahí</a></h3>
+          <p>La resonancia magnética de un plan de estudios, con datos públicos</p>
+          <a class="story-read" href="datos-publicos-en-sevilla.html" aria-label="Leer historia · Está todito ahí">Leer historia</a>
+        </div>
+      </article>
+      <article class="story-card" id="rediseno" data-story-id="2026122101">
+        <img class="story-cover" src="imagenes/blog-del-curso-al-plan.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Progresión y permanencia</p>
+          <h3><a href="del-curso-al-plan.html">Ya están todos</a></h3>
+          <p>Treinta créditos en el papel. En segundo semestre, unas 56 horas de estudio a la semana.</p>
+          <a class="story-read" href="del-curso-al-plan.html" aria-label="Leer historia · Ya están todos">Leer historia</a>
+        </div>
+      </article>
+      <article class="story-card" id="estudio" data-story-id="2026122002">
+        <img class="story-cover" src="imagenes/blog-como-estudian-hora-marginal.webp" alt="Un estudiante con un reloj decide si dedicar una hora a Física, Cálculo o Química." width="900" height="600" loading="lazy" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Carga y evaluación</p>
+          <h3><a href="como-estudian-los-alumnos.html">¿Cómo estudian los alumnos?</a></h3>
+          <p>Cada profesor tenía su calendario. El estudiante tenía una sola semana.</p>
+          <a class="story-read" href="como-estudian-los-alumnos.html" aria-label="Leer historia · ¿Cómo estudian los alumnos?">Leer historia</a>
+        </div>
+      </article>
+      <article class="story-card" id="gestion" data-story-id="2026122001">
+        <img class="story-cover" src="imagenes/blog-origen-vac.webp" alt="Un profesor busca el volante de un auto hecho de un libro, con tres estudiantes detrás." width="900" height="600" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Reconocimiento y calidad</p>
+          <h3><a href="origen-de-vac.html">Conducir un plan de estudios sin volante</a></h3>
+          <p>El plan fijaba la hora de llegada. El volante se daba por supuesto.</p>
+          <a class="story-read" href="origen-de-vac.html" aria-label="Leer historia · Conducir un plan de estudios sin volante">Leer historia</a>
+        </div>
+      </article>
     </div>
+    <button type="button" class="blog-load-more" aria-controls="catalogo-historias" data-story-more hidden>Ver más</button>
     <section class="blog-contribute" aria-labelledby="colabora">
       <h2 id="colabora">Colabora con el Blog</h2>
       <p>Quienes deseen compartir una experiencia de docencia, gestión curricular o investigación pueden enviar una idea o un borrador mediante el formulario de contacto, indicando su nombre y el tema de la historia. El equipo del Blog revisará cada propuesta junto con quien la presenta. Las historias que se publiquen llevarán la firma de sus autores.</p>

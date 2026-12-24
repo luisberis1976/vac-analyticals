@@ -160,3 +160,38 @@ footer a { color: var(--mint); }
 .history-menu a[aria-current="page"] { background: #edf4f2; font-weight: 700; }
 .story-next { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
 .blog-notes { display: grid; gap: 10px; margin-top: 24px; }
+
+.blog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+}
+.blog-filters[hidden], .blog-load-more[hidden] { display: none; }
+.blog-filters button, .blog-load-more {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .5rem .95rem;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  background: white;
+  color: var(--teal);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+.blog-filters button:hover, .blog-load-more:hover { background: #edf4f2; }
+.blog-filters button[aria-pressed="true"] { background: var(--teal); color: white; }
+.blog-filters button:focus-visible, .blog-load-more:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+.blog-load-more { display: block; margin: 1.5rem auto 0; }
+.blog-filter-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

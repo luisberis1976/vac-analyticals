@@ -6,14 +6,14 @@
 <meta name="description" content="Stories from teaching and research on learning and curriculum design in higher education.">
 <title>Blog | VAC Analyticals</title>
 <link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
-<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="blog.css?v=areas-1">
 <link rel="stylesheet" href="banner.css?v=language-button-1">
 <link rel="alternate" hreflang="es" href="historia.html">
 <link rel="alternate" hreflang="en" href="historia.en.html">
 <script src="idioma.js" defer></script><style>
 .site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
 </style>
-<script src="historias.js" defer></script>
+<script src="historias.js?v=areas-1" defer></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Skip to content</a>
@@ -41,53 +41,65 @@
   </div>
   <section class="wrap story-list" aria-labelledby="historias">
     <h2 id="historias">Stories to explore</h2>
-    <div class="story-grid" data-story-cards="">
-      <article class="story-card" id="gestion" data-story-id="2026122001">
-        <img class="story-cover" src="imagenes/blog-origen-vac.webp" alt="A lecturer reaches for the missing steering wheel of a car made from a book, with three students behind him." width="900" height="600" decoding="async">
+    <div class="blog-filters" role="group" aria-label="Filter stories by area" data-story-filters hidden></div>
+    <div class="blog-filter-status" role="status" data-story-status></div>
+    <div id="catalogo-historias" class="story-grid" data-story-cards="">
+      <article class="story-card" id="el-tren-de-los-6-creditos" data-story-id="2026122301">
+        <img class="story-cover" src="imagenes/blog-el-tren-de-los-6-creditos.webp" alt="A student tries to catch a tram loaded with books." width="1536" height="1024" decoding="async">
         <div class="story-card-copy">
-          <p class="story-topic">Curriculum management</p>
-          <h3><a href="origen-de-vac.en.html">Driving a Degree Programme Without a Steering Wheel</a></h3>
-          <p>The plan set the arrival time. A steering wheel was taken for granted.</p>
-          <a class="story-read" href="origen-de-vac.en.html" aria-label="Read story · Driving a Degree Programme Without a Steering Wheel">Read story</a>
-        </div>
-      </article>
-      <article class="story-card" id="estudio" data-story-id="2026122002">
-        <img class="story-cover" src="imagenes/blog-como-estudian-hora-marginal.webp" alt="A student holding a clock weighs what to spend an hour on: physics, calculus or chemistry." width="900" height="600" loading="lazy" decoding="async">
-        <div class="story-card-copy">
-          <p class="story-topic">Learning and workload</p>
-          <h3><a href="como-estudian-los-alumnos.en.html">How Do Students Study?</a></h3>
-          <p>Each lecturer had a calendar. The student had only one week.</p>
-          <a class="story-read" href="como-estudian-los-alumnos.en.html" aria-label="Read story · How Do Students Study?">Read story</a>
-        </div>
-      </article>
-      <article class="story-card" id="rediseno" data-story-id="2026122101">
-        <img class="story-cover" src="imagenes/blog-del-curso-al-plan.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
-        <div class="story-card-copy">
-          <p class="story-topic">Student progression</p>
-          <h3><a href="del-curso-al-plan.en.html">Everyone’s Here</a></h3>
-          <p>Thirty credits on paper. In the second semester, about 56 hours of study a week.</p>
-          <a class="story-read" href="del-curso-al-plan.en.html" aria-label="Read story · Everyone’s Here">Read story</a>
-        </div>
-      </article>
-      <article class="story-card" id="sevilla" data-story-id="2026122201">
-        <img class="story-cover" src="imagenes/blog-esta-todito-ahi.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
-        <div class="story-card-copy">
-          <p class="story-topic">Academic data</p>
-          <h3><a href="datos-publicos-en-sevilla.en.html">It’s All There</a></h3>
-          <p>An MRI of a degree programme, using public data</p>
-          <a class="story-read" href="datos-publicos-en-sevilla.en.html" aria-label="Read story · It’s All There">Read story</a>
+          <p class="story-topic">Workload and assessment</p>
+          <h3><a href="el-tren-de-los-6-creditos.en.html">The Six-Credit Tram</a></h3>
+          <p>Sixty credits on the enrolment form. Around 120 to pass.</p>
+          <a class="story-read" href="el-tren-de-los-6-creditos.en.html" aria-label="Read story · The Six-Credit Tram">Read story</a>
         </div>
       </article>
       <article class="story-card" id="evaluacion" data-story-id="2026122005">
         <img class="story-cover" src="imagenes/blog-la-huella.webp" alt="Boris and Velázquez look at a grade curve. One points to its flat stretch." width="900" height="600" loading="lazy" decoding="async">
         <div class="story-card-copy">
-          <p class="story-topic">Assessment practices</p>
+          <p class="story-topic">Workload and assessment</p>
           <h3><a href="la-huella-de-la-evaluacion.en.html">What grades reveal about assessment</a></h3>
           <p>From Antofagasta to Seville, grades preserve a record of how students were assessed.</p>
           <a class="story-read" href="la-huella-de-la-evaluacion.en.html" aria-label="Read story · What grades reveal about assessment">Read story</a>
         </div>
       </article>
+      <article class="story-card" id="sevilla" data-story-id="2026122201">
+        <img class="story-cover" src="imagenes/blog-esta-todito-ahi.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Credit recognition and quality assurance</p>
+          <h3><a href="datos-publicos-en-sevilla.en.html">It’s All There</a></h3>
+          <p>An MRI of a degree programme, using public data</p>
+          <a class="story-read" href="datos-publicos-en-sevilla.en.html" aria-label="Read story · It’s All There">Read story</a>
+        </div>
+      </article>
+      <article class="story-card" id="rediseno" data-story-id="2026122101">
+        <img class="story-cover" src="imagenes/blog-del-curso-al-plan.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Progression and persistence</p>
+          <h3><a href="del-curso-al-plan.en.html">Everyone’s Here</a></h3>
+          <p>Thirty credits on paper. In the second semester, about 56 hours of study a week.</p>
+          <a class="story-read" href="del-curso-al-plan.en.html" aria-label="Read story · Everyone’s Here">Read story</a>
+        </div>
+      </article>
+      <article class="story-card" id="estudio" data-story-id="2026122002">
+        <img class="story-cover" src="imagenes/blog-como-estudian-hora-marginal.webp" alt="A student holding a clock weighs what to spend an hour on: physics, calculus or chemistry." width="900" height="600" loading="lazy" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Workload and assessment</p>
+          <h3><a href="como-estudian-los-alumnos.en.html">How Do Students Study?</a></h3>
+          <p>Each lecturer had a calendar. The student had only one week.</p>
+          <a class="story-read" href="como-estudian-los-alumnos.en.html" aria-label="Read story · How Do Students Study?">Read story</a>
+        </div>
+      </article>
+      <article class="story-card" id="gestion" data-story-id="2026122001">
+        <img class="story-cover" src="imagenes/blog-origen-vac.webp" alt="A lecturer reaches for the missing steering wheel of a car made from a book, with three students behind him." width="900" height="600" decoding="async">
+        <div class="story-card-copy">
+          <p class="story-topic">Credit recognition and quality assurance</p>
+          <h3><a href="origen-de-vac.en.html">Driving a Degree Programme Without a Steering Wheel</a></h3>
+          <p>The plan set the arrival time. A steering wheel was taken for granted.</p>
+          <a class="story-read" href="origen-de-vac.en.html" aria-label="Read story · Driving a Degree Programme Without a Steering Wheel">Read story</a>
+        </div>
+      </article>
     </div>
+    <button type="button" class="blog-load-more" aria-controls="catalogo-historias" data-story-more hidden>Load more</button>
     <section class="blog-contribute" aria-labelledby="colabora">
       <h2 id="colabora">Contribute to the blog</h2>
       <p>Anyone wishing to share an experience in teaching, curriculum management or research can submit an idea or draft through the contact form, with their name and the topic of the story. The blog team will review each proposal with its author. Published stories will carry their authors' names.</p>

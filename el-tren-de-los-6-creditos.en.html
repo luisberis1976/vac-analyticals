@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sixty credits awarded for the first year of Engineering. The workload is another matter.">
+<title>The Six-Credit Tram | VAC Analyticals</title>
+<link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
+<style>:root {
+  color-scheme: light;
+  --paper: #f8f7f3;
+  --ink: #14233a;
+  --navy: #101f37;
+  --muted: #516077;
+  --teal: #005b50;
+  --mint: #b6f0d4;
+  --line: #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; line-height: 1.62; color: var(--ink); background: var(--paper); }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.08; letter-spacing: -.045em; }
+h1 { font-size: clamp(3rem, 7vw, 6.3rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+a { color: var(--teal); text-underline-offset: .23em; }
+a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip { position: fixed; inset: 8px auto auto 8px; transform: translateY(-160%); z-index: 3; padding: .6rem; background: white; }
+.skip:focus { transform: none; }
+
+.hero { background: radial-gradient(ellipse at 98% 5%, #20495a, transparent 62%), var(--navy); color: white; }
+.hero .wrap { padding-block: clamp(43px, 7vw, 86px); }
+.hero p { margin-top: 16px; max-width: 58ch; color: #dce8ee; font-size: 1.1rem; }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(25px, 6vw, 80px); padding-block: 44px 70px; }
+.contents {
+  position: sticky;
+  top: calc(var(--header-height, 78px) + 16px);
+  z-index: 1;
+  align-self: start;
+}
+.history-menu { position: relative; }
+.history-menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  background: var(--teal);
+  color: white;
+  font-weight: 730;
+  font-size: .9rem;
+  cursor: pointer;
+  list-style: none;
+}
+.history-menu summary::-webkit-details-marker { display: none; }
+.history-menu summary::after {
+  content: "";
+  width: .5em;
+  height: .5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-20%) rotate(45deg);
+}
+.history-menu[open] summary::after { transform: translateY(20%) rotate(225deg); }
+.history-menu summary:focus-visible { outline: 3px solid #ce6a31; outline-offset: 3px; }
+.history-menu nav {
+  position: absolute;
+  inset: calc(100% + 6px) auto auto 0;
+  width: 100%;
+  max-block-size: max(6rem, calc(100dvh - var(--header-height, 78px) - var(--contents-height, 44px) - 38px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d4e4df;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 10px 22px #12352a24;
+}
+.history-menu ul { list-style: none; margin: 0; padding: 5px; font-size: .88rem; }
+.history-menu a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+.history-menu a:hover, .history-menu a:focus-visible { background: #edf4f2; text-decoration: underline; }
+.history-menu a:focus-visible { outline-offset: -2px; }
+.chapter > p { margin-top: .9em; }
+.sources { font-size: .87rem; color: var(--muted); }
+.figure { margin-top: 21px; padding: 17px; background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+figcaption { margin-top: 11px; font-size: .8rem; color: var(--muted); }
+.control-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.control-comparison img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.control-comparison span { display: block; margin-top: 7px; color: var(--teal); font-size: .9rem; font-weight: 700; }
+@media (max-width: 540px) { .control-comparison { grid-template-columns: 1fr; } }
+
+.shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
+.shape { display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; padding: 9px; border-radius: 7px; font-size: .79rem; font-weight: 690; }
+.shape { background: #eef5f1; --bar: #296c57; }
+.shape:nth-child(2) { background: #fbf2dc; --bar: #90642a; }
+.shape:nth-child(3) { background: #f9edeb; --bar: #a23c31; }
+.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 3px; width: min(100%, 118px); height: 49px; border-bottom: 1px solid #798596; }
+.bars i { display: block; height: calc(var(--height) * 1%); background: var(--bar); border-radius: 2px 2px 0 0; }
+footer { background: var(--navy); padding-block: 20px; color: white; }
+footer a { color: var(--mint); }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 22px; }
+  .contents {
+    top: var(--header-height, 78px);
+    padding-block: 7px;
+    background: var(--paper);
+  }
+  .history-menu { width: min(100%, 18rem); }
+  .chapter { scroll-margin-top: var(--contents-height, 58px); }
+}
+@media (max-width: 400px) {
+  .shape { padding: 5px; }
+  .shapes { gap: 5px; }
+}
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .32em; }
+.story-list { padding-block: 36px 64px; }
+.story-list h2 { margin-bottom: 18px; }
+.story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 28px); }
+.story-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #14233a0c;
+}
+.story-cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #005b50; }
+.story-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: clamp(16px, 2.4vw, 26px);
+}
+.story-topic { color: var(--teal); font-weight: 700; font-size: .88rem; }
+.story-card h3 { margin: 0; font: 500 1.55rem/1.13 Georgia, "Times New Roman", serif; }
+.story-card h3 a { color: var(--ink); }
+.story-card-copy > p:not(.story-topic) { color: var(--muted); }
+.story-read { margin-top: auto; padding-top: 8px; font-size: .9rem; font-weight: 700; }
+.blog-contribute { margin-top: 36px; padding: clamp(20px, 3vw, 32px); border-radius: 12px; background: #edf4f2; }
+.blog-contribute h2 { margin-bottom: 10px; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.blog-contribute p { max-width: 72ch; }
+@media (max-width: 880px) {
+  .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .story-list { padding-top: 24px; }
+  .story-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.story-hero h1 { max-width: 28ch; font-size: clamp(2.25rem, 5.1vw, 4.4rem); }
+.story-hero .story-topic { margin: 0 0 9px; color: var(--mint); }
+.story-hero a { display: inline-block; color: var(--mint); margin-bottom: 16px; }
+.story-hero-illustrated { position: relative; isolation: isolate; background: #101f37; }
+.story-hero-illustrated::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(66%, 1160px);
+  background-image: linear-gradient(90deg, #101f37 0%, #101f37e8 16%, #101f3766 43%, #101f370d 76%), url("imagenes/blog-el-tren-de-los-6-creditos.webp");
+  background-position: center, 60% 50%; background-size: cover; background-repeat: no-repeat;
+}
+.story-hero-illustrated .wrap { padding-block: clamp(3rem, 5vw, 5.2rem); }
+.story-hero-illustrated h1 { max-width: min(13ch, 54%); }
+.story-hero-illustrated .story-deck { max-width: 48%; }
+@media (max-width: 820px) {
+  .story-hero-illustrated::before {
+    inset: auto 0 0; width: 100%; height: clamp(10.75rem, 49vw, 18rem);
+    background-image: linear-gradient(180deg, #101f37 0%, #101f3755 21%, #101f3705 60%), url("imagenes/blog-el-tren-de-los-6-creditos.webp");
+    background-position: center, 60% 50%;
+  }
+  .story-hero-illustrated .wrap { padding-top: 2rem; padding-bottom: calc(clamp(10.75rem, 49vw, 18rem) + .9rem); }
+  .story-hero-illustrated h1 { max-width: 24ch; }
+  .story-hero-illustrated .story-deck { max-width: 44ch; }
+}
+.chapter > p:first-child { margin-top: 0; }
+.chapter { max-width: 74ch; }
+.history-menu a[aria-current="page"] { background: #edf4f2; font-weight: 700; }
+.story-next { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+.blog-notes { display: grid; gap: 10px; margin-top: 24px; }
+</style><style>html {
+  scroll-padding-top: calc(var(--header-height, 78px) + 16px);
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f8f7f3;
+  color: #14233a;
+  box-shadow: 0 1px 0 #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+}
+.site-header-inner {
+  width: min(1180px, calc(100% - 64px));
+  min-height: 78px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-block: 12px;
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.12rem;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.site-mark {
+  inline-size: 36px;
+  block-size: 36px;
+  flex: none;
+  border-radius: 8px;
+  background-color: #005b50;
+  background-image: url("data:image/webp;base64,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");
+  background-position: center;
+  background-size: cover;
+}
+.site-mark i { display: none; }
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 25px;
+  font-size: .91rem;
+  font-weight: 650;
+}
+.site-header a { color: inherit; text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus-visible { text-decoration: underline; }
+@media (max-width: 680px) {
+  .site-header-inner {
+    width: calc(100% - 32px);
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .site-nav { gap: 8px 18px; font-size: .87rem; }
+}
+
+.site-language {
+  display: inline-flex;
+  flex: none;
+}
+.site-language .language-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 86px;
+  padding: 3px 8px;
+  border: 1px solid var(--language-border, #36665d);
+  border-radius: 8px;
+  background: #fff;
+  color: #004e45;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-language .language-button:hover,
+.site-language .language-button:focus-visible {
+  background: #e2eee9;
+  text-decoration: none;
+}
+.site-language .language-button:focus-visible {
+  outline: 2px solid #005b50;
+  outline-offset: 2px;
+}
+.site-language .language-button [aria-current] {
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: #005b50;
+  color: #fff;
+}
+</style><style>
+.site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
+</style>
+<style>
+.chapter h2 { margin: 1.5em 0 .45em; font: 700 clamp(1.55rem, 3vw, 2rem)/1.2 Georgia, serif; }
+.chapter .story-dialogue { padding-left: 1rem; border-left: 3px solid var(--teal); }
+
+.story-illustration img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.story-illustration figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted, #516077); }
+</style><style>
+.story-graphic .story-graphic-trigger { display: inline-block; }
+.story-graphic > a { width: 100%; }
+.story-graphic-enlarge { display: inline-block; margin-top: .4rem; font-size: .875rem; }
+.story-graphic-dialog { box-sizing: border-box; width: min(94vw, 1220px); max-width: none; max-height: 92vh;
+  border: 1px solid var(--line); border-radius: 12px; background: white; padding: 12px; }
+.story-graphic-dialog::backdrop { background: #101f37dc; }
+.story-graphic-dialog form { margin: 0 0 .5rem; }
+.story-graphic-dialog button { font: inherit; }
+.story-graphic-view { max-height: 80vh; overflow: auto; }
+.story-graphic-view img { display: block; width: 100%; min-width: 680px; height: auto; }
+.story-graphic-dialog[data-wide="true"] img { min-width: 900px; }
+.story-deck { margin-top: .8rem; max-width: 44ch; color: #dbe7f1; font: 400 clamp(1.05rem,1.6vw,1.3rem)/1.45 Georgia, "Times New Roman", serif; }
+.story-close { margin-top: 1.6rem; font: 400 1.15rem/1.55 Georgia, "Times New Roman", serif; color: var(--teal, #005b50); }
+.story-sources { margin-top: 1rem; font-size: .9rem; color: var(--muted, #516077); }
+.story-epilogue { margin-top: clamp(2.6rem, 6vw, 4.3rem); padding: clamp(1.35rem, 4vw, 2.35rem); background: #f1eee5; border: 1px solid #e6e0d3; border-inline-start: 4px solid var(--teal); border-radius: 0 12px 12px 0; color: var(--ink); font: clamp(1.09rem, 2.4vw, 1.23rem)/1.64 Georgia, "Times New Roman", serif; }
+.story-epilogue h2 { margin: 0 0 .75rem; color: var(--teal); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.65rem, 3.4vw, 2.15rem); }
+.story-epilogue p + p { margin-top: .7em; }
+.story-epilogue .epilogue-eureka { font-size: 1.16em; font-weight: 700; }
+</style>
+<style>
+.story-week-figure .wk-panels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px 22px 8px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.wk-panel h3{margin:0 0 2px;font:600 15px/1.3 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.wk-panel p{margin:0 0 12px;font:13px/1.4 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.wk-panel p strong{color:var(--ink);font-size:22px;font-family:Georgia,serif;font-weight:400}
+.wk-grid{display:grid;grid-template-columns:38px repeat(7,1fr);gap:2px;font:11px/1 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.wk-day{text-align:center;padding-bottom:4px}
+.wk-hour{text-align:right;padding-right:6px;align-self:start;transform:translateY(-5px)}
+.wk-cell{height:14px;background:#eef1f4;border-radius:2px}
+.wk-plan{background:#296c57}
+.wk-extra{background:#a23c31}
+.wk-free{background:#fff;box-shadow:inset 0 0 0 1.5px #296c57}
+.wk-legend i.wk-free-key{background:#fff;box-shadow:inset 0 0 0 1.5px #296c57}
+.wk-legend{display:flex;gap:18px;flex-wrap:wrap;padding:12px 22px 0;font:13px/1.3 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.wk-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.story-week-figure .wk-panels.wk-two{grid-template-columns:repeat(2,1fr)}
+.wk-half-plan{background:linear-gradient(180deg,#296c57 50%,#eef1f4 50%)}
+.wk-half-mix{background:linear-gradient(180deg,#296c57 50%,#a23c31 50%)}
+@media (max-width:860px){.story-week-figure .wk-panels,.story-week-figure .wk-panels.wk-two{grid-template-columns:1fr;padding:16px}}
+.tren-ticket { max-width: 32rem; margin: 1.25rem auto; }
+.tren-ticket table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tren-ticket caption { color: var(--teal); text-align: left; font-weight: 700; padding-bottom: .4rem; }
+.tren-ticket th, .tren-ticket td { text-align: left; padding: .3rem 0; }
+.tren-ticket td { text-align: right; }
+.tren-ticket tr:last-child { border-top: 1px solid var(--line); }
+.tren-ticket .tren-cuatri th { padding-top: .7rem; color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.tren-ticket .tren-hl th, .tren-ticket .tren-hl td { background: #fbefd0; font-weight: 700; }
+.tren-ticket .tren-hl th { padding-left: .5rem; border-inline-start: 3px solid #e3b23c; }
+.tren-ticket .tren-hl td { padding-right: .5rem; }
+.tren-ticket th[scope="row"] { font-weight: 400; }
+.tren-ticket .tren-total th { font-weight: 700; }
+.tren-ticket-2 { max-width: 36rem; }
+.tren-ticket-2 thead th { color: var(--muted); font-size: .8rem; font-weight: 700; text-align: right; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+.tren-ticket-2 thead th:first-child { text-align: left; }
+.tren-ticket-2 td { padding-left: 1rem; }
+.tren-ticket-2 td:last-child { color: var(--ink); }
+.tren-meme { max-width: 28rem; margin: 1rem auto; }
+.tren-meme a { width: 100%; }
+</style>
+<script src="historias.js" defer></script>
+<link rel="alternate" hreflang="es" href="el-tren-de-los-6-creditos.html">
+<link rel="alternate" hreflang="en" href="el-tren-de-los-6-creditos.en.html">
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.en.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.en.html#inicio">Home</a>
+      <a href="index.en.html#metodologia">Analytics</a>
+      <a href="index.en.html#publicaciones">Research stories</a>
+      <a href="sobre-nosotros.en.html">About us</a>
+      <a href="experiencias.en.html">Experiences</a>
+      <a href="historia.en.html" aria-current="page">Blog</a>
+      <a href="contacto.en.html">Contact</a>
+      <span class="site-language" role="group" aria-label="Language"><a class="language-button" href="el-tren-de-los-6-creditos.html" hreflang="es" aria-label="Change language to Spanish"><span lang="es">ES</span><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></a></span>
+      </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="hero story-hero story-hero-illustrated">
+    <div class="wrap">
+      <a href="historia.en.html">Back to the blog</a>
+      <p class="story-topic">Workload and assessment · <time datetime="2026-12-23">23 December 2026</time></p>
+      <h1>The Six-Credit Tram</h1>
+      <p class="story-deck">Sixty credits on the enrolment form. Around 120 to pass.</p>
+    </div>
+  </div>
+  <div class="wrap layout">
+    <aside class="contents">
+      <details class="history-menu">
+        <summary>Explore stories</summary>
+        <nav aria-label="Blog stories">
+          <ul data-story-menu="">
+          <li><a href="historia.en.html">All stories</a></li></ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="chapter" data-story-id="2026122301">
+      <h2>September. It all fits</h2>
+      <p>I enrolled in first-year Electrical Engineering at the Polytechnic School in Seville. The form was immaculate. There was even room left to sign.</p>
+      <figure class="figure tren-ticket">
+        <table>
+          <caption>Enrolment form · First-year Electrical Engineering</caption>
+          <tbody>
+            <tr class="tren-cuatri"><th scope="rowgroup" colspan="2">First semester</th></tr>
+            <tr><th scope="row">Engineering Drawing</th><td>6</td></tr>
+            <tr class="tren-hl"><th scope="row">Physics I</th><td>6</td></tr>
+            <tr><th scope="row">Computing</th><td>6</td></tr>
+            <tr><th scope="row">Mathematics I</th><td>6</td></tr>
+            <tr><th scope="row">General Chemistry</th><td>6</td></tr>
+            <tr class="tren-cuatri"><th scope="rowgroup" colspan="2">Second semester</th></tr>
+            <tr><th scope="row">Construction and Surveying</th><td>6</td></tr>
+            <tr><th scope="row">Business</th><td>6</td></tr>
+            <tr class="tren-hl"><th scope="row">Physics II</th><td>6</td></tr>
+            <tr><th scope="row">Mathematics II</th><td>6</td></tr>
+            <tr class="tren-hl"><th scope="row">Electrical Technology</th><td>6</td></tr>
+            <tr class="tren-total"><th scope="row">Year total</th><td><strong>60 créditos</strong></td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>A meme about the school was doing the rounds in the introductory course. In the first picture, Homer crossed a river of rainbows. In the second, the same river was full of skulls. We all laughed. We had just arrived and still had time.</p>
+
+      <h2>February. The trolley problem</h2>
+      <p>In February I had Physics II and Electrical Technology. Both were worth six credits. Between them they swallowed the week, and the other three courses shared whatever was left.</p>
+      <p>We had the trolley problem, Polytechnic School edition.</p>
+      <figure class="figure story-illustration story-graphic">
+        <a href="imagenes/blog-el-tren-de-los-6-creditos-tranvia.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-el-tren-de-los-6-creditos-tranvia.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="In a three-panel comic, a student faces a points lever between failing Physics and failing Electrical Technology. A yellow tram derails across both tracks.">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+      </figure>
+      <p>There wasn’t much to choose. The tram went down both tracks.</p>
+      <p>There was a lever, and we used it our way. You enrolled in both courses, stopped going to one and never showed up for its exam. It was triage. The group chat kept score.</p>
+      <figure class="figure story-illustration story-graphic tren-meme">
+        <a href="imagenes/blog-el-tren-de-los-6-creditos-recuento.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-el-tren-de-los-6-creditos-recuento.webp" width="898" height="897" loading="lazy" decoding="async" alt="Among Us characters line up. The caption jokes that none of them passed.">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+        <figcaption>Meme by @memetecnica.</figcaption>
+      </figure>
+      <p>Years later, Norge, who taught us Physics II, showed me <a href="https://doi.org/10.1080/03075079.2025.2571640" target="_blank" rel="noopener noreferrer">the study’s figures</a>. For Electrical Engineering students, the estimated workload for passing those two courses was equivalent to about <strong>32 credits of study</strong>. The programme awarded 12. More than half the students enrolled in each course never sat the exam.</p>
+      <p>The estimated workload for passing the whole first year was about 120 credits. The toughest course wasn’t even in February. Physics I, in the first semester, took about twenty. I checked the figures again. The enrolment form said 60. The course guide said 60. The programme specification said 60. The 120 never made it into the paperwork. They were all there in the week.</p>
+      <figure class="figure tren-ticket tren-ticket-2">
+          <table>
+            <caption>The same form, with the estimated workload needed to pass</caption>
+            <thead><tr><th scope="col">Course</th><th scope="col">Awarded</th><th scope="col">Estimated workload</th></tr></thead>
+            <tbody>
+              <tr class="tren-cuatri"><th scope="rowgroup" colspan="3">First semester · workload ≈ 58.3</th></tr>
+              <tr><th scope="row">Engineering Drawing</th><td>6</td><td>7.6</td></tr>
+              <tr class="tren-hl"><th scope="row">Physics I</th><td>6</td><td>20.3</td></tr>
+              <tr><th scope="row">Computing</th><td>6</td><td>10.7</td></tr>
+              <tr><th scope="row">Mathematics I</th><td>6</td><td>12.9</td></tr>
+              <tr><th scope="row">General Chemistry</th><td>6</td><td>6.8</td></tr>
+              <tr class="tren-cuatri"><th scope="rowgroup" colspan="3">Second semester · workload ≈ 61.5</th></tr>
+              <tr><th scope="row">Construction and Surveying</th><td>6</td><td>9.7</td></tr>
+              <tr><th scope="row">Business</th><td>6</td><td>6.1</td></tr>
+              <tr class="tren-hl"><th scope="row">Physics II</th><td>6</td><td>15.2</td></tr>
+              <tr><th scope="row">Mathematics II</th><td>6</td><td>13.7</td></tr>
+              <tr class="tren-hl"><th scope="row">Electrical Technology</th><td>6</td><td>16.9</td></tr>
+              <tr class="tren-total"><th scope="row">Year total</th><td><strong>60</strong></td><td><strong>≈ 120</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>Estimated workload in credits for passing each course in Electrical Engineering, 2015–2020 (SHE 2026a).</figcaption>
+        </figure>
+
+
+      <h2>March. My body keeps the books</h2>
+      <p>The enrolment form said 60. My body was keeping a different set of books.</p>
+      <figure class="figure story-week-figure">
+       <div class="wk-panels wk-two">
+        <div class="wk-panel"><h3>What the timetable expected</h3><p><strong>37.5 h</strong> · 30 credits</p><div class="wk-grid" role="img" aria-label="Expected: 37.5 hours, Monday to Friday from 09:00 to 16:30, with the weekend free."><span></span><span class="wk-day">Mon</span><span class="wk-day">Tue</span><span class="wk-day">Wed</span><span class="wk-day">Thu</span><span class="wk-day">Fri</span><span class="wk-day">Sat</span><span class="wk-day">Sun</span><span class="wk-hour">8:00</span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour">10:00</span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour">12:00</span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour">14:00</span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour">16:00</span><span class="wk-cell wk-half-plan"></span><span class="wk-cell wk-half-plan"></span><span class="wk-cell wk-half-plan"></span><span class="wk-cell wk-half-plan"></span><span class="wk-cell wk-half-plan"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour">18:00</span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour">20:00</span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour">22:00</span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span></div></div>
+        <div class="wk-panel"><h3>What it took to pass</h3><p><strong>≈ 77 h</strong> · ≈ 61.5 credits</p><div class="wk-grid" role="img" aria-label="Estimated workload to pass: about 77 hours. The original 37.5 hours Monday to Friday, an extra three and a half hours each weekday until 20:00, and eleven hours on each weekend day."><span></span><span class="wk-day">Mon</span><span class="wk-day">Tue</span><span class="wk-day">Wed</span><span class="wk-day">Thu</span><span class="wk-day">Fri</span><span class="wk-day">Sat</span><span class="wk-day">Sun</span><span class="wk-hour">8:00</span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour">10:00</span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour">12:00</span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour">14:00</span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-plan"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour">16:00</span><span class="wk-cell wk-half-mix"></span><span class="wk-cell wk-half-mix"></span><span class="wk-cell wk-half-mix"></span><span class="wk-cell wk-half-mix"></span><span class="wk-cell wk-half-mix"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour">18:00</span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-cell wk-extra"></span><span class="wk-hour">20:00</span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour">22:00</span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-hour"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span><span class="wk-cell"></span></div></div>
+       </div>
+       <div class="wk-legend"><span><i style="background:#296c57"></i>Hours implied by the credits awarded</span><span><i style="background:#a23c31"></i>Hours beyond those credits</span></div>
+       <figcaption>First-year Electrical Engineering, second semester, Polytechnic School of Seville. The distribution of hours is illustrative. The totals reflect the credits on the enrolment form and the workload estimated in <a href="https://doi.org/10.1080/03075079.2025.2571640" target="_blank" rel="noopener noreferrer">SHE 2026a</a>, using 25 hours per credit and about 20 weeks per semester.</figcaption>
+      </figure>
+      <p>To keep up with the programme, every day needed another day.</p>
+      <p>By March I was sleeping less, eating standing up and studying with the feeling that I was always one topic behind. This was doing the rounds in the group chat.</p>
+      <figure class="figure story-illustration story-graphic tren-meme">
+        <a href="imagenes/blog-el-tren-de-los-6-creditos-estres.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-el-tren-de-los-6-creditos-estres.webp" width="911" height="901" loading="lazy" decoding="async" alt="Two images of the same actor compare a Polytechnic student early in the degree and now, wearing clown make-up.">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+        <figcaption>Meme by @memetecnica.</figcaption>
+      </figure>
+      <p>Nobody took it as a joke. It was a medical report.</p>
+      <p><strong>Stress was a perfectly reasonable response to figures that didn’t add up.</strong> By then, skipping one exam was the only way to make room for another.</p>
+
+      <h2>Norge’s class</h2>
+      <p>Norge taught Physics II with Irodov tucked under his arm. A meme showing two characters hugging the book went around the corridors. Apparently the experience had made us grow up. In June we were still waiting to see the results.</p>
+      <p>The course assessed theory and lab work separately. You had to pass both. Miss a lab and the exam timetable could still be full, but you already knew how the course would end. The flu, meanwhile, still hadn’t read the course handbook.</p>
+      <p>At another school in the same university, Physics II was also called Physics II and was worth the same six credits. In <a href="https://www.us.es/estudiar/que-estudiar/oferta-de-grados/grado-en-ingenieria-de-tecnologias-industriales/2030008" target="_blank" rel="noopener noreferrer">Industrial Technologies</a>, its estimated workload was about five credits and 86% passed. In <a href="https://www.us.es/estudiar/que-estudiar/oferta-de-grados/grado-en-ingenieria-electrica/2000008" target="_blank" rel="noopener noreferrer">Electrical Engineering</a> it was about fifteen, and fewer than a third passed.</p>
+      <figure class="figure story-illustration story-graphic">
+        <a href="imagenes/blog-el-tren-de-los-6-creditos-norge.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-el-tren-de-los-6-creditos-norge.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Norge points to two Physics II courses on the board. Both award six credits, and the workload bar for the Polytechnic School is much longer.">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+      </figure>
+      <p class="story-dialogue">“So why are they both worth six?”</p>
+      <p class="story-dialogue">“Because Bologna asked us to count hours, and here we counted courses. Six each, and make it add up to sixty.”</p>
+      <p>Norge put the two rows side by side again. The cohorts came in with different preparation and were assessed differently. The six stayed in the same column.</p>
+
+      <h2>June. Another Thursday</h2>
+      <p>Every course published its exam calendar well in advance. As early as April, I knew June would come up one Thursday short.</p>
+      <p>There was enough coffee to keep me studying late. By then it was being administered.</p>
+      <p>I walked out of Physics II convinced I’d done well. On the first step I remembered a sign. By the time I reached the bottom, that sign was worth the entire exam.</p>
+      <figure class="figure story-illustration story-graphic tren-meme">
+        <a href="imagenes/blog-el-tren-de-los-6-creditos-signo.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-el-tren-de-los-6-creditos-signo.webp" width="874" height="796" loading="lazy" decoding="async" alt="A startled man smoking. The meme describes leaving an exam and remembering a mistake that could cost an entire problem.">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+        <figcaption>Meme by @memetecnica.</figcaption>
+      </figure>
+
+      <h2>September. Here we go again</h2>
+      <p>In September I went back through the same door.</p>
+      <figure class="figure story-illustration story-graphic tren-meme">
+        <a href="imagenes/blog-el-tren-de-los-6-creditos-regreso.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-el-tren-de-los-6-creditos-regreso.webp" width="899" height="634" loading="lazy" decoding="async" alt="A man faces the entrance to the Higher Polytechnic School. The subtitle says, “Ah shit, here we go again.”">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+        <figcaption>Meme by @memetecnica.</figcaption>
+      </figure>
+      <p>Another course joined the list of retakes. The group chat welcomed it like this.</p>
+      <figure class="figure story-illustration story-graphic tren-meme">
+      <a href="imagenes/blog-el-tren-de-los-6-creditos-repetidas.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+        <img src="imagenes/blog-el-tren-de-los-6-creditos-repetidas.webp" width="888" height="832" loading="lazy" decoding="async" alt="A group welcomes a newcomer. The captions identify the group as courses being retaken and the newcomer as the latest course to join them.">
+        <span class="story-graphic-enlarge">Enlarge image</span>
+      </a>
+      <figcaption>Meme by @memetecnica.</figcaption>
+    </figure>
+      <p>Retaking a course had one advantage. I already knew how to get to the classroom. The downside was that I now had to be in another one as well.</p>
+
+      <p class="story-sources">Study: <a href="https://doi.org/10.1080/03075079.2025.2571640" target="_blank" rel="noopener noreferrer">SHE 2026a</a></p>
+      <p class="story-sources">Fictional narrator, real data. The study workload needed to pass each course is expressed in credits, as estimated in SHE 2026a for engineering degrees at the University of Seville, 2015–2020. The memes are by @memetecnica and are included as testimony.</p>
+
+      <section class="story-epilogue" aria-labelledby="epilogo">
+        <h2 id="epilogo">Epilogue</h2>
+        <p>I went back to the enrolment office to ask if I could take my remaining first-year courses alongside the second-year ones. The clerk ran a finger down the credits, added them up and handed the form back.</p>
+        <figure class="figure story-illustration story-graphic">
+          <a href="imagenes/blog-el-tren-de-los-6-creditos-ventanilla.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+            <img src="imagenes/blog-el-tren-de-los-6-creditos-ventanilla.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="At the enrolment counter, a tired student holds a course form while a smiling clerk points to its boxes.">
+            <span class="story-graphic-enlarge">Enlarge image</span>
+          </a>
+        </figure>
+        <p class="story-dialogue epilogue-eureka">“It says here it all fits.”</p>
+      </section>
+
+
+      <nav class="story-next" aria-label="Keep reading" data-story-next="">
+        <a href="historia.en.html">All stories</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><a href="index.en.html">Back to VAC Analyticals</a></div></footer>
+<script>
+  const header = document.querySelector('.site-header');
+  const updateHeader = () => document.documentElement.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  updateHeader();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeader).observe(header);
+</script>
+<dialog class="story-graphic-dialog" aria-label="Enlarged image">
+  <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  <div class="story-graphic-view" tabindex="0"><img alt=""></div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector('.story-graphic-dialog');
+  if (typeof dialog.showModal !== 'function') return;
+  const image = dialog.querySelector('img');
+  for (const link of document.querySelectorAll('.story-graphic-trigger')) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      dialog.dataset.wide = String(!!link.closest(".story-graphic-malla"));
+      image.alt = link.querySelector('img')?.alt || link.dataset.alt;
+      dialog.showModal();
+      dialog.querySelector('.story-graphic-view').scrollTo(0, 0);
+    });
+  }
+  dialog.addEventListener('close', () => image.removeAttribute('src'));
+})();
+</script></body>
+</html>

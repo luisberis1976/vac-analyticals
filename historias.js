@@ -1,11 +1,12 @@
 'use strict';
 
 (() => {
-  // Add new stories here in reading order. Each language has its own title, URL and description.
+  // Add new stories in reading order, with their publication date (YYYY-MM-DD) and localised topics.
   const catalogue = [
   {
     "id": "gestion",
     "code": "2026122001",
+    "published": "2026-12-20",
     "image": {
       "src": "imagenes/blog-origen-vac.webp",
       "width": 900,
@@ -14,14 +15,14 @@
     "es": {
       "url": "origen-de-vac.html",
       "title": "Conducir un plan de estudios sin volante",
-      "topic": "Gestión curricular",
+      "topic": "Reconocimiento y calidad",
       "description": "El plan fijaba la hora de llegada. El volante se daba por supuesto.",
       "alt": "Un profesor busca el volante de un auto hecho de un libro, con tres estudiantes detrás."
     },
     "en": {
       "url": "origen-de-vac.en.html",
       "title": "Driving a Degree Programme Without a Steering Wheel",
-      "topic": "Curriculum management",
+      "topic": "Credit recognition and quality assurance",
       "description": "The plan set the arrival time. A steering wheel was taken for granted.",
       "alt": "A lecturer reaches for the missing steering wheel of a car made from a book, with three students behind him."
     }
@@ -29,6 +30,7 @@
   {
     "id": "estudio",
     "code": "2026122002",
+    "published": "2026-12-20",
     "image": {
       "src": "imagenes/blog-como-estudian-hora-marginal.webp",
       "width": 900,
@@ -37,14 +39,14 @@
     "es": {
       "url": "como-estudian-los-alumnos.html",
       "title": "¿Cómo estudian los alumnos?",
-      "topic": "Aprendizaje y carga académica",
+      "topic": "Carga y evaluación",
       "description": "Cada profesor tenía su calendario. El estudiante tenía una sola semana.",
       "alt": "Un estudiante con un reloj decide si dedicar una hora a Física, Cálculo o Química."
     },
     "en": {
       "url": "como-estudian-los-alumnos.en.html",
       "title": "How Do Students Study?",
-      "topic": "Learning and workload",
+      "topic": "Workload and assessment",
       "description": "Each lecturer had a calendar. The student had only one week.",
       "alt": "A student holding a clock weighs what to spend an hour on: physics, calculus or chemistry."
     }
@@ -52,6 +54,7 @@
   {
     "id": "rediseno",
     "code": "2026122101",
+    "published": "2026-12-21",
     "image": {
       "src": "imagenes/blog-del-curso-al-plan.webp",
       "width": 1440,
@@ -60,14 +63,14 @@
     "es": {
       "url": "del-curso-al-plan.html",
       "title": "Ya están todos",
-      "topic": "Progresión estudiantil",
+      "topic": "Progresión y permanencia",
       "description": "Treinta créditos en el papel. En segundo semestre, unas 56 horas de estudio a la semana.",
       "alt": ""
     },
     "en": {
       "url": "del-curso-al-plan.en.html",
       "title": "Everyone’s Here",
-      "topic": "Student progression",
+      "topic": "Progression and persistence",
       "description": "Thirty credits on paper. In the second semester, about 56 hours of study a week.",
       "alt": ""
     }
@@ -75,6 +78,7 @@
   {
     "id": "sevilla",
     "code": "2026122201",
+    "published": "2026-12-22",
     "image": {
       "src": "imagenes/blog-esta-todito-ahi.webp",
       "width": 1440,
@@ -83,14 +87,14 @@
     "es": {
       "url": "datos-publicos-en-sevilla.html",
       "title": "Está todito ahí",
-      "topic": "Datos académicos",
+      "topic": "Reconocimiento y calidad",
       "description": "La resonancia magnética de un plan de estudios, con datos públicos",
       "alt": ""
     },
     "en": {
       "url": "datos-publicos-en-sevilla.en.html",
       "title": "It’s All There",
-      "topic": "Academic data",
+      "topic": "Credit recognition and quality assurance",
       "description": "An MRI of a degree programme, using public data",
       "alt": ""
     }
@@ -98,6 +102,7 @@
   {
     "id": "evaluacion",
     "code": "2026122005",
+    "published": "2026-12-22",
     "image": {
       "src": "imagenes/blog-la-huella.webp",
       "width": 900,
@@ -106,23 +111,48 @@
     "es": {
       "url": "la-huella-de-la-evaluacion.html",
       "title": "La huella de la evaluación",
-      "topic": "Prácticas de evaluación",
+      "topic": "Carga y evaluación",
       "description": "De Antofagasta a Sevilla, las notas guardan la memoria de cómo se evaluó.",
       "alt": "Boris y Velázquez miran una curva de notas. Uno señala el tramo horizontal."
     },
     "en": {
       "url": "la-huella-de-la-evaluacion.en.html",
       "title": "What grades reveal about assessment",
-      "topic": "Assessment practices",
+      "topic": "Workload and assessment",
       "description": "From Antofagasta to Seville, grades preserve a record of how students were assessed.",
       "alt": "Boris and Velázquez look at a grade curve. One points to its flat stretch."
+    }
+  },
+  {
+    "id": "el-tren-de-los-6-creditos",
+    "code": "2026122301",
+    "published": "2026-12-23",
+    "image": {
+      "src": "imagenes/blog-el-tren-de-los-6-creditos.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    "es": {
+      "url": "el-tren-de-los-6-creditos.html",
+      "title": "El tren de los 6 créditos",
+      "topic": "Carga y evaluación",
+      "description": "Sesenta créditos en la matrícula. Unos 120 para aprobar.",
+      "alt": "Un estudiante intenta alcanzar un tranvía cargado de libros."
+    },
+    "en": {
+      "url": "el-tren-de-los-6-creditos.en.html",
+      "title": "The Six-Credit Tram",
+      "topic": "Workload and assessment",
+      "description": "Sixty credits on the enrolment form. Around 120 to pass.",
+      "alt": "A student tries to catch a tram loaded with books."
     }
   }
 ];
 
   const language = document.documentElement.lang.toLowerCase().split('-')[0] === 'en' ? 'en' : 'es';
-  const labels = language === 'en' ? { read: 'Read story', next: 'Next story' }
-    : { read: 'Leer historia', next: 'Siguiente historia' };
+  const labels = language === 'en'
+    ? { read: 'Read story', next: 'Next story', all: 'All', shown: (seen, total) => `${seen} of ${total} stories` }
+    : { read: 'Leer historia', next: 'Siguiente historia', all: 'Todas', shown: (seen, total) => `${seen} de ${total} historias` };
   const stories = catalogue.filter(entry => entry[language]);
   const filename = location.pathname.split('/').pop();
   const storyCode = document.querySelector('article.chapter')?.dataset.storyId;
@@ -169,6 +199,57 @@
     return card;
   }
 
+  function renderCatalogue(grid) {
+    const filters = document.querySelector('[data-story-filters]');
+    const more = document.querySelector('[data-story-more]');
+    const status = document.querySelector('[data-story-status]');
+    const pageSize = 12;
+    const recentFirst = [...stories].reverse().sort((a, b) =>
+      (b.published ?? '').localeCompare(a.published ?? ''));
+    if (!filters || !more || !status) {
+      grid.replaceChildren(...recentFirst.map(cardFor));
+      return;
+    }
+    const topics = [...new Set(recentFirst.map(entry => entry[language].topic).filter(Boolean))]
+      .sort(new Intl.Collator(language).compare);
+    let matching = recentFirst;
+    let shown = 0;
+
+    function showNextBatch() {
+      const cards = matching.slice(shown, shown + pageSize)
+        .map((entry, index) => cardFor(entry, shown + index));
+      grid.append(...cards);
+      shown += cards.length;
+      more.hidden = shown >= matching.length;
+      status.textContent = labels.shown(shown, matching.length);
+      return cards;
+    }
+
+    function selectTopic(topic, selected) {
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+      matching = topic === null ? recentFirst : recentFirst.filter(entry => entry[language].topic === topic);
+      shown = 0;
+      grid.replaceChildren();
+      showNextBatch();
+    }
+
+    const buttons = [null, ...topics].map(topic => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = topic ?? labels.all;
+      button.setAttribute('aria-controls', grid.id);
+      button.addEventListener('click', () => selectTopic(topic, button));
+      return button;
+    });
+    filters.append(...buttons);
+    filters.hidden = topics.length < 2;
+    more.addEventListener('click', () => {
+      const cards = showNextBatch();
+      cards[0]?.querySelector('h3 a')?.focus();
+    });
+    selectTopic(null, buttons[0]);
+  }
+
   const grid = document.querySelector('[data-story-cards]');
   if (grid) {
     const section = location.hash.slice(1);
@@ -184,7 +265,7 @@
       location.replace(url);
       return;
     }
-    grid.replaceChildren(...stories.map(cardFor));
+    renderCatalogue(grid);
   }
 
   const menu = document.querySelector('[data-story-menu]');
