@@ -146,6 +146,30 @@
       "description": "Sixty credits on the enrolment form. Around 120 to pass.",
       "alt": "A student tries to catch a tram loaded with books."
     }
+  },
+  {
+    "id": "bolonia-a-la-sevillana",
+    "code": "2026122302",
+    "published": "2026-12-24",
+    "image": {
+      "src": "imagenes/blog-bolonia-a-la-sevillana.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    "es": {
+      "url": "bolonia-a-la-sevillana.html",
+      "title": "Bolonia a la sevillana",
+      "topic": "Rediseño y costos",
+      "description": "Seis créditos por asignatura. El precio, según el intento.",
+      "alt": "Un profesor sella un 6 en cada casilla de una pizarra mientras Norge, de brazos cruzados, lo mira."
+    },
+    "en": {
+      "url": "bolonia-a-la-sevillana.en.html",
+      "title": "Bologna, Seville Style",
+      "topic": "Curriculum redesign and costs",
+      "description": "Six credits per course. The price depends on the attempt.",
+      "alt": "A professor stamps a 6 in every box on a board while Norge watches with his arms crossed."
+    }
   }
 ];
 

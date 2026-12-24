@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bologna asked for hours to be counted; courses were counted instead. Six credits each, and a price that rises with every attempt.">
+<title>Bologna, Seville Style | VAC Analyticals</title>
+<link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
+<style>:root {
+  color-scheme: light;
+  --paper: #f8f7f3;
+  --ink: #14233a;
+  --navy: #101f37;
+  --muted: #516077;
+  --teal: #005b50;
+  --mint: #b6f0d4;
+  --line: #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; line-height: 1.62; color: var(--ink); background: var(--paper); }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.08; letter-spacing: -.045em; }
+h1 { font-size: clamp(3rem, 7vw, 6.3rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+a { color: var(--teal); text-underline-offset: .23em; }
+a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip { position: fixed; inset: 8px auto auto 8px; transform: translateY(-160%); z-index: 3; padding: .6rem; background: white; }
+.skip:focus { transform: none; }
+
+.hero { background: radial-gradient(ellipse at 98% 5%, #20495a, transparent 62%), var(--navy); color: white; }
+.hero .wrap { padding-block: clamp(43px, 7vw, 86px); }
+.hero p { margin-top: 16px; max-width: 58ch; color: #dce8ee; font-size: 1.1rem; }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(25px, 6vw, 80px); padding-block: 44px 70px; }
+.contents {
+  position: sticky;
+  top: calc(var(--header-height, 78px) + 16px);
+  z-index: 1;
+  align-self: start;
+}
+.history-menu { position: relative; }
+.history-menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  background: var(--teal);
+  color: white;
+  font-weight: 730;
+  font-size: .9rem;
+  cursor: pointer;
+  list-style: none;
+}
+.history-menu summary::-webkit-details-marker { display: none; }
+.history-menu summary::after {
+  content: "";
+  width: .5em;
+  height: .5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-20%) rotate(45deg);
+}
+.history-menu[open] summary::after { transform: translateY(20%) rotate(225deg); }
+.history-menu summary:focus-visible { outline: 3px solid #ce6a31; outline-offset: 3px; }
+.history-menu nav {
+  position: absolute;
+  inset: calc(100% + 6px) auto auto 0;
+  width: 100%;
+  max-block-size: max(6rem, calc(100dvh - var(--header-height, 78px) - var(--contents-height, 44px) - 38px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d4e4df;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 10px 22px #12352a24;
+}
+.history-menu ul { list-style: none; margin: 0; padding: 5px; font-size: .88rem; }
+.history-menu a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+.history-menu a:hover, .history-menu a:focus-visible { background: #edf4f2; text-decoration: underline; }
+.history-menu a:focus-visible { outline-offset: -2px; }
+.chapter > p { margin-top: .9em; }
+.sources { font-size: .87rem; color: var(--muted); }
+.figure { margin-top: 21px; padding: 17px; background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+figcaption { margin-top: 11px; font-size: .8rem; color: var(--muted); }
+.control-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.control-comparison img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.control-comparison span { display: block; margin-top: 7px; color: var(--teal); font-size: .9rem; font-weight: 700; }
+@media (max-width: 540px) { .control-comparison { grid-template-columns: 1fr; } }
+
+.shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
+.shape { display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; padding: 9px; border-radius: 7px; font-size: .79rem; font-weight: 690; }
+.shape { background: #eef5f1; --bar: #296c57; }
+.shape:nth-child(2) { background: #fbf2dc; --bar: #90642a; }
+.shape:nth-child(3) { background: #f9edeb; --bar: #a23c31; }
+.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 3px; width: min(100%, 118px); height: 49px; border-bottom: 1px solid #798596; }
+.bars i { display: block; height: calc(var(--height) * 1%); background: var(--bar); border-radius: 2px 2px 0 0; }
+footer { background: var(--navy); padding-block: 20px; color: white; }
+footer a { color: var(--mint); }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 22px; }
+  .contents {
+    top: var(--header-height, 78px);
+    padding-block: 7px;
+    background: var(--paper);
+  }
+  .history-menu { width: min(100%, 18rem); }
+  .chapter { scroll-margin-top: var(--contents-height, 58px); }
+}
+@media (max-width: 400px) {
+  .shape { padding: 5px; }
+  .shapes { gap: 5px; }
+}
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .32em; }
+.story-list { padding-block: 36px 64px; }
+.story-list h2 { margin-bottom: 18px; }
+.story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 28px); }
+.story-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #14233a0c;
+}
+.story-cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #005b50; }
+.story-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: clamp(16px, 2.4vw, 26px);
+}
+.story-topic { color: var(--teal); font-weight: 700; font-size: .88rem; }
+.story-card h3 { margin: 0; font: 500 1.55rem/1.13 Georgia, "Times New Roman", serif; }
+.story-card h3 a { color: var(--ink); }
+.story-card-copy > p:not(.story-topic) { color: var(--muted); }
+.story-read { margin-top: auto; padding-top: 8px; font-size: .9rem; font-weight: 700; }
+.blog-contribute { margin-top: 36px; padding: clamp(20px, 3vw, 32px); border-radius: 12px; background: #edf4f2; }
+.blog-contribute h2 { margin-bottom: 10px; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.blog-contribute p { max-width: 72ch; }
+@media (max-width: 880px) {
+  .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .story-list { padding-top: 24px; }
+  .story-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.story-hero h1 { max-width: 28ch; font-size: clamp(2.25rem, 5.1vw, 4.4rem); }
+.story-hero .story-topic { margin: 0 0 9px; color: var(--mint); }
+.story-hero a { display: inline-block; color: var(--mint); margin-bottom: 16px; }
+.story-hero-illustrated { position: relative; isolation: isolate; background: #101f37; }
+.story-hero-illustrated::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(66%, 1160px);
+  background-image: linear-gradient(90deg, #101f37 0%, #101f37e8 16%, #101f3766 43%, #101f370d 76%), url("imagenes/blog-bolonia-a-la-sevillana.webp");
+  background-position: center, 62% 40%; background-size: cover; background-repeat: no-repeat;
+}
+.story-hero-illustrated .wrap { padding-block: clamp(3rem, 5vw, 5.2rem); }
+.story-hero-illustrated h1 { max-width: min(13ch, 54%); }
+.story-hero-illustrated .story-deck { max-width: 48%; }
+@media (max-width: 820px) {
+  .story-hero-illustrated::before {
+    inset: auto 0 0; width: 100%; height: clamp(10.75rem, 49vw, 18rem);
+    background-image: linear-gradient(180deg, #101f37 0%, #101f3755 21%, #101f3705 60%), url("imagenes/blog-bolonia-a-la-sevillana.webp");
+    background-position: center, 62% 40%;
+  }
+  .story-hero-illustrated .wrap { padding-top: 2rem; padding-bottom: calc(clamp(10.75rem, 49vw, 18rem) + .9rem); }
+  .story-hero-illustrated h1 { max-width: 24ch; }
+  .story-hero-illustrated .story-deck { max-width: 44ch; }
+}
+.chapter > p:first-child { margin-top: 0; }
+.chapter { max-width: 74ch; }
+.history-menu a[aria-current="page"] { background: #edf4f2; font-weight: 700; }
+.story-next { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+.blog-notes { display: grid; gap: 10px; margin-top: 24px; }
+</style><style>html {
+  scroll-padding-top: calc(var(--header-height, 78px) + 16px);
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f8f7f3;
+  color: #14233a;
+  box-shadow: 0 1px 0 #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+}
+.site-header-inner {
+  width: min(1180px, calc(100% - 64px));
+  min-height: 78px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-block: 12px;
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.12rem;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.site-mark {
+  inline-size: 36px;
+  block-size: 36px;
+  flex: none;
+  border-radius: 8px;
+  background-color: #005b50;
+  background-image: url("data:image/webp;base64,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");
+  background-position: center;
+  background-size: cover;
+}
+.site-mark i { display: none; }
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 25px;
+  font-size: .91rem;
+  font-weight: 650;
+}
+.site-header a { color: inherit; text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus-visible { text-decoration: underline; }
+@media (max-width: 680px) {
+  .site-header-inner {
+    width: calc(100% - 32px);
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .site-nav { gap: 8px 18px; font-size: .87rem; }
+}
+
+.site-language {
+  display: inline-flex;
+  flex: none;
+}
+.site-language .language-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 86px;
+  padding: 3px 8px;
+  border: 1px solid var(--language-border, #36665d);
+  border-radius: 8px;
+  background: #fff;
+  color: #004e45;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-language .language-button:hover,
+.site-language .language-button:focus-visible {
+  background: #e2eee9;
+  text-decoration: none;
+}
+.site-language .language-button:focus-visible {
+  outline: 2px solid #005b50;
+  outline-offset: 2px;
+}
+.site-language .language-button [aria-current] {
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: #005b50;
+  color: #fff;
+}
+</style><style>
+.site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
+</style>
+<style>
+.chapter h2 { margin: 1.5em 0 .45em; font: 700 clamp(1.55rem, 3vw, 2rem)/1.2 Georgia, serif; }
+.chapter .story-dialogue { padding-left: 1rem; border-left: 3px solid var(--teal); }
+
+.story-illustration img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.story-illustration figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted, #516077); }
+</style><style>
+.story-graphic .story-graphic-trigger { display: inline-block; }
+.story-graphic > a { width: 100%; }
+.story-graphic-enlarge { display: inline-block; margin-top: .4rem; font-size: .875rem; }
+.story-graphic-dialog { box-sizing: border-box; width: min(94vw, 1220px); max-width: none; max-height: 92vh;
+  border: 1px solid var(--line); border-radius: 12px; background: white; padding: 12px; }
+.story-graphic-dialog::backdrop { background: #101f37dc; }
+.story-graphic-dialog form { margin: 0 0 .5rem; }
+.story-graphic-dialog button { font: inherit; }
+.story-graphic-view { max-height: 80vh; overflow: auto; }
+.story-graphic-view img { display: block; width: 100%; min-width: 680px; height: auto; }
+.story-graphic-dialog[data-wide="true"] img { min-width: 900px; }
+.story-deck { margin-top: .8rem; max-width: 44ch; color: #dbe7f1; font: 400 clamp(1.05rem,1.6vw,1.3rem)/1.45 Georgia, "Times New Roman", serif; }
+.story-close { margin-top: 1.6rem; font: 400 1.15rem/1.55 Georgia, "Times New Roman", serif; color: var(--teal, #005b50); }
+.story-sources { margin-top: 1rem; font-size: .9rem; color: var(--muted, #516077); }
+.story-epilogue { margin-top: clamp(2.6rem, 6vw, 4.3rem); padding: clamp(1.35rem, 4vw, 2.35rem); background: #f1eee5; border: 1px solid #e6e0d3; border-inline-start: 4px solid var(--teal); border-radius: 0 12px 12px 0; color: var(--ink); font: clamp(1.09rem, 2.4vw, 1.23rem)/1.64 Georgia, "Times New Roman", serif; }
+.story-epilogue h2 { margin: 0 0 .75rem; color: var(--teal); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.65rem, 3.4vw, 2.15rem); }
+.story-epilogue p + p { margin-top: .7em; }
+.story-epilogue .epilogue-eureka { font-size: 1.16em; font-weight: 700; }
+</style>
+<style>
+.story-week-figure .wk-panels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px 22px 8px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.wk-panel h3{margin:0 0 2px;font:600 15px/1.3 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.wk-panel p{margin:0 0 12px;font:13px/1.4 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.wk-panel p strong{color:var(--ink);font-size:22px;font-family:Georgia,serif;font-weight:400}
+.wk-grid{display:grid;grid-template-columns:38px repeat(7,1fr);gap:2px;font:11px/1 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.wk-day{text-align:center;padding-bottom:4px}
+.wk-hour{text-align:right;padding-right:6px;align-self:start;transform:translateY(-5px)}
+.wk-cell{height:14px;background:#eef1f4;border-radius:2px}
+.wk-plan{background:#296c57}
+.wk-extra{background:#a23c31}
+.wk-free{background:#fff;box-shadow:inset 0 0 0 1.5px #296c57}
+.wk-legend i.wk-free-key{background:#fff;box-shadow:inset 0 0 0 1.5px #296c57}
+.wk-legend{display:flex;gap:18px;flex-wrap:wrap;padding:12px 22px 0;font:13px/1.3 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.wk-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.story-week-figure .wk-panels.wk-two{grid-template-columns:repeat(2,1fr)}
+.wk-half-plan{background:linear-gradient(180deg,#296c57 50%,#eef1f4 50%)}
+.wk-half-mix{background:linear-gradient(180deg,#296c57 50%,#a23c31 50%)}
+@media (max-width:860px){.story-week-figure .wk-panels,.story-week-figure .wk-panels.wk-two{grid-template-columns:1fr;padding:16px}}
+.tren-ticket { max-width: 32rem; margin: 1.25rem auto; }
+.story-note { margin: 1.25rem 0; padding: .75rem 1rem; border-inline-start: 3px solid #e3b23c; background: #fbefd0; font-size: .95rem; }
+.story-note p { margin: 0; }
+.tren-ticket table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tren-ticket caption { color: var(--teal); text-align: left; font-weight: 700; padding-bottom: .4rem; }
+.tren-ticket th, .tren-ticket td { text-align: left; padding: .3rem 0; }
+.tren-ticket td { text-align: right; }
+.tren-ticket tr:last-child { border-top: 1px solid var(--line); }
+.tren-ticket .tren-cuatri th { padding-top: .7rem; color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.tren-ticket .tren-hl th, .tren-ticket .tren-hl td { background: #fbefd0; font-weight: 700; }
+.tren-ticket .tren-hl th { padding-left: .5rem; border-inline-start: 3px solid #e3b23c; }
+.tren-ticket .tren-hl td { padding-right: .5rem; }
+.tren-ticket th[scope="row"] { font-weight: 400; }
+.tren-ticket .tren-total th { font-weight: 700; }
+.tren-ticket-2 { max-width: 36rem; }
+.tren-ticket-2 thead th { color: var(--muted); font-size: .8rem; font-weight: 700; text-align: right; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+.tren-ticket-2 thead th:first-child { text-align: left; }
+.tren-ticket-2 td { padding-left: 1rem; }
+.tren-ticket-2 td:last-child { color: var(--ink); }
+.tren-meme { max-width: 28rem; margin: 1rem auto; }
+.tren-meme a { width: 100%; }
+</style>
+<script src="historias.js" defer></script>
+<link rel="alternate" hreflang="es" href="bolonia-a-la-sevillana.html">
+<link rel="alternate" hreflang="en" href="bolonia-a-la-sevillana.en.html">
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.en.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.en.html#inicio">Home</a>
+      <a href="index.en.html#metodologia">Analytics</a>
+      <a href="index.en.html#publicaciones">Research stories</a>
+      <a href="sobre-nosotros.en.html">About us</a>
+      <a href="experiencias.en.html">Experiences</a>
+      <a href="historia.en.html" aria-current="page">Blog</a>
+      <a href="contacto.en.html">Contact</a>
+      <span class="site-language" role="group" aria-label="Language"><a class="language-button" href="bolonia-a-la-sevillana.html" hreflang="es" aria-label="Change language to Spanish"><span lang="es">ES</span><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></a></span>
+      </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="hero story-hero story-hero-illustrated">
+    <div class="wrap">
+      <a href="historia.en.html">Back to the blog</a>
+      <p class="story-topic">Curriculum redesign and costs · <time datetime="2026-12-24">24 December 2026</time></p>
+      <h1>Bologna, Seville Style</h1>
+      <p class="story-deck">Six credits per course. The price depends on the attempt.</p>
+    </div>
+  </div>
+  <div class="wrap layout">
+    <aside class="contents">
+      <details class="history-menu">
+        <summary>Explore stories</summary>
+        <nav aria-label="Blog stories">
+          <ul data-story-menu="">
+          <li><a href="historia.en.html">All stories</a></li></ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="chapter" data-story-id="2026122302">
+      <h2>When Bologna arrived</h2>
+      <p>Norge remembers the meeting. The Engineering curriculum had to be converted to Bologna: 240 European credits, four years, 60 per year. On the board, someone drew a table with four columns and ten rows. Every box, six credits.</p>
+      <p class="story-dialogue">“And how many hours does each one take?” a colleague asked.</p>
+      <p class="story-dialogue">“However many fit into six.”</p>
+      <p>Bologna asked for hours to be counted. Here, courses were counted. Nobody measured how much it would really cost the incoming students to pass. Not even the Germans were measuring that, Norge used to say.</p>
+      <p>Before long, the students’ group chat had summed up the difference between the two curricula.</p>
+      <figure class="figure story-illustration story-graphic tren-meme">
+        <a href="imagenes/blog-bolonia-a-la-sevillana-planes.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-bolonia-a-la-sevillana-planes.webp" width="880" height="753" loading="lazy" decoding="async" alt="Two dogs. The muscular one, an engineer from the old curriculum: “I failed 9 but I passed Calculus, not so bad.” The small one, a Bologna engineer: “I failed 9 but I passed Business with a 5 in September.”">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+        <figcaption>Meme by @memetecnica.</figcaption>
+      </figure>
+      <p>The table added up on the first try. <strong>Adding up was easy: the hard part would come later, at enrolment.</strong></p>
+
+      <h2>The third-enrolment lottery</h2>
+      <p>In Seville, an Engineering credit had three prices. About 12.6 euros the first time, about 25 the second and almost 55 the third. Like the lottery, but backwards: the more you played, the dearer the ticket.</p>
+      <figure class="figure story-illustration story-graphic">
+        <a href="imagenes/blog-bolonia-a-la-sevillana-loteria.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-bolonia-a-la-sevillana-loteria.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="A nervous student looks at his ticket in front of a lottery drum full of books, while two children sing out the prize. On an easel, three ever-larger enrolment tickets for six credits: 75.72 euros the first time, 151.50 the second and 328.26 the third.">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+      </figure>
+      <figure class="figure tren-ticket">
+        <table>
+          <caption>Physics II, six credits, by attempt</caption>
+          <thead><tr><th scope="col">Enrolment</th><th scope="col">Per credit</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">First</th><td>€12.62</td><td>€75.72</td></tr>
+            <tr><th scope="row">Second</th><td>€25.25</td><td>€151.50</td></tr>
+            <tr class="tren-hl"><th scope="row">Third</th><td>€54.71</td><td><strong>€328.26</strong></td></tr>
+          </tbody>
+        </table>
+        <figcaption>Public prices per credit for Engineering and Architecture at the University of Seville.</figcaption>
+      </figure>
+      <p>Andalusia, on top of that, refunded credits passed at the first enrolment. Passing first time was almost free. The grant rewarded exactly what <a href="el-tren-de-los-6-creditos.en.html">a first year worth some 120 credits of work</a> made so hard.</p>
+
+      <h2>270 sandwiches</h2>
+      <p>A student did the maths for Norge in the cafeteria. First-year enrolment, sixty credits at 12.62, came to about 757 euros. The same as two hundred and seventy large sandwiches.</p>
+      <figure class="figure story-illustration story-graphic tren-meme">
+        <a href="imagenes/blog-bolonia-a-la-sevillana-bocadillos.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-bolonia-a-la-sevillana-bocadillos.webp" width="780" height="873" loading="lazy" decoding="async" alt="“Are you sure you made the right choice?” On the left, the Polytechnic School logo: EPS enrolment €757.2. On the right, a row of sandwiches: 270 large sandwiches, €756.">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+        <figcaption>Meme by @memetecnica.</figcaption>
+      </figure>
+      <p>Physics II at third enrolment, on its own, was already about 117 sandwiches. <strong>He had ordered one.</strong></p>
+      <p class="story-dialogue">“And if I pass it on the fourth?”</p>
+      <p class="story-dialogue">“Then lunch is on you.”</p>
+
+      <h2>The extra year</h2>
+      <p>On paper, the degree takes four years. In Industrial Electronics, the average time to graduate was close to seven. Every extra year meant another enrolment, another year of rent and a salary that arrived later.</p>
+      <figure class="figure story-illustration story-graphic tren-meme">
+        <a href="imagenes/blog-bolonia-a-la-sevillana-22-anos.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-bolonia-a-la-sevillana-22-anos.webp" width="891" height="874" loading="lazy" decoding="async" alt="Top: “My parents at 22,” a couple planning to buy a house and have a second child. Bottom: “Me at 22: I hope to get Electrical Technology out of the way before I go bald.”">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+        <figcaption>Meme by @memetecnica.</figcaption>
+      </figure>
+      <p>The table was correctly added up. What was in no box was how much work it took those students to pass, given the preparation they arrived with and the way they were assessed.</p>
+      <aside class="story-note"><p><em>Side note.</em> In Valencia someone did set out to measure it, with the same degrees and the same table. But that is another story.</p></aside>
+      <p>Norge puts it bluntly: <strong>the problem is not the six credits, but where they are placed.</strong> If the early years recognised the credits it really takes to pass, and the adjustment were left for the end, the same degree would fit into fewer years. It is the same idea as <a href="del-curso-al-plan.en.html">opening the floodgates</a> seen in Antofagasta.</p>
+
+      <h2>Christmas</h2>
+      <p>At dinner, the uncle asks the usual question.</p>
+      <figure class="figure story-illustration story-graphic tren-meme">
+        <a href="imagenes/blog-bolonia-a-la-sevillana-navidad.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-bolonia-a-la-sevillana-navidad.webp" width="894" height="876" loading="lazy" decoding="async" alt="A dog with a panicked face. The text reads: you when your uncle asks tonight how your degree is going.">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+        <figcaption>Meme by @memetecnica.</figcaption>
+      </figure>
+      <p class="story-dialogue">“So how much do you have left?”</p>
+      <p class="story-dialogue">“Two courses.”</p>
+      <p class="story-dialogue">“The same ones as last year?”</p>
+
+      <p class="story-sources">Main study · <a href="https://doi.org/10.1080/03075079.2025.2571640" target="_blank" rel="noopener noreferrer">SHE 2026a</a> (<a href="https://www.researchgate.net/publication/396235632_ECTS_Credits_and_Quality_Evidence_for_Public_Policy_Reform" target="_blank" rel="noopener noreferrer">preprint</a>) · Public prices per credit at the University of Seville.</p>
+      <p class="story-sources">A story based on real events. Average duration and workload credits estimated in SHE 2026a for the engineering degrees at the University of Seville. The memes are by @memetecnica and appear as testimony.</p>
+
+      <section class="story-epilogue" aria-labelledby="epilogo">
+        <h2 id="epilogo">Epilogue</h2>
+        <p>In January, Norge signs the course equivalence for a student leaving on Erasmus. Physics II for Physics II. Six for six. It all adds up.</p>
+        <figure class="figure story-illustration story-graphic">
+          <a href="imagenes/blog-bolonia-a-la-sevillana-erasmus.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+            <img src="imagenes/blog-bolonia-a-la-sevillana-erasmus.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Norge signs an equivalence form in his office. On the desk, a scale holds two identical physics books in perfect balance. In front of him stands a student with an Erasmus suitcase; a calendar with many torn-off pages hangs from her backpack.">
+            <span class="story-graphic-enlarge">Enlarge image</span>
+          </a>
+        </figure>
+        <p class="story-dialogue epilogue-eureka">“The credit is recognised across Europe. The extra year, everyone pays for themselves.”</p>
+      </section>
+
+      <nav class="story-next" aria-label="Keep reading" data-story-next="">
+        <a href="historia.en.html">All stories</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><a href="index.en.html">Back to VAC Analyticals</a></div></footer>
+<script>
+  const header = document.querySelector('.site-header');
+  const updateHeader = () => document.documentElement.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  updateHeader();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeader).observe(header);
+</script>
+<dialog class="story-graphic-dialog" aria-label="Enlarged image">
+  <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  <div class="story-graphic-view" tabindex="0"><img alt=""></div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector('.story-graphic-dialog');
+  if (typeof dialog.showModal !== 'function') return;
+  const image = dialog.querySelector('img');
+  for (const link of document.querySelectorAll('.story-graphic-trigger')) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      dialog.dataset.wide = String(!!link.closest(".story-graphic-malla"));
+      image.alt = link.querySelector('img')?.alt || link.dataset.alt;
+      dialog.showModal();
+      dialog.querySelector('.story-graphic-view').scrollTo(0, 0);
+    });
+  }
+  dialog.addEventListener('close', () => image.removeAttribute('src'));
+})();
+</script></body>
+</html>
