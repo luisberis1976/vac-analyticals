@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two universities, the same table of sixes. In one, the first year fits in a year; in the other, it weighs more than twice as much.">
+<title>The Same Sixes | VAC Analyticals</title>
+<link rel="icon" type="image/png" sizes="64x64" href="imagenes/favicon-vac.png">
+<style>:root {
+  color-scheme: light;
+  --paper: #f8f7f3;
+  --ink: #14233a;
+  --navy: #101f37;
+  --muted: #516077;
+  --teal: #005b50;
+  --mint: #b6f0d4;
+  --line: #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; line-height: 1.62; color: var(--ink); background: var(--paper); }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.08; letter-spacing: -.045em; }
+h1 { font-size: clamp(3rem, 7vw, 6.3rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+a { color: var(--teal); text-underline-offset: .23em; }
+a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip { position: fixed; inset: 8px auto auto 8px; transform: translateY(-160%); z-index: 3; padding: .6rem; background: white; }
+.skip:focus { transform: none; }
+
+.hero { background: radial-gradient(ellipse at 98% 5%, #20495a, transparent 62%), var(--navy); color: white; }
+.hero .wrap { padding-block: clamp(43px, 7vw, 86px); }
+.hero p { margin-top: 16px; max-width: 58ch; color: #dce8ee; font-size: 1.1rem; }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(25px, 6vw, 80px); padding-block: 44px 70px; }
+.contents {
+  position: sticky;
+  top: calc(var(--header-height, 78px) + 16px);
+  z-index: 1;
+  align-self: start;
+}
+.history-menu { position: relative; }
+.history-menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  background: var(--teal);
+  color: white;
+  font-weight: 730;
+  font-size: .9rem;
+  cursor: pointer;
+  list-style: none;
+}
+.history-menu summary::-webkit-details-marker { display: none; }
+.history-menu summary::after {
+  content: "";
+  width: .5em;
+  height: .5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-20%) rotate(45deg);
+}
+.history-menu[open] summary::after { transform: translateY(20%) rotate(225deg); }
+.history-menu summary:focus-visible { outline: 3px solid #ce6a31; outline-offset: 3px; }
+.history-menu nav {
+  position: absolute;
+  inset: calc(100% + 6px) auto auto 0;
+  width: 100%;
+  max-block-size: max(6rem, calc(100dvh - var(--header-height, 78px) - var(--contents-height, 44px) - 38px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d4e4df;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 10px 22px #12352a24;
+}
+.history-menu ul { list-style: none; margin: 0; padding: 5px; font-size: .88rem; }
+.history-menu a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+.history-menu a:hover, .history-menu a:focus-visible { background: #edf4f2; text-decoration: underline; }
+.history-menu a:focus-visible { outline-offset: -2px; }
+.chapter > p { margin-top: .9em; }
+.sources { font-size: .87rem; color: var(--muted); }
+.figure { margin-top: 21px; padding: 17px; background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+figcaption { margin-top: 11px; font-size: .8rem; color: var(--muted); }
+.control-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.control-comparison img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.control-comparison span { display: block; margin-top: 7px; color: var(--teal); font-size: .9rem; font-weight: 700; }
+@media (max-width: 540px) { .control-comparison { grid-template-columns: 1fr; } }
+
+.shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
+.shape { display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; padding: 9px; border-radius: 7px; font-size: .79rem; font-weight: 690; }
+.shape { background: #eef5f1; --bar: #296c57; }
+.shape:nth-child(2) { background: #fbf2dc; --bar: #90642a; }
+.shape:nth-child(3) { background: #f9edeb; --bar: #a23c31; }
+.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 3px; width: min(100%, 118px); height: 49px; border-bottom: 1px solid #798596; }
+.bars i { display: block; height: calc(var(--height) * 1%); background: var(--bar); border-radius: 2px 2px 0 0; }
+footer { background: var(--navy); padding-block: 20px; color: white; }
+footer a { color: var(--mint); }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 22px; }
+  .contents {
+    top: var(--header-height, 78px);
+    padding-block: 7px;
+    background: var(--paper);
+  }
+  .history-menu { width: min(100%, 18rem); }
+  .chapter { scroll-margin-top: var(--contents-height, 58px); }
+}
+@media (max-width: 400px) {
+  .shape { padding: 5px; }
+  .shapes { gap: 5px; }
+}
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .32em; }
+.story-list { padding-block: 36px 64px; }
+.story-list h2 { margin-bottom: 18px; }
+.story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 28px); }
+.story-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #14233a0c;
+}
+.story-cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #005b50; }
+.story-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: clamp(16px, 2.4vw, 26px);
+}
+.story-topic { color: var(--teal); font-weight: 700; font-size: .88rem; }
+.story-card h3 { margin: 0; font: 500 1.55rem/1.13 Georgia, "Times New Roman", serif; }
+.story-card h3 a { color: var(--ink); }
+.story-card-copy > p:not(.story-topic) { color: var(--muted); }
+.story-read { margin-top: auto; padding-top: 8px; font-size: .9rem; font-weight: 700; }
+.blog-contribute { margin-top: 36px; padding: clamp(20px, 3vw, 32px); border-radius: 12px; background: #edf4f2; }
+.blog-contribute h2 { margin-bottom: 10px; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.blog-contribute p { max-width: 72ch; }
+@media (max-width: 880px) {
+  .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .story-list { padding-top: 24px; }
+  .story-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.story-hero h1 { max-width: 28ch; font-size: clamp(2.25rem, 5.1vw, 4.4rem); }
+.story-hero .story-topic { margin: 0 0 9px; color: var(--mint); }
+.story-hero a { display: inline-block; color: var(--mint); margin-bottom: 16px; }
+.story-hero-illustrated { position: relative; isolation: isolate; background: #101f37; }
+.story-hero-illustrated::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(66%, 1160px);
+  background-image: linear-gradient(90deg, #101f37 0%, #101f37e8 16%, #101f3766 43%, #101f370d 76%), url("imagenes/blog-los-mismos-seis.webp");
+  background-position: center, 60% 50%; background-size: cover; background-repeat: no-repeat;
+}
+.story-hero-illustrated .wrap { padding-block: clamp(3rem, 5vw, 5.2rem); }
+.story-hero-illustrated h1 { max-width: min(13ch, 54%); }
+.story-hero-illustrated .story-deck { max-width: 48%; }
+@media (max-width: 820px) {
+  .story-hero-illustrated::before {
+    inset: auto 0 0; width: 100%; height: clamp(10.75rem, 49vw, 18rem);
+    background-image: linear-gradient(180deg, #101f37 0%, #101f3755 21%, #101f3705 60%), url("imagenes/blog-los-mismos-seis.webp");
+    background-position: center, 60% 50%;
+  }
+  .story-hero-illustrated .wrap { padding-top: 2rem; padding-bottom: calc(clamp(10.75rem, 49vw, 18rem) + .9rem); }
+  .story-hero-illustrated h1 { max-width: 24ch; }
+  .story-hero-illustrated .story-deck { max-width: 44ch; }
+}
+.chapter > p:first-child { margin-top: 0; }
+.chapter { max-width: 74ch; }
+.history-menu a[aria-current="page"] { background: #edf4f2; font-weight: 700; }
+.story-next { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+.blog-notes { display: grid; gap: 10px; margin-top: 24px; }
+</style><style>html {
+  scroll-padding-top: calc(var(--header-height, 78px) + 16px);
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f8f7f3;
+  color: #14233a;
+  box-shadow: 0 1px 0 #dce2e9;
+  font-family: Aptos, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+}
+.site-header-inner {
+  width: min(1180px, calc(100% - 64px));
+  min-height: 78px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-block: 12px;
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.12rem;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.site-mark {
+  inline-size: 36px;
+  block-size: 36px;
+  flex: none;
+  border-radius: 8px;
+  background-color: #005b50;
+  background-image: url("data:image/webp;base64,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");
+  background-position: center;
+  background-size: cover;
+}
+.site-mark i { display: none; }
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 25px;
+  font-size: .91rem;
+  font-weight: 650;
+}
+.site-header a { color: inherit; text-decoration: none; }
+.site-nav a:hover, .site-nav a:focus-visible { text-decoration: underline; }
+@media (max-width: 680px) {
+  .site-header-inner {
+    width: calc(100% - 32px);
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .site-nav { gap: 8px 18px; font-size: .87rem; }
+}
+
+.site-language {
+  display: inline-flex;
+  flex: none;
+}
+.site-language .language-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 86px;
+  padding: 3px 8px;
+  border: 1px solid var(--language-border, #36665d);
+  border-radius: 8px;
+  background: #fff;
+  color: #004e45;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-language .language-button:hover,
+.site-language .language-button:focus-visible {
+  background: #e2eee9;
+  text-decoration: none;
+}
+.site-language .language-button:focus-visible {
+  outline: 2px solid #005b50;
+  outline-offset: 2px;
+}
+.site-language .language-button [aria-current] {
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: #005b50;
+  color: #fff;
+}
+</style><style>
+.site-nav > a[aria-current] { color: var(--teal); box-shadow: 0 2px 0 var(--teal); text-decoration: none; }
+</style>
+<style>
+.chapter h2 { margin: 1.5em 0 .45em; font: 700 clamp(1.55rem, 3vw, 2rem)/1.2 Georgia, serif; }
+.chapter .story-dialogue { padding-left: 1rem; border-left: 3px solid var(--teal); }
+
+.story-illustration img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.story-illustration figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted, #516077); }
+</style><style>
+.story-graphic .story-graphic-trigger { display: inline-block; }
+.story-graphic > a { width: 100%; }
+.story-graphic-enlarge { display: inline-block; margin-top: .4rem; font-size: .875rem; }
+.story-graphic-dialog { box-sizing: border-box; width: min(94vw, 1220px); max-width: none; max-height: 92vh;
+  border: 1px solid var(--line); border-radius: 12px; background: white; padding: 12px; }
+.story-graphic-dialog::backdrop { background: #101f37dc; }
+.story-graphic-dialog form { margin: 0 0 .5rem; }
+.story-graphic-dialog button { font: inherit; }
+.story-graphic-view { max-height: 80vh; overflow: auto; }
+.story-graphic-view img { display: block; width: 100%; min-width: 680px; height: auto; }
+.story-graphic-dialog[data-wide="true"] img { min-width: 900px; }
+.story-deck { margin-top: .8rem; max-width: 44ch; color: #dbe7f1; font: 400 clamp(1.05rem,1.6vw,1.3rem)/1.45 Georgia, "Times New Roman", serif; }
+.story-close { margin-top: 1.6rem; font: 400 1.15rem/1.55 Georgia, "Times New Roman", serif; color: var(--teal, #005b50); }
+.story-sources { margin-top: 1rem; font-size: .9rem; color: var(--muted, #516077); }
+.story-epilogue { margin-top: clamp(2.6rem, 6vw, 4.3rem); padding: clamp(1.35rem, 4vw, 2.35rem); background: #f1eee5; border: 1px solid #e6e0d3; border-inline-start: 4px solid var(--teal); border-radius: 0 12px 12px 0; color: var(--ink); font: clamp(1.09rem, 2.4vw, 1.23rem)/1.64 Georgia, "Times New Roman", serif; }
+.story-epilogue h2 { margin: 0 0 .75rem; color: var(--teal); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.65rem, 3.4vw, 2.15rem); }
+.story-epilogue p + p { margin-top: .7em; }
+.story-epilogue .epilogue-eureka { font-size: 1.16em; font-weight: 700; }
+</style>
+<style>
+.story-week-figure .wk-panels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px 22px 8px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.wk-panel h3{margin:0 0 2px;font:600 15px/1.3 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.wk-panel p{margin:0 0 12px;font:13px/1.4 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.wk-panel p strong{color:var(--ink);font-size:22px;font-family:Georgia,serif;font-weight:400}
+.wk-grid{display:grid;grid-template-columns:38px repeat(7,1fr);gap:2px;font:11px/1 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.wk-day{text-align:center;padding-bottom:4px}
+.wk-hour{text-align:right;padding-right:6px;align-self:start;transform:translateY(-5px)}
+.wk-cell{height:14px;background:#eef1f4;border-radius:2px}
+.wk-plan{background:#296c57}
+.wk-extra{background:#a23c31}
+.wk-free{background:#fff;box-shadow:inset 0 0 0 1.5px #296c57}
+.wk-legend i.wk-free-key{background:#fff;box-shadow:inset 0 0 0 1.5px #296c57}
+.wk-legend{display:flex;gap:18px;flex-wrap:wrap;padding:12px 22px 0;font:13px/1.3 Aptos,"Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.wk-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.story-week-figure .wk-panels.wk-two{grid-template-columns:repeat(2,1fr)}
+.wk-half-plan{background:linear-gradient(180deg,#296c57 50%,#eef1f4 50%)}
+.wk-half-mix{background:linear-gradient(180deg,#296c57 50%,#a23c31 50%)}
+@media (max-width:860px){.story-week-figure .wk-panels,.story-week-figure .wk-panels.wk-two{grid-template-columns:1fr;padding:16px}}
+.tren-ticket { max-width: 32rem; margin: 1.25rem auto; }
+.story-note { margin: 1.25rem 0; padding: .75rem 1rem; border-inline-start: 3px solid #e3b23c; background: #fbefd0; font-size: .95rem; }
+.story-note p { margin: 0; }
+.tren-ticket table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tren-ticket caption { color: var(--teal); text-align: left; font-weight: 700; padding-bottom: .4rem; }
+.tren-ticket th, .tren-ticket td { text-align: left; padding: .3rem 0; }
+.tren-ticket td { text-align: right; }
+.tren-ticket tr:last-child { border-top: 1px solid var(--line); }
+.tren-ticket .tren-cuatri th { padding-top: .7rem; color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.tren-ticket .tren-hl th, .tren-ticket .tren-hl td { background: #fbefd0; font-weight: 700; }
+.tren-ticket .tren-hl th { padding-left: .5rem; border-inline-start: 3px solid #e3b23c; }
+.tren-ticket .tren-hl td { padding-right: .5rem; }
+.tren-ticket th[scope="row"] { font-weight: 400; }
+.tren-ticket .tren-total th { font-weight: 700; }
+.tren-ticket-2 { max-width: 36rem; }
+.tren-ticket-2 thead th { color: var(--muted); font-size: .8rem; font-weight: 700; text-align: right; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+.tren-ticket-2 thead th:first-child { text-align: left; }
+.tren-ticket-2 td { padding-left: 1rem; }
+.tren-ticket-2 td:last-child { color: var(--ink); }
+.tren-meme { max-width: 28rem; margin: 1rem auto; }
+.tren-meme a { width: 100%; }
+</style>
+<script src="historias.js" defer></script>
+<link rel="alternate" hreflang="es" href="los-mismos-seis.html">
+<link rel="alternate" hreflang="en" href="los-mismos-seis.en.html">
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.en.html#inicio"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VAC Analyticals</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.en.html#inicio">Home</a>
+      <a href="index.en.html#metodologia">Analytics</a>
+      <a href="index.en.html#publicaciones">Research stories</a>
+      <a href="sobre-nosotros.en.html">About us</a>
+      <a href="experiencias.en.html">Experiences</a>
+      <a href="historia.en.html" aria-current="page">Blog</a>
+      <a href="contacto.en.html">Contact</a>
+      <span class="site-language" role="group" aria-label="Language"><a class="language-button" href="los-mismos-seis.html" hreflang="es" aria-label="Change language to Spanish"><span lang="es">ES</span><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></a></span>
+      </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="hero story-hero story-hero-illustrated">
+    <div class="wrap">
+      <a href="historia.en.html">Back to the blog</a>
+      <p class="story-topic">Credit recognition and quality assurance · <time datetime="2026-12-25">25 December 2026</time></p>
+      <h1>The Same Sixes</h1>
+      <p class="story-deck">The same table of sixes. In Valencia, the first year fits in a year.</p>
+    </div>
+  </div>
+  <div class="wrap layout">
+    <aside class="contents">
+      <details class="history-menu">
+        <summary>Explore stories</summary>
+        <nav aria-label="Blog stories">
+          <ul data-story-menu="">
+          <li><a href="historia.en.html">All stories</a></li></ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="chapter" data-story-id="2026122401">
+      <h2>The train to Valencia</h2>
+      <p>In March, Norge took the train to Valencia. A real one, this time. Folded in his backpack was the table from <a href="bolonia-a-la-sevillana.en.html">the Bologna meeting</a>: four columns, ten rows, a six in every box.</p>
+      <p>Juan Carlos was waiting for him at the Polytechnic with his own. They spread it out on the table next to Norge’s. Two hundred and forty credits. Sixty per year. Six per box.</p>
+      <p class="story-dialogue">“It’s the same one,” said Norge.</p>
+      <p class="story-dialogue">“Of course. The same ministry made it.”</p>
+      <p><strong>Two identical tables do not prove the work is the same. They only prove that someone knew how to copy.</strong></p>
+
+      <h2>What Juan Carlos measured</h2>
+      <p>Juan Carlos had not invented any device. He used what the university <a href="datos-publicos-en-sevilla.en.html">already had on file</a>: grades and enrolments, course by course, year after year. From that you can estimate how many credits of work it took those students to pass each course. Not what the table said: what it took.</p>
+      <p>For the first year of the same five degrees, the count came out like this:</p>
+      <figure class="figure tren-ticket">
+        <table>
+          <caption>First year, same degree: credits of work it took to pass (60 in the table)</caption>
+          <thead><tr><th scope="col">Degree</th><th scope="col">Valencia</th><th scope="col">Seville</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Aerospace Engineering</th><td>41</td><td>61</td></tr>
+            <tr><th scope="row">Industrial Design</th><td>42</td><td>78</td></tr>
+            <tr><th scope="row">Mechanical Engineering</th><td>45</td><td>101</td></tr>
+            <tr><th scope="row">Industrial Electronics</th><td>45</td><td>114</td></tr>
+            <tr class="tren-hl"><th scope="row">Electrical Engineering</th><td>50</td><td><strong>120</strong></td></tr>
+          </tbody>
+        </table>
+        <figcaption>Estimates from SHE 2026a, academic years 2015–2020.</figcaption>
+      </figure>
+      <p class="story-dialogue">“And what does it come to in Seville?” asked Juan Carlos, who already knew.</p>
+      <p>Norge didn’t answer. He ordered another horchata.</p>
+      <p>In Valencia, no first year reached sixty. In Seville, none fell below sixty, and in three degrees <strong>the first year weighed more than twice as much as in Valencia</strong>. What fitted into one year in one city was, in the other, <a href="el-tren-de-los-6-creditos.en.html">a tram with another strapped on top</a>.</p>
+
+      <h2>The calendar</h2>
+      <p>In the table, Industrial Electronics takes four years in both cities. In Valencia, the average time to graduate was close to five. In Seville, close to seven.</p>
+      <p>Norge did the sandwich maths. Two years’ difference meant two more enrolments, two more years of rent and two years of salary arriving late. Juan Carlos suggested changing the unit. In Valencia, he said, that is measured in paellas.</p>
+      <p><strong>On paper, both degrees take the same time. On the calendar, one takes two years longer.</strong></p>
+
+      <h2>The awkward question</h2>
+      <p>In the cafeteria, a colleague listening from the next table drew his conclusion.</p>
+      <p class="story-dialogue">“So people in Valencia are cleverer.”</p>
+      <p>Juan Carlos put down his cup.</p>
+      <p class="story-dialogue">“No. What it takes to pass depends on how prepared students arrive, how they are taught and how they are assessed. The first comes from before. The rest is up to each university. Change any of the three and the count changes.”</p>
+      <p class="story-dialogue">“So each university brings its own share,” said Norge.</p>
+      <p class="story-dialogue">“Exactly. And the table has no box for that.”</p>
+      <p>They left assessment for another afternoon. In Seville they had already seen that <a href="la-huella-de-la-evaluacion.en.html">grades keep a record of how students were assessed</a>, and who gives the nine, and when, is another conversation. <strong>The table says what passing is worth. It does not say what it costs, or how much each university does to make it cost less.</strong></p>
+
+      <h2>Fallas</h2>
+      <p>That night, in a square in the city centre, stood a <em>falla</em> shaped like a giant table: four columns, ten rows, a six in every box. In front of it, a <em>ninot</em> of a professor with a stamp in his hand. At midnight they set it alight and the whole square applauded.</p>
+      <figure class="figure story-illustration story-graphic">
+        <a href="imagenes/blog-los-mismos-seis-falla.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+          <img src="imagenes/blog-los-mismos-seis-falla.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="At night, in a square in Valencia, a falla shaped like a table of sixes burns. In front of it, a smiling ninot of a professor raises a stamp with a 6. Norge and Juan Carlos watch the fire among the applauding crowd.">
+          <span class="story-graphic-enlarge">Enlarge image</span>
+        </a>
+      </figure>
+      <p class="story-dialogue">“In Valencia they burn the table once a year,” said Norge. “In Seville we enrol in it.”</p>
+
+      <p class="story-sources">Study: <a href="https://doi.org/10.1080/03075079.2025.2571640" target="_blank" rel="noopener noreferrer">SHE 2026a</a> (<a href="https://www.researchgate.net/publication/396235632_ECTS_Credits_and_Quality_Evidence_for_Public_Policy_Reform" target="_blank" rel="noopener noreferrer">preprint</a>).</p>
+      <p class="story-sources">A story based on real events; the scenes are fictional. Workload credits and average duration estimated in SHE 2026a for five pairs of equivalent engineering degrees at the Universitat Politècnica de València and the University of Seville, 2015–2020.</p>
+
+      <section class="story-epilogue" aria-labelledby="epilogo">
+        <h2 id="epilogo">Epilogue</h2>
+        <p>In April, an Electronics student from Seville asks to transfer to Valencia. Juan Carlos signs the equivalence. Physics II for Physics II. Six for six. She looks at the form suspiciously.</p>
+        <figure class="figure story-illustration story-graphic">
+          <a href="imagenes/blog-los-mismos-seis-traslado.webp" class="story-graphic-trigger" target="_blank" rel="noopener noreferrer" aria-label="Enlarge image">
+            <img src="imagenes/blog-los-mismos-seis-traslado.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Juan Carlos signs a transfer in his office in Valencia. On the desk, a balanced scale holds two identical physics books; behind him, the table of sixes. A student with a backpack full of books and a calendar of crossed-out days watches suspiciously.">
+            <span class="story-graphic-enlarge">Enlarge image</span>
+          </a>
+        </figure>
+        <p class="story-dialogue epilogue-eureka">“It’s six here too.”</p>
+        <p class="story-dialogue epilogue-eureka">“Yes. But here they fit.”</p>
+      </section>
+
+      <nav class="story-next" aria-label="Keep reading" data-story-next="">
+        <a href="historia.en.html">All stories</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><a href="index.en.html">Back to VAC Analyticals</a></div></footer>
+<script>
+  const header = document.querySelector('.site-header');
+  const updateHeader = () => document.documentElement.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  updateHeader();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeader).observe(header);
+</script>
+<dialog class="story-graphic-dialog" aria-label="Enlarged image">
+  <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  <div class="story-graphic-view" tabindex="0"><img alt=""></div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector('.story-graphic-dialog');
+  if (typeof dialog.showModal !== 'function') return;
+  const image = dialog.querySelector('img');
+  for (const link of document.querySelectorAll('.story-graphic-trigger')) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      dialog.dataset.wide = String(!!link.closest(".story-graphic-malla"));
+      image.alt = link.querySelector('img')?.alt || link.dataset.alt;
+      dialog.showModal();
+      dialog.querySelector('.story-graphic-view').scrollTo(0, 0);
+    });
+  }
+  dialog.addEventListener('close', () => image.removeAttribute('src'));
+})();
+</script></body>
+</html>

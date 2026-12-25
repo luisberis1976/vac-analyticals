@@ -170,6 +170,30 @@
       "description": "Six credits per course. The price depends on the attempt.",
       "alt": "A professor stamps a 6 in every box on a board while Norge watches with his arms crossed."
     }
+  },
+  {
+    "id": "los-mismos-seis",
+    "code": "2026122401",
+    "published": "2026-12-25",
+    "image": {
+      "src": "imagenes/blog-los-mismos-seis.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    "es": {
+      "url": "los-mismos-seis.html",
+      "title": "Los mismos seis",
+      "topic": "Reconocimiento y calidad",
+      "description": "La misma tabla de seises. En Valencia, primero cabe en un año.",
+      "alt": "Norge y Juan Carlos comparan dos tablas idénticas de seises; detrás de una se proyecta una pila de libros altísima y detrás de la otra, una baja."
+    },
+    "en": {
+      "url": "los-mismos-seis.en.html",
+      "title": "The Same Sixes",
+      "topic": "Credit recognition and quality assurance",
+      "description": "The same table of sixes. In Valencia, the first year fits in a year.",
+      "alt": "Norge and Juan Carlos compare two identical tables of sixes; behind one looms a towering pile of books, behind the other a short one."
+    }
   }
 ];
 
