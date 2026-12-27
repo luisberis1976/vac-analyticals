@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">Retention</title><desc id="descripcion">Eleven years of illustrative first- and third-year retention targets.</desc>
+<rect x="1" y="1" width="598" height="418" rx="23" fill="#f6f8f5" stroke="#dce4e3"/>
+<text x="32" y="49" text-anchor="start" fill="#14233a" font-family="system-ui, sans-serif" font-size="25" font-weight="700">Retention</text>
+<rect x="66.00" y="73.00" width="12.00" height="12.00" rx="2" fill="#006456"/>
+<text x="88" y="84" text-anchor="start" fill="#14233a" font-family="system-ui, sans-serif" font-size="15" font-weight="400">First year</text>
+<rect x="253.00" y="73.00" width="12.00" height="12.00" rx="2" fill="#a96b2e"/>
+<text x="275" y="84" text-anchor="start" fill="#14233a" font-family="system-ui, sans-serif" font-size="15" font-weight="400">Third year</text>
+<path d="M64 345.00h484" stroke="#dce4e3" stroke-width="2"/>
+<text x="52" y="350.0" text-anchor="end" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">0 %</text>
+<path d="M64 288.00h484" stroke="#dce4e3" stroke-width="1"/>
+<text x="52" y="293.0" text-anchor="end" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">25 %</text>
+<path d="M64 231.00h484" stroke="#dce4e3" stroke-width="1"/>
+<text x="52" y="236.0" text-anchor="end" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">50 %</text>
+<path d="M64 174.00h484" stroke="#dce4e3" stroke-width="1"/>
+<text x="52" y="179.0" text-anchor="end" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">75 %</text>
+<path d="M64 117.00h484" stroke="#dce4e3" stroke-width="1"/>
+<text x="52" y="122.0" text-anchor="end" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">100 %</text>
+<rect x="71.50" y="146.77" width="13.00" height="198.23" rx="2" fill="#006456"/>
+<rect x="87.50" y="213.88" width="13.00" height="131.12" rx="2" fill="#a96b2e"/>
+<text x="86.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">1</text>
+<rect x="115.50" y="143.93" width="13.00" height="201.07" rx="2" fill="#006456"/>
+<rect x="131.50" y="210.91" width="13.00" height="134.09" rx="2" fill="#a96b2e"/>
+<text x="130.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">2</text>
+<rect x="159.50" y="143.41" width="13.00" height="201.59" rx="2" fill="#006456"/>
+<rect x="175.50" y="207.68" width="13.00" height="137.32" rx="2" fill="#a96b2e"/>
+<text x="174.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">3</text>
+<rect x="203.50" y="142.77" width="13.00" height="202.23" rx="2" fill="#006456"/>
+<rect x="219.50" y="204.59" width="13.00" height="140.41" rx="2" fill="#a96b2e"/>
+<text x="218.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">4</text>
+<rect x="247.50" y="142.25" width="13.00" height="202.75" rx="2" fill="#006456"/>
+<rect x="263.50" y="201.36" width="13.00" height="143.64" rx="2" fill="#a96b2e"/>
+<text x="262.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">5</text>
+<rect x="291.50" y="141.87" width="13.00" height="203.13" rx="2" fill="#006456"/>
+<rect x="307.50" y="198.39" width="13.00" height="146.61" rx="2" fill="#a96b2e"/>
+<text x="306.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">6</text>
+<rect x="335.50" y="141.35" width="13.00" height="203.65" rx="2" fill="#006456"/>
+<rect x="351.50" y="195.17" width="13.00" height="149.83" rx="2" fill="#a96b2e"/>
+<text x="350.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">7</text>
+<rect x="379.50" y="140.70" width="13.00" height="204.30" rx="2" fill="#006456"/>
+<rect x="395.50" y="191.94" width="13.00" height="153.06" rx="2" fill="#a96b2e"/>
+<text x="394.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">8</text>
+<rect x="423.50" y="140.19" width="13.00" height="204.81" rx="2" fill="#006456"/>
+<rect x="439.50" y="188.84" width="13.00" height="156.16" rx="2" fill="#a96b2e"/>
+<text x="438.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">9</text>
+<rect x="467.50" y="139.80" width="13.00" height="205.20" rx="2" fill="#006456"/>
+<rect x="483.50" y="185.87" width="13.00" height="159.13" rx="2" fill="#a96b2e"/>
+<text x="482.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">10</text>
+<rect x="511.50" y="141.61" width="13.00" height="203.39" rx="2" fill="#006456"/>
+<rect x="527.50" y="182.65" width="13.00" height="162.35" rx="2" fill="#a96b2e"/>
+<text x="526.0" y="370" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">11</text>
+<text x="306.0" y="399" text-anchor="middle" fill="#516077" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Projection year</text>
+</svg>
