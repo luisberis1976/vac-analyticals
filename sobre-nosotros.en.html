@@ -160,6 +160,8 @@ a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
 .profile-header p { margin-top: 7px; color: var(--teal); }
 .profile-bio { margin-top: 15px; color: var(--muted); }
 .profile-bio p + p { margin-top: 12px; }
+.profile-contact { margin-top: 6px; font-size: .95em; color: var(--muted); }
+.profile-contact a { color: inherit; font-weight: 600; }
 @media (max-width: 600px) {
   .profile-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .profile-photo { width: min(120px, 100%); }
@@ -284,6 +286,7 @@ footer a { color: var(--mint); }
             <p>He holds a PhD in Physics from Universidad Católica del Norte (2021) and a physics teaching degree from Universidad de Tarapacá. Before joining UTA, he was a faculty member and postdoctoral researcher at Universidad Católica del Norte.</p>
             <p>His research focuses on statistical mechanics, complex systems and nonlinear physics, including the dynamics and thermodynamics of systems with long-range interactions.</p>
             <p>He has contributed to this line of research since its early stages and co-authored studies on adaptive curriculum redesign using progression indicators, on the relationship between quality assurance indicators and curriculum design, and on quantitative methods for estimating student workload.</p>
+            <p class="profile-contact">Email: <a href="mailto:boris@vac-analyticals.com">boris@vac-analyticals.com</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -299,6 +302,7 @@ footer a { color: var(--mint); }
             <p>He holds undergraduate and master's degrees in Nuclear Physics and a PhD in Physics from InSTEC in Havana, as well as a PhD in Applied Mathematics from UPV (2021). He has worked at the University of Tokyo, the University of Basel, Imperial College London and Universidad Politécnica de Madrid, and has supervised eight doctoral theses.</p>
             <p>His research combines molecular simulation and statistical mechanics with mathematical modelling of stochastic systems. In education, he works on curriculum analytics, including ECTS credits, grade inflation and graduation rates, as well as learning analytics and smartphone-based physics laboratories.</p>
             <p>At VAC Analyticals, he contributes stochastic modelling and quantitative analysis of engineering degrees in Spain.</p>
+            <p class="profile-contact">Email: <a href="mailto:juancarlos@vac-analyticals.com">juancarlos@vac-analyticals.com</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -313,6 +317,7 @@ footer a { color: var(--mint); }
             <p>Professor in the Department of Applied Physics I at Universidad de Sevilla (US), where he is a member of the Materials Simulation and Applications research group (FQM-401).</p>
             <p>His research focuses on computational simulation and materials characterisation, with national and international collaborations in materials physics and theoretical physics. He teaches in the US doctoral programme in Facilities and Systems for Industry.</p>
             <p>At VAC Analyticals, he contributes to the collaboration with Universidad de Sevilla. He co-authored studies on quality assurance indicators and curriculum design and co-supervises Rubén Quintero Lores's doctoral thesis on curriculum analytics tools for degrees in the European Higher Education Area.</p>
+            <p class="profile-contact">Email: <a href="mailto:norge@vac-analyticals.com">norge@vac-analyticals.com</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -401,6 +406,7 @@ footer a { color: var(--mint); }
             <p>He holds undergraduate and master's degrees in Nuclear Physics and a PhD in Physical Sciences (2007) from the Higher Institute of Technologies and Applied Sciences (InSTEC) in Havana. He has been principal investigator on FONDECYT and teaching innovation projects at UCN and participates in its Scientific Modelling and Simulation Centre and Teaching Research and Innovation Group.</p>
             <p>He has served as guest editor for special issues of <em>Chaos</em> (AIP) and <em>Entropy</em> (MDPI).</p>
             <p>His research spans statistical mechanics, mathematical statistics, computational physics and interdisciplinary applications of statistical physics. In higher education, he develops stochastic models of student progression and curriculum analytics to guide curriculum redesign.</p>
+            <p class="profile-contact">Email: <a href="mailto:luisberis@vac-analyticals.com">luisberis@vac-analyticals.com</a></p>
           </template>
         </div>
       </div>
@@ -448,6 +454,9 @@ footer a { color: var(--mint); }
       profileInstitution.textContent = entry.institution;
       profilePhoto.src = entry.card.querySelector('img').src;
       profileBio.replaceChildren(entry.card.querySelector('template').content.cloneNode(true));
+      document.querySelectorAll('.profile-header .profile-contact').forEach(el => el.remove());
+      const contact = profileBio.querySelector('.profile-contact');
+      if (contact) document.querySelector('.profile-header').append(contact);
       profileDialog.showModal();
       profileDialog.scrollTop = 0;
     });

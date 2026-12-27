@@ -160,6 +160,8 @@ a:focus-visible { outline: 3px solid #ce6a31; outline-offset: 4px; }
 .profile-header p { margin-top: 7px; color: var(--teal); }
 .profile-bio { margin-top: 15px; color: var(--muted); }
 .profile-bio p + p { margin-top: 12px; }
+.profile-contact { margin-top: 6px; font-size: .95em; color: var(--muted); }
+.profile-contact a { color: inherit; font-weight: 600; }
 @media (max-width: 600px) {
   .profile-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .profile-photo { width: min(120px, 100%); }
@@ -285,6 +287,7 @@ footer a { color: var(--mint); }
             <p>Es doctor en Física por la Universidad Católica del Norte (2021) y profesor de Física por la Universidad de Tarapacá. Antes de incorporarse a la UTA fue académico e investigador postdoctoral en la Universidad Católica del Norte.</p>
             <p>Su investigación se sitúa en la mecánica estadística, los sistemas complejos y la física no lineal, con trabajos sobre la dinámica y la termodinámica de sistemas con interacciones de largo alcance.</p>
             <p>Participa en esta línea de investigación desde sus primeras etapas y es coautor de los estudios sobre rediseño curricular adaptativo basado en indicadores de progresión estudiantil, sobre la relación entre indicadores de aseguramiento de la calidad y diseño curricular, y sobre métodos cuantitativos para estimar la carga de trabajo de los estudiantes.</p>
+            <p class="profile-contact">Correo: <a href="mailto:boris@vac-analyticals.com">boris@vac-analyticals.com</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -300,6 +303,7 @@ footer a { color: var(--mint); }
             <p>Es licenciado y magíster en Física Nuclear y doctor en Física por el InSTEC de La Habana, y doctor en Matemática Aplicada por la UPV (2021). Ha trabajado en la Universidad de Tokio, la Universidad de Basilea, el Imperial College London y la Universidad Politécnica de Madrid, y ha dirigido ocho tesis doctorales.</p>
             <p>Su investigación combina la simulación molecular y la mecánica estadística con la modelización matemática de sistemas estocásticos. En el ámbito educativo trabaja en analítica curricular (créditos ECTS, inflación de calificaciones, tasas de graduación), analítica del aprendizaje y laboratorios de física con teléfonos inteligentes.</p>
             <p>En VAC Analyticals aporta la modelización estocástica y el análisis cuantitativo de los grados de ingeniería en España.</p>
+            <p class="profile-contact">Correo: <a href="mailto:juancarlos@vac-analyticals.com">juancarlos@vac-analyticals.com</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -314,6 +318,7 @@ footer a { color: var(--mint); }
             <p>Profesor titular del Departamento de Física Aplicada I de la Universidad de Sevilla (US), donde integra el grupo de investigación Simulación y Aplicación de Materiales (FQM-401).</p>
             <p>Su investigación se centra en la simulación computacional y la caracterización de materiales, con colaboraciones nacionales e internacionales en física de materiales y física teórica. Participa como profesor en el programa de doctorado Instalaciones y Sistemas para la Industria de la US.</p>
             <p>En VAC Analyticals contribuye a la colaboración con la Universidad de Sevilla. Es coautor de los estudios sobre la relación entre indicadores de aseguramiento de la calidad y diseño curricular, y codirige la tesis doctoral de Rubén Quintero Lores sobre herramientas de analítica curricular para grados del Espacio Europeo de Educación Superior.</p>
+            <p class="profile-contact">Correo: <a href="mailto:norge@vac-analyticals.com">norge@vac-analyticals.com</a></p>
           </template>
         </div>
         <div class="team-card">
@@ -402,6 +407,7 @@ footer a { color: var(--mint); }
             <p>Es licenciado y magíster en Física Nuclear y doctor en Ciencias Físicas (2007) por el Instituto Superior de Tecnologías y Ciencias Aplicadas (InSTEC) de La Habana. Ha sido investigador principal de proyectos FONDECYT y de innovación docente en la UCN, y participa en el Núcleo de Modelación y Simulación Científica y en el Grupo de Investigación e Innovación Docente de esa universidad.</p>
             <p>Ha sido editor invitado de números especiales en las revistas <em>Chaos</em> (AIP) y <em>Entropy</em> (MDPI).</p>
             <p>Su investigación abarca la mecánica estadística, la estadística matemática, la física computacional y las aplicaciones interdisciplinarias de la física estadística. En los últimos años ha llevado estas herramientas a la educación superior, donde desarrolla modelos estocásticos de la progresión estudiantil y analíticas curriculares para orientar el rediseño de planes de estudio.</p>
+            <p class="profile-contact">Correo: <a href="mailto:luisberis@vac-analyticals.com">luisberis@vac-analyticals.com</a></p>
           </template>
         </div>
       </div>
@@ -449,6 +455,9 @@ footer a { color: var(--mint); }
       profileInstitution.textContent = entry.institution;
       profilePhoto.src = entry.card.querySelector('img').src;
       profileBio.replaceChildren(entry.card.querySelector('template').content.cloneNode(true));
+      document.querySelectorAll('.profile-header .profile-contact').forEach(el => el.remove());
+      const contact = profileBio.querySelector('.profile-contact');
+      if (contact) document.querySelector('.profile-header').append(contact);
       profileDialog.showModal();
       profileDialog.scrollTop = 0;
     });
