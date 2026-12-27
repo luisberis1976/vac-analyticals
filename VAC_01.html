@@ -248,4 +248,5 @@ selector.onchange=refresh;range.oninput=draw
 all('.pick button').forEach((b,i)=>b.onclick=()=>{range.value=+range.value+(i?1:-1);draw()})
 svg.onclick=e=>{range.value=Math.ceil(((e.clientX-svg.getBoundingClientRect().left)*620/svg.clientWidth-30)/70);draw()}
 window.addEventListener('resize',draw);refresh()
-</script></html>
+</script><script data-goatcounter="https://vac-analyticals.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</html>
