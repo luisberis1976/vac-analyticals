@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early prediction of student dropout · Chaos 2025</title>
+<link rel="canonical" href="https://vac-analyticals.com/pub_chaos2025.en.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VAC Analyticals">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_CL">
+<meta property="og:url" content="https://vac-analyticals.com/pub_chaos2025.en.html">
+<meta property="og:title" content="Early prediction of student dropout · Chaos 2025">
+<meta property="og:description" content="Chaos 2025 brief: a Monte Carlo method to balance scarce dropout data and anticipate which first- and third-year students are at risk of leaving.">
+<meta property="og:image" content="https://vac-analyticals.com/imagenes/og-pub_chaos2025-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Precision of three models in identifying first-year dropout, with and without Monte Carlo adjustment">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Chaos 2025 brief: a Monte Carlo method to balance scarce dropout data and anticipate which first- and third-year students are at risk of leaving.">
+<style>
+:root { color-scheme: light; --ink:#14233a; --muted:#516077; --line:#dce2e9; --paper:#f8f7f3; --teal:#005b50; --c-ex:#00846f; --c-pl:#9d571e; --c-pc:#275f91; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Aptos,"Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:1050px; margin:auto; padding:clamp(12px,3vw,34px); }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.12; margin:0; }
+h1 { font-size:clamp(2rem,5.1vw,3.68rem); letter-spacing:-.035em; }
+h2 { font-size:clamp(1.48rem,3vw,2.1rem); }
+p { margin:.65em 0 0; }
+a { color:var(--teal); text-underline-offset:.2em; }
+a:focus-visible,summary:focus-visible { outline:3px solid #ba642c; outline-offset:4px; }
+.hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr); gap:clamp(18px,4vw,45px); align-items:center; padding:clamp(20px,4.3vw,48px); background:#10253a; color:white; border-radius:20px; box-shadow:0 14px 33px #14233a20; }
+.kicker { margin:0 0 11px; color:#b2dfce; font-size:.82rem; font-weight:750; letter-spacing:.04em; }
+.meta { color:#d1e0e7; font-size:.9rem; margin-top:13px; }
+.lead { max-width:52ch; color:#f1f7fa; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:21px; }
+.btn { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; font-weight:700; font-size:.89rem; text-decoration:none; border:1px solid #b7d9d0; border-radius:8px; color:#e4f5f0; }
+.btn.primary { color:#123c33; background:#cceadd; }
+.btn:hover { text-decoration:underline; }
+.feature { padding:clamp(16px,3vw,26px); color:var(--ink); background:#fffcf5; border-radius:14px; }
+.feature h2 { font-size:clamp(1.32rem,2.6vw,1.85rem); }
+.metrics { margin:12px 0 0; }
+.metric { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 9px; margin-top:8px; }
+.metric .metric-name { align-self:end; font-size:.9rem; }
+.metric .metric-value { font:1.48rem/1.2 Georgia,serif; margin:0; }
+.track { grid-column:1/-1; height:8px; border-radius:4px; background:#e1e5e5; }
+.track i { display:block; width:var(--share); height:100%; border-radius:inherit; background:var(--series); }
+.feature p { font-size:.79rem; color:var(--muted); }
+.context { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:17px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.context > div { background:white; padding:clamp(14px,2.8vw,25px); }
+.context h2 { font-size:1.24rem; }
+.context p { color:var(--muted); font-size:.93rem; }
+.figure-panel, .application, .citation { border:1px solid var(--line); border-radius:15px; margin-top:19px; background:white; padding:clamp(14px,3.2vw,32px); }
+figure { margin:0; }
+.chart { position:relative; margin-top:12px; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+figcaption, .source { color:var(--muted); font-size:.9rem; max-width:74ch; }
+.source { font-size:.8rem; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 15px; font-size:.83rem; margin:13px 0 0; padding:0; list-style:none; }
+.legend li { display:flex; align-items:center; gap:6px; }
+.sw { width:11px; height:11px; border-radius:50%; background:var(--series); }
+.sw.square { border-radius:2px; }
+.sw.diamond { border-radius:1px; transform:rotate(45deg); }
+.sw.line { width:19px; height:3px; border-radius:0; }
+.sw.reference { width:19px; height:0; border-top:2px dashed #8190a0; border-radius:0; }
+.tip { position:absolute; pointer-events:none; background:white; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px #0b172a22; padding:7px 10px; font-size:.81rem; line-height:1.3; opacity:0; max-width:100%; z-index:1; }
+.tip.on { opacity:1; }
+.axis text,.lbl { fill:var(--muted); font-size:14px; }
+.lbl-strong { fill:var(--ink); font-size:14px; font-weight:650; }
+.chart g[tabindex]:focus-visible { outline:2px solid #ba642c; outline-offset:2px; }
+details { margin-top:10px; font-size:.9rem; }
+summary { width:fit-content; cursor:pointer; color:var(--teal); font-weight:700; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; margin-top:8px; }
+th,td { padding:4px 9px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child,td:first-child { text-align:left; }
+.application { background:#eef5f1; }
+.application p,.citation p { max-width:72ch; }
+.citation h2 { font-size:1.35rem; }
+.citation p { font-size:.91rem; }
+@media(max-width:700px) {
+  .hero,.context { grid-template-columns:minmax(0,1fr); }
+  .chart svg text { font-size:19px; }
+  .chart svg .note { display:none; }
+}
+.rank { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:12px; }
+.rank ol { margin:6px 0 0; padding-left:1.3em; }
+.rank h3 { font-size:1.1rem; }
+@media(max-width:700px){ .rank { grid-template-columns:minmax(0,1fr); } }
+.seg { display:inline-flex; margin-top:12px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:white; }
+.seg button { min-height:34px; padding:4px 14px; border:0; border-left:1px solid var(--line); background:white; color:var(--ink); font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; }
+.seg button:first-child { border-left:0; }
+.seg button[aria-pressed="true"] { background:var(--teal); color:white; }
+@keyframes fluir { to { stroke-dashoffset:-44; } }
+.flowline { animation:fluir 2.4s linear infinite; }
+@media (prefers-reduced-motion:reduce) { .flowline { animation:none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Chaos · 35(10), 103125 · 2025</p>
+      <h1>Early prediction of student dropout</h1>
+      <p class="meta">Dianela Herrera, Nicolás Ángel, Diego González and Sergio Curilef · Universidad Católica del Norte</p>
+      <p class="lead">Can we tell, at enrolment, which students are most at risk of leaving? Using the admission data of 679 science students, the study tests several machine learning models and proposes a Monte Carlo adjustment for when dropout cases are few.</p>
+      <div class="actions" aria-label="Access to the study">
+        <a class="btn primary" href="https://doi.org/10.1063/5.0278602" target="_blank" rel="noopener noreferrer">Read in Chaos <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.researchgate.net/publication/396616300_Monte_Carlo_optimization_for_sampling_selection_in_imbalanced_data_applied_to_student_dropout_prediction" target="_blank" rel="noopener noreferrer">Preprint on ResearchGate <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="feature" aria-labelledby="hallazgo">
+      <h2 id="hallazgo">The first year is the hardest to anticipate</h2>
+      <div class="metrics">
+        <div class="metric"><span class="metric-name">Leave during the first year</span><strong class="metric-value">16.2%</strong><div class="track" aria-hidden="true" style="--share:16.2%;--series:var(--c-pl)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Leave before the third year</span><strong class="metric-value">57.3%</strong><div class="track" aria-hidden="true" style="--share:57.3%;--series:var(--c-pl)"><i></i></div></div>
+        <div class="metric"><span class="metric-name">Correct flags of first-year dropouts (best model)</span><strong class="metric-value">50%</strong><div class="track" aria-hidden="true" style="--share:50%;--series:var(--c-ex)"><i></i></div></div>
+      </div>
+      <p>Science students admitted to Universidad Católica del Norte, 2018–2023 (679). In the third year, the best model is right in 93% of the cases it flags.</p>
+    </aside>
+  </header>
+
+  <section class="context" aria-label="Summary">
+    <div><h2>What was studied</h2><p>The admission data of science students at Universidad Católica del Norte: entrance exam scores, high-school ranking score, school type, region, gender and age, among others. Logistic regression, random forests, neural networks and support vector machines were trained to predict who leaves by the first and the third year.</p></div>
+    <div><h2>What it adds</h2><p>A sampling method inspired by the Metropolis algorithm: it swaps students between the training and test sets until both keep the mean and spread of the original data. Besides balancing dropout, this keeps certain schools, regions or scores from being under-represented.</p></div>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="precision">
+    <h2 id="precision">Balancing the sample helps, above all where cases are scarce</h2>
+    <figure aria-labelledby="precision">
+      <div class="seg" id="anio" role="group" aria-label="Dropout year"><button type="button" data-y="1" aria-pressed="true">First year</button><button type="button" data-y="3" aria-pressed="false">Third year</button></div>
+      <ul class="legend">
+        <li><span class="sw square" style="--series:#8a94a3" aria-hidden="true"></span>Without Monte Carlo adjustment</li>
+        <li><span class="sw square" style="--series:var(--c-ex)" aria-hidden="true"></span>With Monte Carlo adjustment</li>
+      </ul>
+      <div class="chart" id="fig1"></div>
+      <figcaption>Precision in identifying those who leave: of every 100 students the model flags as at risk, how many actually drop out. In the first year dropout is uncommon (1 in 6) and the models are seldom right; the adjustment improves random forests and the neural network, but not logistic regression. In the third year, with more balanced classes, precision exceeds 80% and the gain is smaller.</figcaption>
+      <p class="source">Best configuration of each model; Tables III and IV of the article.</p>
+    </figure>
+  </section>
+
+  <section class="figure-panel" aria-labelledby="factores">
+    <h2 id="factores">What matters in the first year is not what matters in the third</h2>
+    <figure aria-labelledby="factores">
+      <div class="seg" id="anio2" role="group" aria-label="Dropout year"><button type="button" data-y="1" aria-pressed="true">First year</button><button type="button" data-y="3" aria-pressed="false">Third year</button></div>
+      <div class="chart" id="fig2"></div>
+      <figcaption>Correlation of each admission attribute with dropout. In the first year, the mathematics and science entrance scores weigh most; by the third, the type of school attended (public, subsidised or private) doubles any other factor.</figcaption>
+      <p class="source">Table II of the article.</p>
+    </figure>
+  </section>
+
+  <section class="application" aria-labelledby="aplicacion">
+    <h2 id="aplicacion">Application to retention</h2>
+    <p>An early-warning system can be built from data the university already holds at enrolment. But in the first year, when dropout is less frequent, even the best model confuses many students who will stay with others who will leave: it is better used to prioritise support than to label students. Non-academic factors such as financial hardship, mental health or social integration are not in the admission data and explain part of what the models miss.</p>
+  </section>
+
+  <section class="citation" aria-labelledby="citar">
+    <h2 id="citar">How to cite</h2>
+    <p>Herrera, D., Ángel, N., González, D., &amp; Curilef, S. (2025). <span lang="en">Monte Carlo optimization for sampling selection in imbalanced data applied to student dropout prediction.</span> <i>Chaos</i>, 35(10), 103125. <a href="https://doi.org/10.1063/5.0278602" target="_blank" rel="noopener noreferrer">doi:10.1063/5.0278602</a></p>
+    <p>Preprint: <a href="https://www.researchgate.net/publication/396616300_Monte_Carlo_optimization_for_sampling_selection_in_imbalanced_data_applied_to_student_dropout_prediction" target="_blank" rel="noopener noreferrer">ResearchGate</a></p>
+  </section>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent && parent.appendChild(e);
+  return e;
+}
+const fmt = (v, d = 2) => v.toFixed(d).replace('.', ',');
+function frame(host, W, H, m, xl, yl, x0, xmax, ymax, xt, yt, xd = 1, yd = 1) {
+  host.querySelector('svg')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' vs ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (xmax - x0) * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, fmt(t, yd)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + (m.b > 50 ? 26 : 18), 'text-anchor': 'middle' }, g, fmt(t, xd));
+  el('line', { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+function tooltip(host) { const t = document.createElement('div'); t.className = 'tip'; host.appendChild(t); return t; }
+function place(tip, host, x, y, html) {
+  tip.innerHTML = html; tip.classList.add('on');
+  const r = host.getBoundingClientRect(), s = host.querySelector('svg').viewBox.baseVal, k = r.width / s.width;
+  let left = x * k + 12, top = y * k - 40;
+  if (left + tip.offsetWidth > r.width) left = x * k - tip.offsetWidth - 12;
+  tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
+}
+
+function axes(host, W, H, m, x0, x1, y0, y1, xt, yt, xl, yl, xf, yf) {
+  host.querySelector('svg')?.remove(); host.querySelector('.tip')?.remove();
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': yl + ' vs ' + xl }, host);
+  const sx = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), sy = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const g = el('g', { class: 'axis' }, svg);
+  for (const t of yt) { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t), stroke: '#edf0f4' }, g); el('text', { x: m.l - 8, y: sy(t) + 5, 'text-anchor': 'end' }, g, yf(t)); }
+  for (const t of xt) el('text', { x: sx(t), y: H - m.b + 24, 'text-anchor': 'middle' }, g, xf(t));
+  el('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: '#c3cbd5' }, g);
+  el('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, g, xl);
+  el('text', { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, 'text-anchor': 'middle' }, g, yl);
+  return { svg, sx, sy };
+}
+const MODELS=["Logistic regression", "Random forest", "Neural network"];
+const P={1:{sin:[18,46,35],con:[15,50,43]},3:{sin:[83,92,93],con:[88,93,96]}};
+const F={1:[["Mathematics score", 0.1058], ["Science score", 0.096], ["School type", 0.0959], ["Place on the selection list", 0.0948], ["Ranking score", 0.0902]],3:[["School type", 0.2072], ["Mathematics score", 0.0984], ["Ranking score", 0.0941], ["Science score", 0.0857], ["Language score", 0.0853]]};
+const DEC='.';
+const f0=v=>String(v).replace('.',DEC);
+function bars(host,rows,xmax,ticks,xl,label,series,tipf,valf){
+  function draw(){
+    host.querySelector('svg')?.remove(); host.querySelector('.tip')?.remove();
+    const S=host.clientWidth<600,W=S?620:900,lw=S?14:210,bh=S?30:22,gap=4,lh=S?30:0,blk=lh+series.length*(bh+gap)+(S?22:18),top=16,H=top+rows().length*blk+56;
+    const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':label},host),tip=tooltip(host);
+    const x0=lw,x1=W-(S?90:60),sx=v=>x0+v/xmax*(x1-x0);
+    const g=el('g',{class:'axis'},svg);
+    for(const t of ticks){el('line',{x1:sx(t),x2:sx(t),y1:top-4,y2:H-44,stroke:'#edf0f4'},g);el('text',{x:sx(t),y:H-26,'text-anchor':'middle'},g,f0(t));}
+    el('text',{x:(x0+x1)/2,y:H-4,'text-anchor':'middle'},g,xl);
+    rows().forEach((r,i)=>{
+      const y0=top+i*blk;
+      el('text',S?{x:x0,y:y0+20,class:'lbl-strong'}:{x:lw-10,y:y0+series.length*(bh+gap)/2+4,'text-anchor':'end',class:'lbl-strong'},svg,r.name);
+      series.forEach((s,j)=>{
+        const v=r.vals[j],y=y0+lh+j*(bh+gap);
+        const gg=el('g',{tabindex:0,'aria-label':`${r.name}, ${s.name}: ${valf(v)}`},svg);
+        el('rect',{x:x0,y,width:Math.max(2,sx(v)-x0),height:bh,rx:4,fill:s.color},gg);
+        el('text',{x:sx(v)+6,y:y+bh/2+5,class:'lbl-strong'},gg,valf(v));
+        hov(gg,tip,host,sx(v),y,tipf(r,s,v));
+      });
+    });
+  }
+  redraw(host,draw); return draw;
+}
+function redraw(host, draw) { draw(); let wd = host.clientWidth; addEventListener('resize', () => { if (Math.abs(host.clientWidth - wd) > 40) { wd = host.clientWidth; draw(); } }); }
+function hov(g, tip, host, x, y, html) {
+  const show = () => place(tip, host, x, y, html);
+  g.addEventListener('mouseenter', show); g.addEventListener('focus', show);
+  g.addEventListener('mouseleave', () => tip.classList.remove('on')); g.addEventListener('blur', () => tip.classList.remove('on'));
+}
+(()=>{
+  const host=document.getElementById('fig1');let yr=1;
+  const ser=[{name:"Without Monte Carlo adjustment",color:'#8a94a3'},{name:"With Monte Carlo adjustment",color:css('--c-ex')}];
+  const draw=bars(host,()=>MODELS.map((m,i)=>({name:m,vals:[P[yr].sin[i],P[yr].con[i]]})),100,[0,25,50,75,100],"Precision for the “leaves” class (%)","Balancing the sample helps, above all where cases are scarce",ser,(r,s,v)=>`<b>${r.name}</b><br>${s.name}: ${v} %`,v=>v+' %');
+  document.querySelectorAll('#anio button').forEach(b=>b.addEventListener('click',()=>{yr=+b.dataset.y;document.querySelectorAll('#anio button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();}));
+})();
+(()=>{
+  const host=document.getElementById('fig2');let yr=1;
+  const ser=[{name:'',color:css('--c-pc')}];
+  const draw=bars(host,()=>F[yr].map(f=>({name:f[0],vals:[f[1]]})),0.22,[0,0.05,0.1,0.15,0.2],"Correlation with dropout","What matters in the first year is not what matters in the third",ser,(r,s,v)=>`<b>${r.name}</b><br>${f0(v.toFixed(3))}`,v=>f0(v.toFixed(3)));
+  document.querySelectorAll('#anio2 button').forEach(b=>b.addEventListener('click',()=>{yr=+b.dataset.y;document.querySelectorAll('#anio2 button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();}));
+})();
+</script>
+<script data-goatcounter="https://vac-analyticals.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
