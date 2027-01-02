@@ -45,6 +45,7 @@
     },
     "en": {
       "url": "como-estudian-los-alumnos.en.html",
+      "image": { "src": "imagenes/blog-como-estudian-hora-marginal-en.webp" },
       "title": "How Do Students Study?",
       "topic": "Workload and assessment",
       "description": "Each lecturer had a calendar. The student had only one week.",
@@ -141,6 +142,7 @@
     },
     "en": {
       "url": "el-tren-de-los-6-creditos.en.html",
+      "image": { "src": "imagenes/blog-el-tren-de-los-6-creditos-en.webp" },
       "title": "The Six-Credit Tram",
       "topic": "Workload and assessment",
       "description": "Sixty credits on the enrolment form. Around 120 to pass.",
@@ -194,6 +196,30 @@
       "description": "The same table of sixes. In Valencia, the first year fits in a year.",
       "alt": "Norge and Juan Carlos compare two identical tables of sixes; behind one looms a towering pile of books, behind the other a short one."
     }
+  },
+  {
+    "id": "el-nueve-ya-estaba-en-la-sala",
+    "code": "2026122203",
+    "published": "2027-01-02",
+    "image": {
+      "src": "imagenes/blog-el-nueve-ya-estaba-en-la-sala.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    "es": {
+      "url": "el-nueve-ya-estaba-en-la-sala.html",
+      "title": "El nueve ya estaba en la sala",
+      "topic": "Carga y evaluación",
+      "description": "El tribunal tenía una tesis nueva. El nueve venía de la anterior.",
+      "alt": "Un tribunal de tres profesores escucha a una estudiante; en la cuarta silla se sienta un nueve de cartón. Por la ventana se ve la Ciudad de las Artes y las Ciencias de Valencia."
+    },
+    "en": {
+      "url": "el-nueve-ya-estaba-en-la-sala.en.html",
+      "title": "The Nine Was Already in the Room",
+      "topic": "Workload and assessment",
+      "description": "The panel had a new thesis. The nine came from the last one.",
+      "alt": "A panel of three professors listens to a student; a cardboard nine sits in the fourth chair. The City of Arts and Sciences in Valencia shows through the window."
+    }
   }
 ];
 
@@ -223,7 +249,7 @@
 
     const cover = document.createElement('img');
     cover.className = 'story-cover';
-    cover.src = entry.image.src;
+    cover.src = (locale.image && locale.image.src) || entry.image.src;
     cover.alt = locale.alt;
     cover.width = entry.image.width;
     cover.height = entry.image.height;
